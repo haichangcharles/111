@@ -1,0 +1,23 @@
+[
+  {
+    "selector": "html:nth-child(1) > body:nth-child(2) > div:nth-child(1) > header:nth-child(3) > nav:nth-child(1) > h1:nth-child(2)",
+    "matched": 1,
+    "nodes": 7,
+    "truncated": false,
+    "file": "component-0.json"
+  },
+  {
+    "selector": "#all-editions-dropdown-button",
+    "matched": 1,
+    "nodes": 2,
+    "truncated": false,
+    "file": "component-1.json"
+  },
+  {
+    "selector": "html:nth-child(1) > body:nth-child(2) > div:nth-child(2) > div:nth-child(1) > div:nth-child(1) > canvas:nth-child(1)",
+    "matched": 1,
+    "nodes": 1,
+    "truncated": false,
+    "file": "component-2.json"
+  }
+]

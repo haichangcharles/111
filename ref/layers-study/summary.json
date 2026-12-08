@@ -1,0 +1,70 @@
+{
+  "assetUrls": [
+    "https://cdn.shopify.com/oxygen-v2/47215/49013/102837/5278541/assets/HeroScene-DNslCH6K.js",
+    "https://cdn.shopify.com/oxygen-v2/47215/49013/102837/5278541/assets/SidekickScene-BjWYAEJS.js",
+    "https://cdn.shopify.com/s/files/1/0951/3130/4218/files/SidekickScene.theatre-project-state_14_910d17ff-f5fb-4da0-920e-1b66f8d229b3.json?v=1787919817",
+    "https://cdn.shopify.com/s/files/1/0951/3130/4218/files/HeroScene.theatre-project-state_15.json?v=1787919811",
+    "https://cdn.shopify.com/s/files/1/0951/3130/4218/files/studio_small_09_1k.pmrem.ktx2?v=1765211412",
+    "https://cdn.shopify.com/s/files/1/0951/3130/4218/files/EW26_Sidekick_bg_stars-optimized_89d84022-03c9-4267-bb0f-71a26f688511.ktx2?v=1787919997",
+    "https://cdn.shopify.com/s/files/1/0951/3130/4218/files/Hero-bg-hires-optimized.ktx2?v=1787919794",
+    "https://editions-winter-2026.myshopify.com/cdn/shop/3d/models/o/63ac5b514230f82a/EW26_Sidekick_251208_compressed-optimized.glb",
+    "https://editions-winter-2026.myshopify.com/cdn/shop/3d/models/o/843b7bb45340b0c3/EW26_Hero_251207v3_compressed-optimized.glb",
+    "https://cdn.shopify.com/oxygen-v2/47215/49013/102837/5278541/assets/AgenticScene-B4GCuu1h.js",
+    "https://cdn.shopify.com/s/files/1/0951/3130/4218/files/AgenticScene.theatre-project-state.json?v=1787920786",
+    "https://cdn.shopify.com/s/files/1/0951/3130/4218/files/Agentic_Bg_windowscene-optimized.ktx2?v=1787919797",
+    "https://editions-winter-2026.myshopify.com/cdn/shop/3d/models/o/bba83c9869d8879f/Agentic_fg_251209_compressed-optimized.glb",
+    "https://editions-winter-2026.myshopify.com/cdn/shop/3d/models/o/9567eaad495dfa3f/Rigged_Book_CS_Animated_V5_compressed-optimized.glb",
+    "https://editions-winter-2026.myshopify.com/cdn/shop/3d/models/o/510af84586abddc1/EW26_Agentic_Props_251209v5_compressed-optimized.glb",
+    "https://cdn.shopify.com/s/files/1/0951/3130/4218/files/pulse_12_10.riv?v=1787919821"
+  ],
+  "sheetSummary": {
+    "SidekickScene.theatre-project-state_14_910d17ff-f5fb-4da0-920e-1b66f8d229b3.json?v=1787919817": {
+      "Scene": [
+        "cube",
+        "asset-1",
+        "camera",
+        "light-2",
+        "light-1",
+        "asset-2",
+        "stars",
+        "particles",
+        "background",
+        "asset-3",
+        "white-overlay",
+        "effects"
+      ]
+    },
+    "HeroScene.theatre-project-state_15.json?v=1787919811": {
+      "Scene": [
+        "cube",
+        "asset-1",
+        "light-1",
+        "light-2",
+        "asset-2",
+        "asset-3",
+        "camera",
+        "landscape",
+        "bloom-effect",
+        "effects",
+        "particles",
+        "butterflies"
+      ]
+    },
+    "AgenticScene.theatre-project-state.json?v=1787920786": {
+      "Scene": [
+        "asset-2",
+        "asset-1",
+        "key",
+        "asset-3",
+        "environment",
+        "confetti",
+        "particles",
+        "coinRain",
+        "camera",
+        "effects",
+        "asset-4"
+      ]
+    }
+  },
+  "bundleInfo": []
+}

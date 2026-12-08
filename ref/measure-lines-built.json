@@ -1,0 +1,6 @@
+{
+  "resource": "index.html",
+  "binding": "fixed overlay",
+  "shape": "circles 425 550 805",
+  "motion": "timed 1800ms"
+}

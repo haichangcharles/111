@@ -1,0 +1,143 @@
+{
+  "intro": "The Renaissance Edition\n\nA new world of commerce. 150+ product updates.\n\nSidekick\nAgentic\nOnline\nRetail\nMarketing\nCheckout\nOperations\nShop app\nB2B\nFinance\nShipping\nDeveloper\n\n© Shopify Inc\n\nTerms of Service\n\nPrivacy Policy\n\nSidekick\n\nThe AI-powered Shopify expert who's just as obsessed with your business as you are.\n\nBack to navigation\nAgentic\n\nSell directly in AI chats with built-in tools that syndicate your products to every AI platform.\n\nBack to navigation\nOnline\n\nValidate store changes with A/B testing and an AI tool that simulates shopping behavior.\n\nBack to navigation\nRetail\n\nNew in-store hardware that provides unwavering reliability.\n\nBack to navigation\nMarketing\n\nGrow your sales with a first-of-its-kind product network.\n\nBack to navigation\nCheckout\n\nConvert customers with personali",
+  "chapters": [
+    {
+      "id": "sidekick",
+      "h": 8556,
+      "text": "Sidekick\n\nThe AI-powered Shopify expert who's just as obsessed with your business as you are.\n\nBack to navigation"
+    },
+    {
+      "id": "agentic",
+      "h": 2735,
+      "text": "Agentic\n\nSell directly in AI chats with built-in tools that syndicate your products to every AI platform.\n\nBack to navigation"
+    },
+    {
+      "id": "online",
+      "h": 5809,
+      "text": "Online\n\nValidate store changes with A/B testing and an AI tool that simulates shopping behavior.\n\nBack to navigation"
+    },
+    {
+      "id": "retail",
+      "h": 8198,
+      "text": "Retail\n\nNew in-store hardware that provides unwavering reliability.\n\nBack to navigation"
+    },
+    {
+      "id": "marketing",
+      "h": 4130,
+      "text": "Marketing\n\nGrow your sales with a first-of-its-kind product network.\n\nBack to navigation"
+    },
+    {
+      "id": "checkout",
+      "h": 2192,
+      "text": "Checkout\n\nConvert customers with personalized checkout experiences and more payment options.\n\nBack to navigation"
+    },
+    {
+      "id": "operations",
+      "h": 2862,
+      "text": "Operations\n\nImprove everyday workflows with flexible inventory modeling and trend-spotting analytics.\n\nBack to navigation"
+    },
+    {
+      "id": "shop-app",
+      "h": 2402,
+      "text": "Shop app\n\nReach millions of high-intent shoppers with personalized buying experiences.\n\nBack to navigation"
+    },
+    {
+      "id": "b2b",
+      "h": 2890,
+      "text": "B2B\n\nTake your wholesale business global, discover new retailers, and get paid in more ways.\n\nBack to navigation"
+    },
+    {
+      "id": "finance",
+      "h": 2404,
+      "text": "Finance\n\nModern financial tools designed for growing your business and getting that coin.\n\nBack to navigation"
+    },
+    {
+      "id": "shipping",
+      "h": 2220,
+      "text": "Shipping\n\nShip confidently and cheetah-fast with more label, partner, and carrier options.\n\nBack to navigation"
+    },
+    {
+      "id": "developer",
+      "h": 8381,
+      "text": "Developer\n\nA completely new way to build for commerce with the power of AI.\n\nBack to navigation"
+    }
+  ],
+  "canvases": [
+    {
+      "id": "",
+      "cls": "",
+      "w": 1440,
+      "h": 900,
+      "parent": ""
+    },
+    {
+      "id": "",
+      "cls": "absolute transition-opacity duration-700 ease-in-out\n          inset-0 w-full h-full z-0 pointer-events-none\n          opacity-0",
+      "w": 300,
+      "h": 150,
+      "parent": "relative col-span-full mt-20 md:mt-0 overflow-visible w-[calc(100%+var(--spacing"
+    }
+  ],
+  "videos": [
+    {
+      "src": "",
+      "poster": "",
+      "w": 8
+    },
+    {
+      "src": "",
+      "poster": "",
+      "w": 10
+    },
+    {
+      "src": "",
+      "poster": "",
+      "w": 16
+    },
+    {
+      "src": "",
+      "poster": "",
+      "w": 13
+    },
+    {
+      "src": "",
+      "poster": "",
+      "w": 15
+    },
+    {
+      "src": "",
+      "poster": "",
+      "w": 16
+    },
+    {
+      "src": "",
+      "poster": "",
+      "w": 20
+    },
+    {
+      "src": "",
+      "poster": "",
+      "w": 0
+    },
+    {
+      "src": "",
+      "poster": "",
+      "w": 0
+    },
+    {
+      "src": "",
+      "poster": "",
+      "w": 0
+    },
+    {
+      "src": "",
+      "poster": "",
+      "w": 0
+    },
+    {
+      "src": "",
+      "poster": "",
+      "w": 0
+    }
+  ]
+}

@@ -1,0 +1,48 @@
+{
+  "schema": 2,
+  "purpose": "website",
+  "design_mode": "A",
+  "a_reference_version": 36,
+  "reference_start": {
+    "assets/icons/chevron-down.svg": "66ea878e72ed3488bb3b464c39dfdccee8d1f78e560dccea40e5e12da0e87e87",
+    "assets/icons/menu.svg": "af6491988ac1ba30dc5414f485bc48713e957e1edb0fbef4a0dd8691c3c21598",
+    "assets/icons/search.svg": "283d371c2e433817bb9c0c8310caa6c77fa4177c0f4f1168d9c83b97af7389dc",
+    "assets/icons/shopping-bag.svg": "24a161961b559234b7a31af904dab18b437507336ba2decff3fe6b7772495896",
+    "assets/icons/x.svg": "4a9cdab38fbb96162e7dace28e33f4ca0e49d8963a6162abc3d4691b7d675117",
+    "assets/renaissance-landscape.jpg": "b9b6e0f55d1bfc13b6ca65b58545d1430dc83d3ec0769daf486023fe4342d74a",
+    "index.html": "543b9b9174e7653576e611df4d35ef77acf22655b4646f6293e0eec2d0cecee0",
+    "main.js": "1371948cf814b6e40495124384ccfeb351df31997d3d7723c535ac712cb5b5c5",
+    "styles.css": "d2f00ec58163852256c967d2fa53e1684c00ed72bf52968cbf2e6952039849c2"
+  },
+  "review_plan": {
+    "policy": "review-loop-v2",
+    "mode": "default",
+    "scopes": {
+      "default": {
+        "max_calls": 2,
+        "max_fix_batches": 1
+      }
+    }
+  },
+  "review_status": "in-progress",
+  "site": "/Users/haichangli/Downloads/page",
+  "reference": "https://www.shopify.com/editions/winter2026",
+  "status": "in-progress",
+  "requirements": [
+    "gemini-copy",
+    "copy-review",
+    "page-copy-review",
+    "design-review",
+    "visual-checks"
+  ],
+  "created_at": "2026-12-06T09:53:44.437Z",
+  "reference_existing_draft": "页面在侦察之后已经按实测章节写了初稿，这次补齐原站合同再锁定",
+  "reference_source_hash": "853994f209aa6ca3957049c1ed13ce02f04fbaee83a4cf83e900fa25f9c45291",
+  "reference_change_reason": "页面在侦察之后已经按实测章节写了初稿，这次补齐原站合同再锁定",
+  "reference_prototype": {
+    "source_hash": "853994f209aa6ca3957049c1ed13ce02f04fbaee83a4cf83e900fa25f9c45291",
+    "evidence_hash": "7f0cac5e6ad562cbc2809b930fb0a18c9af6641d93129b900ea099ae20c51d97",
+    "checked_at": "2026-12-06T10:23:59.766Z"
+  },
+  "reference_paired_hash": "7aaf7c888d34446d402d6aa115b1b77eca33c5f2d6edca6b04c54e74097fdd62"
+}

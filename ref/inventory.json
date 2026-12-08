@@ -1,0 +1,226 @@
+{
+  "discovery": "ref/scout/runs/2026-12-06T09-53-44-598Z-scout-b0488466/states/000-entry/discovery.json",
+  "static_reason": "",
+  "states": [
+    {
+      "id": "hero-375",
+      "trigger": "首屏加载完成",
+      "widths": [
+        375
+      ]
+    },
+    {
+      "id": "hero-768",
+      "trigger": "首屏加载完成",
+      "widths": [
+        768
+      ]
+    },
+    {
+      "id": "hero-1440",
+      "trigger": "首屏加载完成",
+      "widths": [
+        1440
+      ]
+    },
+    {
+      "id": "circle-a",
+      "trigger": "构造圆第一道，半径 425",
+      "widths": [
+        1440
+      ]
+    },
+    {
+      "id": "circle-b",
+      "trigger": "构造圆第二道，半径 550",
+      "widths": [
+        1440
+      ]
+    },
+    {
+      "id": "circle-c",
+      "trigger": "构造圆第三道，半径 805",
+      "widths": [
+        1440
+      ]
+    },
+    {
+      "id": "open-sidekick",
+      "trigger": "滚到 #sidekick",
+      "widths": [
+        1440
+      ]
+    },
+    {
+      "id": "open-agentic",
+      "trigger": "滚到 #agentic",
+      "widths": [
+        1440
+      ]
+    },
+    {
+      "id": "open-online",
+      "trigger": "滚到 #online",
+      "widths": [
+        1440
+      ]
+    },
+    {
+      "id": "open-retail",
+      "trigger": "滚到 #retail",
+      "widths": [
+        1440
+      ]
+    },
+    {
+      "id": "open-marketing",
+      "trigger": "滚到 #marketing",
+      "widths": [
+        1440
+      ]
+    },
+    {
+      "id": "open-checkout",
+      "trigger": "滚到 #checkout",
+      "widths": [
+        1440
+      ]
+    },
+    {
+      "id": "open-operations",
+      "trigger": "滚到 #operations",
+      "widths": [
+        1440
+      ]
+    },
+    {
+      "id": "open-shop-app",
+      "trigger": "滚到 #shop-app",
+      "widths": [
+        1440
+      ]
+    },
+    {
+      "id": "open-b2b",
+      "trigger": "滚到 #b2b",
+      "widths": [
+        1440
+      ]
+    },
+    {
+      "id": "open-finance",
+      "trigger": "滚到 #finance",
+      "widths": [
+        1440
+      ]
+    },
+    {
+      "id": "open-shipping",
+      "trigger": "滚到 #shipping",
+      "widths": [
+        1440
+      ]
+    },
+    {
+      "id": "open-developer",
+      "trigger": "滚到 #developer",
+      "widths": [
+        1440
+      ]
+    }
+  ],
+  "sequences": [
+    {
+      "id": "circle-draw",
+      "input": "1800ms 描边",
+      "mapping": "timed",
+      "states": [
+        "circle-a",
+        "circle-b",
+        "circle-c"
+      ]
+    }
+  ],
+  "samples": [
+    {
+      "id": "ink",
+      "kind": "palette",
+      "state": "hero-1440"
+    },
+    {
+      "id": "frame",
+      "kind": "surface",
+      "state": "hero-1440"
+    },
+    {
+      "id": "pill",
+      "kind": "control",
+      "state": "hero-1440"
+    },
+    {
+      "id": "lines",
+      "kind": "asset",
+      "state": "circle-b"
+    },
+    {
+      "id": "surface-sidekick",
+      "kind": "surface",
+      "state": "open-sidekick"
+    },
+    {
+      "id": "surface-agentic",
+      "kind": "surface",
+      "state": "open-agentic"
+    },
+    {
+      "id": "surface-online",
+      "kind": "surface",
+      "state": "open-online"
+    },
+    {
+      "id": "surface-retail",
+      "kind": "surface",
+      "state": "open-retail"
+    },
+    {
+      "id": "surface-marketing",
+      "kind": "surface",
+      "state": "open-marketing"
+    },
+    {
+      "id": "surface-checkout",
+      "kind": "surface",
+      "state": "open-checkout"
+    },
+    {
+      "id": "surface-operations",
+      "kind": "surface",
+      "state": "open-operations"
+    },
+    {
+      "id": "surface-shop-app",
+      "kind": "surface",
+      "state": "open-shop-app"
+    },
+    {
+      "id": "surface-b2b",
+      "kind": "surface",
+      "state": "open-b2b"
+    },
+    {
+      "id": "surface-finance",
+      "kind": "surface",
+      "state": "open-finance"
+    },
+    {
+      "id": "surface-shipping",
+      "kind": "surface",
+      "state": "open-shipping"
+    },
+    {
+      "id": "surface-developer",
+      "kind": "surface",
+      "state": "open-developer"
+    }
+  ]
+}

@@ -1,0 +1,24 @@
+{
+  "id": "2026-12-06T09-53-44-598Z-scout-b0488466/003-sweep-3",
+  "path": "runs/2026-12-06T09-53-44-598Z-scout-b0488466/states/003-sweep-3",
+  "url": "https://www.shopify.com/editions/winter2026",
+  "action": {
+    "action": "sweep",
+    "label": "sweep-3",
+    "actualScrollY": 31937
+  },
+  "status": "captured",
+  "viewport": {
+    "width": 1440,
+    "height": 900
+  },
+  "files": [
+    "discovery.json",
+    "network.json"
+  ],
+  "errors": [],
+  "documentResponse": {
+    "url": "https://www.shopify.com/editions/winter2026",
+    "status": 200
+  }
+}

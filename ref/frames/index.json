@@ -1,0 +1,92 @@
+[
+  {
+    "file": "00.png",
+    "text": "Shopify Editions Winter ’26",
+    "y": 11,
+    "tag": "h1"
+  },
+  {
+    "file": "01.png",
+    "text": "The Renaissance Edition",
+    "y": 265,
+    "tag": "h2"
+  },
+  {
+    "file": "02.png",
+    "text": "Sidekick",
+    "y": 1350,
+    "tag": "h2"
+  },
+  {
+    "file": "03.png",
+    "text": "Agentic",
+    "y": 10280,
+    "tag": "h2"
+  },
+  {
+    "file": "04.png",
+    "text": "Online",
+    "y": 13015,
+    "tag": "h2"
+  },
+  {
+    "file": "05.png",
+    "text": "Retail",
+    "y": 18887,
+    "tag": "h2"
+  },
+  {
+    "file": "06.png",
+    "text": "Marketing",
+    "y": 27020,
+    "tag": "h2"
+  },
+  {
+    "file": "07.png",
+    "text": "Checkout",
+    "y": 31319,
+    "tag": "h2"
+  },
+  {
+    "file": "08.png",
+    "text": "Operations",
+    "y": 33512,
+    "tag": "h2"
+  },
+  {
+    "file": "09.png",
+    "text": "Shop app",
+    "y": 36535,
+    "tag": "h2"
+  },
+  {
+    "file": "10.png",
+    "text": "B2B",
+    "y": 38235,
+    "tag": "h2"
+  },
+  {
+    "file": "11.png",
+    "text": "Finance",
+    "y": 41125,
+    "tag": "h2"
+  },
+  {
+    "file": "12.png",
+    "text": "Shipping",
+    "y": 44231,
+    "tag": "h2"
+  },
+  {
+    "file": "13.png",
+    "text": "Developer",
+    "y": 46095,
+    "tag": "h2"
+  },
+  {
+    "file": "14.png",
+    "text": "Get notified",
+    "y": 0,
+    "tag": "h2"
+  }
+]

@@ -1,0 +1,43 @@
+{
+  "id": "2026-12-06T09-53-44-598Z-scout-b0488466/000-entry",
+  "path": "runs/2026-12-06T09-53-44-598Z-scout-b0488466/states/000-entry",
+  "url": "https://www.shopify.com/editions/winter2026",
+  "action": {
+    "action": "entry",
+    "httpStatus": 200,
+    "httpError": false
+  },
+  "status": "partial",
+  "viewport": {
+    "width": 1440,
+    "height": 900
+  },
+  "files": [
+    "discovery.json",
+    "viewport.png",
+    "component-0.json",
+    "component-1.json",
+    "component-2.json",
+    "components.json",
+    "resources.json",
+    "network.json"
+  ],
+  "errors": [
+    {
+      "phase": "crop-0.png",
+      "error": "locator.screenshot: Timeout 937.5479999999952ms exceeded.\nCall log:\n  - taking element screenshot\n"
+    },
+    {
+      "phase": "crop-1.png",
+      "error": "locator.screenshot: Timeout 1907.8099999999977ms exceeded.\nCall log:\n  - taking element screenshot\n  - waiting for fonts to load...\n  - fonts loaded\n  - attempting scroll into view action\n    - waiting for element to be stable\n"
+    },
+    {
+      "phase": "crop-2.png",
+      "error": "locator.screenshot: Timeout 1972.8669999999984ms exceeded.\nCall log:\n  - taking element screenshot\n  - waiting for fonts to load...\n  - fonts loaded\n  - attempting scroll into view action\n    - waiting for element to be stable\n"
+    }
+  ],
+  "documentResponse": {
+    "url": "https://www.shopify.com/editions/winter2026",
+    "status": 200
+  }
+}

@@ -1,0 +1,31 @@
+{
+  "selector": "main",
+  "viewport": {
+    "width": 1440,
+    "height": 900
+  },
+  "rect": {
+    "x": 0,
+    "y": 0,
+    "width": 1440,
+    "height": 54128.890625
+  },
+  "style": {
+    "display": "block",
+    "position": "relative",
+    "color": "rgb(0, 0, 0)",
+    "font-size": "14px",
+    "background-color": "rgba(0, 0, 0, 0)"
+  },
+  "children": [
+    {
+      "tag": "div"
+    },
+    {
+      "tag": "div"
+    },
+    {
+      "tag": "div"
+    }
+  ]
+}

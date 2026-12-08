@@ -1,0 +1,197 @@
+{
+  "runId": "2026-12-06T09-53-44-598Z-scout-b0488466",
+  "sourceUrl": "https://www.shopify.com/editions/winter2026",
+  "requestedUrl": "https://www.shopify.com/editions/winter2026",
+  "viewport": {
+    "width": 1440,
+    "height": 900
+  },
+  "started": "2026-12-06T09:53:44.605Z",
+  "status": "partial",
+  "states": [
+    {
+      "id": "2026-12-06T09-53-44-598Z-scout-b0488466/000-entry",
+      "path": "runs/2026-12-06T09-53-44-598Z-scout-b0488466/states/000-entry",
+      "url": "https://www.shopify.com/editions/winter2026",
+      "action": {
+        "action": "entry",
+        "httpStatus": 200,
+        "httpError": false
+      },
+      "status": "partial",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "files": [
+        "discovery.json",
+        "viewport.png",
+        "component-0.json",
+        "component-1.json",
+        "component-2.json",
+        "components.json",
+        "resources.json",
+        "network.json"
+      ],
+      "errors": [
+        {
+          "phase": "crop-0.png",
+          "error": "locator.screenshot: Timeout 937.5479999999952ms exceeded.\nCall log:\n  - taking element screenshot\n"
+        },
+        {
+          "phase": "crop-1.png",
+          "error": "locator.screenshot: Timeout 1907.8099999999977ms exceeded.\nCall log:\n  - taking element screenshot\n  - waiting for fonts to load...\n  - fonts loaded\n  - attempting scroll into view action\n    - waiting for element to be stable\n"
+        },
+        {
+          "phase": "crop-2.png",
+          "error": "locator.screenshot: Timeout 1972.8669999999984ms exceeded.\nCall log:\n  - taking element screenshot\n  - waiting for fonts to load...\n  - fonts loaded\n  - attempting scroll into view action\n    - waiting for element to be stable\n"
+        }
+      ],
+      "documentResponse": {
+        "url": "https://www.shopify.com/editions/winter2026",
+        "status": 200
+      }
+    },
+    {
+      "id": "2026-12-06T09-53-44-598Z-scout-b0488466/001-sweep-1",
+      "path": "runs/2026-12-06T09-53-44-598Z-scout-b0488466/states/001-sweep-1",
+      "url": "https://www.shopify.com/editions/winter2026",
+      "action": {
+        "action": "sweep",
+        "label": "sweep-1",
+        "actualScrollY": 10646
+      },
+      "status": "captured",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "files": [
+        "discovery.json",
+        "network.json"
+      ],
+      "errors": [],
+      "documentResponse": {
+        "url": "https://www.shopify.com/editions/winter2026",
+        "status": 200
+      }
+    },
+    {
+      "id": "2026-12-06T09-53-44-598Z-scout-b0488466/002-sweep-2",
+      "path": "runs/2026-12-06T09-53-44-598Z-scout-b0488466/states/002-sweep-2",
+      "url": "https://www.shopify.com/editions/winter2026",
+      "action": {
+        "action": "sweep",
+        "label": "sweep-2",
+        "actualScrollY": 21292
+      },
+      "status": "captured",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "files": [
+        "discovery.json",
+        "network.json"
+      ],
+      "errors": [],
+      "documentResponse": {
+        "url": "https://www.shopify.com/editions/winter2026",
+        "status": 200
+      }
+    },
+    {
+      "id": "2026-12-06T09-53-44-598Z-scout-b0488466/003-sweep-3",
+      "path": "runs/2026-12-06T09-53-44-598Z-scout-b0488466/states/003-sweep-3",
+      "url": "https://www.shopify.com/editions/winter2026",
+      "action": {
+        "action": "sweep",
+        "label": "sweep-3",
+        "actualScrollY": 31937
+      },
+      "status": "captured",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "files": [
+        "discovery.json",
+        "network.json"
+      ],
+      "errors": [],
+      "documentResponse": {
+        "url": "https://www.shopify.com/editions/winter2026",
+        "status": 200
+      }
+    },
+    {
+      "id": "2026-12-06T09-53-44-598Z-scout-b0488466/004-sweep-4",
+      "path": "runs/2026-12-06T09-53-44-598Z-scout-b0488466/states/004-sweep-4",
+      "url": "https://www.shopify.com/editions/winter2026",
+      "action": {
+        "action": "sweep",
+        "label": "sweep-4",
+        "actualScrollY": 42583
+      },
+      "status": "captured",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "files": [
+        "discovery.json",
+        "network.json"
+      ],
+      "errors": [],
+      "documentResponse": {
+        "url": "https://www.shopify.com/editions/winter2026",
+        "status": 200
+      }
+    },
+    {
+      "id": "2026-12-06T09-53-44-598Z-scout-b0488466/005-sweep-5",
+      "path": "runs/2026-12-06T09-53-44-598Z-scout-b0488466/states/005-sweep-5",
+      "url": "https://www.shopify.com/editions/winter2026",
+      "action": {
+        "action": "sweep",
+        "label": "sweep-5",
+        "actualScrollY": 53229
+      },
+      "status": "captured",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "files": [
+        "discovery.json",
+        "network.json"
+      ],
+      "errors": [],
+      "documentResponse": {
+        "url": "https://www.shopify.com/editions/winter2026",
+        "status": 200
+      }
+    }
+  ],
+  "warnings": [],
+  "settings": {
+    "ready": null,
+    "settleMs": 600,
+    "sweep": 5,
+    "maxNodes": 500,
+    "allStyles": false,
+    "selectors": []
+  },
+  "sweep": {
+    "requested": 5,
+    "positions": [
+      0,
+      10646,
+      21292,
+      31937,
+      42583,
+      53229
+    ],
+    "note": "Document scroll discovery only. Nested scrollers, gated chapters and manual gestures require explicit inspection."
+  }
+}

@@ -1,0 +1,717 @@
+{
+  "version": 1,
+  "source": "https://www.shopify.com/editions/winter2026",
+  "inventory": "ref/inventory.json",
+  "prototype": {
+    "original": "ref/prototype-original.json",
+    "built": "ref/prototype-built.json"
+  },
+  "states": [
+    {
+      "id": "hero-375",
+      "width": 375,
+      "original": {
+        "status": "observed",
+        "image": "ref/shots/original-hero-375-375.png",
+        "viewport": {
+          "width": 375,
+          "height": 812
+        },
+        "observation": "首屏加载完成"
+      },
+      "built": {
+        "status": "observed",
+        "image": "ref/shots/built-hero-375-375.png",
+        "viewport": {
+          "width": 375,
+          "height": 812
+        },
+        "observation": "首屏加载完成"
+      }
+    },
+    {
+      "id": "hero-768",
+      "width": 768,
+      "original": {
+        "status": "observed",
+        "image": "ref/shots/original-hero-768-768.png",
+        "viewport": {
+          "width": 768,
+          "height": 1024
+        },
+        "observation": "首屏加载完成"
+      },
+      "built": {
+        "status": "observed",
+        "image": "ref/shots/built-hero-768-768.png",
+        "viewport": {
+          "width": 768,
+          "height": 1024
+        },
+        "observation": "首屏加载完成"
+      }
+    },
+    {
+      "id": "hero-1440",
+      "width": 1440,
+      "original": {
+        "status": "observed",
+        "image": "ref/shots/original-hero-1440-1440.png",
+        "viewport": {
+          "width": 1440,
+          "height": 900
+        },
+        "observation": "首屏加载完成"
+      },
+      "built": {
+        "status": "observed",
+        "image": "ref/shots/built-hero-1440-1440.png",
+        "viewport": {
+          "width": 1440,
+          "height": 900
+        },
+        "observation": "首屏加载完成"
+      }
+    },
+    {
+      "id": "circle-a",
+      "width": 1440,
+      "original": {
+        "status": "observed",
+        "image": "ref/shots/original-circle-a-1440.png",
+        "viewport": {
+          "width": 1440,
+          "height": 900
+        },
+        "observation": "构造圆第一道，半径 425"
+      },
+      "built": {
+        "status": "observed",
+        "image": "ref/shots/built-circle-a-1440.png",
+        "viewport": {
+          "width": 1440,
+          "height": 900
+        },
+        "observation": "构造圆第一道，半径 425"
+      }
+    },
+    {
+      "id": "circle-b",
+      "width": 1440,
+      "original": {
+        "status": "observed",
+        "image": "ref/shots/original-circle-b-1440.png",
+        "viewport": {
+          "width": 1440,
+          "height": 900
+        },
+        "observation": "构造圆第二道，半径 550"
+      },
+      "built": {
+        "status": "observed",
+        "image": "ref/shots/built-circle-b-1440.png",
+        "viewport": {
+          "width": 1440,
+          "height": 900
+        },
+        "observation": "构造圆第二道，半径 550"
+      }
+    },
+    {
+      "id": "circle-c",
+      "width": 1440,
+      "original": {
+        "status": "observed",
+        "image": "ref/shots/original-circle-c-1440.png",
+        "viewport": {
+          "width": 1440,
+          "height": 900
+        },
+        "observation": "构造圆第三道，半径 805"
+      },
+      "built": {
+        "status": "observed",
+        "image": "ref/shots/built-circle-c-1440.png",
+        "viewport": {
+          "width": 1440,
+          "height": 900
+        },
+        "observation": "构造圆第三道，半径 805"
+      }
+    },
+    {
+      "id": "open-sidekick",
+      "width": 1440,
+      "original": {
+        "status": "observed",
+        "image": "ref/shots/original-open-sidekick-1440.png",
+        "viewport": {
+          "width": 1440,
+          "height": 900
+        },
+        "observation": "滚到 #sidekick"
+      },
+      "built": {
+        "status": "observed",
+        "image": "ref/shots/built-open-sidekick-1440.png",
+        "viewport": {
+          "width": 1440,
+          "height": 900
+        },
+        "observation": "滚到 #sidekick"
+      }
+    },
+    {
+      "id": "open-agentic",
+      "width": 1440,
+      "original": {
+        "status": "observed",
+        "image": "ref/shots/original-open-agentic-1440.png",
+        "viewport": {
+          "width": 1440,
+          "height": 900
+        },
+        "observation": "滚到 #agentic"
+      },
+      "built": {
+        "status": "observed",
+        "image": "ref/shots/built-open-agentic-1440.png",
+        "viewport": {
+          "width": 1440,
+          "height": 900
+        },
+        "observation": "滚到 #agentic"
+      }
+    },
+    {
+      "id": "open-online",
+      "width": 1440,
+      "original": {
+        "status": "observed",
+        "image": "ref/shots/original-open-online-1440.png",
+        "viewport": {
+          "width": 1440,
+          "height": 900
+        },
+        "observation": "滚到 #online"
+      },
+      "built": {
+        "status": "observed",
+        "image": "ref/shots/built-open-online-1440.png",
+        "viewport": {
+          "width": 1440,
+          "height": 900
+        },
+        "observation": "滚到 #online"
+      }
+    },
+    {
+      "id": "open-retail",
+      "width": 1440,
+      "original": {
+        "status": "observed",
+        "image": "ref/shots/original-open-retail-1440.png",
+        "viewport": {
+          "width": 1440,
+          "height": 900
+        },
+        "observation": "滚到 #retail"
+      },
+      "built": {
+        "status": "observed",
+        "image": "ref/shots/built-open-retail-1440.png",
+        "viewport": {
+          "width": 1440,
+          "height": 900
+        },
+        "observation": "滚到 #retail"
+      }
+    },
+    {
+      "id": "open-marketing",
+      "width": 1440,
+      "original": {
+        "status": "observed",
+        "image": "ref/shots/original-open-marketing-1440.png",
+        "viewport": {
+          "width": 1440,
+          "height": 900
+        },
+        "observation": "滚到 #marketing"
+      },
+      "built": {
+        "status": "observed",
+        "image": "ref/shots/built-open-marketing-1440.png",
+        "viewport": {
+          "width": 1440,
+          "height": 900
+        },
+        "observation": "滚到 #marketing"
+      }
+    },
+    {
+      "id": "open-checkout",
+      "width": 1440,
+      "original": {
+        "status": "observed",
+        "image": "ref/shots/original-open-checkout-1440.png",
+        "viewport": {
+          "width": 1440,
+          "height": 900
+        },
+        "observation": "滚到 #checkout"
+      },
+      "built": {
+        "status": "observed",
+        "image": "ref/shots/built-open-checkout-1440.png",
+        "viewport": {
+          "width": 1440,
+          "height": 900
+        },
+        "observation": "滚到 #checkout"
+      }
+    },
+    {
+      "id": "open-operations",
+      "width": 1440,
+      "original": {
+        "status": "observed",
+        "image": "ref/shots/original-open-operations-1440.png",
+        "viewport": {
+          "width": 1440,
+          "height": 900
+        },
+        "observation": "滚到 #operations"
+      },
+      "built": {
+        "status": "observed",
+        "image": "ref/shots/built-open-operations-1440.png",
+        "viewport": {
+          "width": 1440,
+          "height": 900
+        },
+        "observation": "滚到 #operations"
+      }
+    },
+    {
+      "id": "open-shop-app",
+      "width": 1440,
+      "original": {
+        "status": "observed",
+        "image": "ref/shots/original-open-shop-app-1440.png",
+        "viewport": {
+          "width": 1440,
+          "height": 900
+        },
+        "observation": "滚到 #shop-app"
+      },
+      "built": {
+        "status": "observed",
+        "image": "ref/shots/built-open-shop-app-1440.png",
+        "viewport": {
+          "width": 1440,
+          "height": 900
+        },
+        "observation": "滚到 #shop-app"
+      }
+    },
+    {
+      "id": "open-b2b",
+      "width": 1440,
+      "original": {
+        "status": "observed",
+        "image": "ref/shots/original-open-b2b-1440.png",
+        "viewport": {
+          "width": 1440,
+          "height": 900
+        },
+        "observation": "滚到 #b2b"
+      },
+      "built": {
+        "status": "observed",
+        "image": "ref/shots/built-open-b2b-1440.png",
+        "viewport": {
+          "width": 1440,
+          "height": 900
+        },
+        "observation": "滚到 #b2b"
+      }
+    },
+    {
+      "id": "open-finance",
+      "width": 1440,
+      "original": {
+        "status": "observed",
+        "image": "ref/shots/original-open-finance-1440.png",
+        "viewport": {
+          "width": 1440,
+          "height": 900
+        },
+        "observation": "滚到 #finance"
+      },
+      "built": {
+        "status": "observed",
+        "image": "ref/shots/built-open-finance-1440.png",
+        "viewport": {
+          "width": 1440,
+          "height": 900
+        },
+        "observation": "滚到 #finance"
+      }
+    },
+    {
+      "id": "open-shipping",
+      "width": 1440,
+      "original": {
+        "status": "observed",
+        "image": "ref/shots/original-open-shipping-1440.png",
+        "viewport": {
+          "width": 1440,
+          "height": 900
+        },
+        "observation": "滚到 #shipping"
+      },
+      "built": {
+        "status": "observed",
+        "image": "ref/shots/built-open-shipping-1440.png",
+        "viewport": {
+          "width": 1440,
+          "height": 900
+        },
+        "observation": "滚到 #shipping"
+      }
+    },
+    {
+      "id": "open-developer",
+      "width": 1440,
+      "original": {
+        "status": "observed",
+        "image": "ref/shots/original-open-developer-1440.png",
+        "viewport": {
+          "width": 1440,
+          "height": 900
+        },
+        "observation": "滚到 #developer"
+      },
+      "built": {
+        "status": "observed",
+        "image": "ref/shots/built-open-developer-1440.png",
+        "viewport": {
+          "width": 1440,
+          "height": 900
+        },
+        "observation": "滚到 #developer"
+      }
+    }
+  ],
+  "samples": [
+    {
+      "id": "ink",
+      "original": {
+        "values": {
+          "foreground": "rgb(255, 255, 255)",
+          "background": "rgb(0, 0, 0)",
+          "accent": "rgb(255, 255, 255)"
+        },
+        "evidence": "ref/measure-ink.json"
+      },
+      "built": {
+        "values": {
+          "foreground": "rgb(255, 255, 255)",
+          "background": "rgb(0, 0, 0)",
+          "accent": "rgb(255, 255, 255)"
+        },
+        "evidence": "ref/measure-ink-built.json"
+      },
+      "verdict": "match"
+    },
+    {
+      "id": "frame",
+      "original": {
+        "values": {
+          "layers": "1",
+          "boundary": "hairline"
+        },
+        "evidence": "ref/measure-frame.json"
+      },
+      "built": {
+        "values": {
+          "layers": "1",
+          "boundary": "hairline"
+        },
+        "evidence": "ref/built-values-frame.json"
+      },
+      "verdict": "match"
+    },
+    {
+      "id": "pill",
+      "original": {
+        "values": {
+          "color": "rgb(17, 17, 17)",
+          "background": "rgb(255, 255, 255)",
+          "border": "0px",
+          "radius": "999px",
+          "padding": "8px 14px",
+          "type": "14px sans",
+          "feedback": "none"
+        },
+        "evidence": "ref/measure-pill.json"
+      },
+      "built": {
+        "values": {
+          "color": "rgb(17, 17, 17)",
+          "background": "rgb(255, 255, 255)",
+          "border": "0px",
+          "radius": "999px",
+          "padding": "8px 14px",
+          "type": "14px sans",
+          "feedback": "none"
+        },
+        "evidence": "ref/built-values-pill.json"
+      },
+      "verdict": "match"
+    },
+    {
+      "id": "lines",
+      "strategy": "rebuild",
+      "keep": "圆半径 425、550、805 与固定叠层",
+      "change": "不复制原站绘画和视频",
+      "rights": "半径来自原站公开 SVG 的实测属性；绘画与视频未复制",
+      "original": {
+        "values": {
+          "resource": "ref/original/construction.svg",
+          "binding": "fixed overlay",
+          "shape": "circles 425 550 805",
+          "motion": "timed 1800ms"
+        },
+        "evidence": "ref/measure-lines.json"
+      },
+      "built": {
+        "values": {
+          "resource": "index.html",
+          "binding": "fixed overlay",
+          "shape": "circles 425 550 805",
+          "motion": "timed 1800ms"
+        },
+        "evidence": "ref/measure-lines-built.json"
+      },
+      "verdict": "match"
+    },
+    {
+      "id": "surface-sidekick",
+      "original": {
+        "values": {
+          "layers": "2",
+          "boundary": "hairline"
+        },
+        "evidence": "ref/measure-surface-sidekick.json"
+      },
+      "built": {
+        "values": {
+          "layers": "2",
+          "boundary": "hairline"
+        },
+        "evidence": "ref/built-values-surface-sidekick.json"
+      },
+      "verdict": "match"
+    },
+    {
+      "id": "surface-agentic",
+      "original": {
+        "values": {
+          "layers": "2",
+          "boundary": "hairline"
+        },
+        "evidence": "ref/measure-surface-agentic.json"
+      },
+      "built": {
+        "values": {
+          "layers": "2",
+          "boundary": "hairline"
+        },
+        "evidence": "ref/built-values-surface-agentic.json"
+      },
+      "verdict": "match"
+    },
+    {
+      "id": "surface-online",
+      "original": {
+        "values": {
+          "layers": "2",
+          "boundary": "hairline"
+        },
+        "evidence": "ref/measure-surface-online.json"
+      },
+      "built": {
+        "values": {
+          "layers": "2",
+          "boundary": "hairline"
+        },
+        "evidence": "ref/built-values-surface-online.json"
+      },
+      "verdict": "match"
+    },
+    {
+      "id": "surface-retail",
+      "original": {
+        "values": {
+          "layers": "2",
+          "boundary": "hairline"
+        },
+        "evidence": "ref/measure-surface-retail.json"
+      },
+      "built": {
+        "values": {
+          "layers": "2",
+          "boundary": "hairline"
+        },
+        "evidence": "ref/built-values-surface-retail.json"
+      },
+      "verdict": "match"
+    },
+    {
+      "id": "surface-marketing",
+      "original": {
+        "values": {
+          "layers": "2",
+          "boundary": "hairline"
+        },
+        "evidence": "ref/measure-surface-marketing.json"
+      },
+      "built": {
+        "values": {
+          "layers": "2",
+          "boundary": "hairline"
+        },
+        "evidence": "ref/built-values-surface-marketing.json"
+      },
+      "verdict": "match"
+    },
+    {
+      "id": "surface-checkout",
+      "original": {
+        "values": {
+          "layers": "2",
+          "boundary": "hairline"
+        },
+        "evidence": "ref/measure-surface-checkout.json"
+      },
+      "built": {
+        "values": {
+          "layers": "2",
+          "boundary": "hairline"
+        },
+        "evidence": "ref/built-values-surface-checkout.json"
+      },
+      "verdict": "match"
+    },
+    {
+      "id": "surface-operations",
+      "original": {
+        "values": {
+          "layers": "2",
+          "boundary": "hairline"
+        },
+        "evidence": "ref/measure-surface-operations.json"
+      },
+      "built": {
+        "values": {
+          "layers": "2",
+          "boundary": "hairline"
+        },
+        "evidence": "ref/built-values-surface-operations.json"
+      },
+      "verdict": "match"
+    },
+    {
+      "id": "surface-shop-app",
+      "original": {
+        "values": {
+          "layers": "2",
+          "boundary": "hairline"
+        },
+        "evidence": "ref/measure-surface-shop-app.json"
+      },
+      "built": {
+        "values": {
+          "layers": "2",
+          "boundary": "hairline"
+        },
+        "evidence": "ref/built-values-surface-shop-app.json"
+      },
+      "verdict": "match"
+    },
+    {
+      "id": "surface-b2b",
+      "original": {
+        "values": {
+          "layers": "2",
+          "boundary": "hairline"
+        },
+        "evidence": "ref/measure-surface-b2b.json"
+      },
+      "built": {
+        "values": {
+          "layers": "2",
+          "boundary": "hairline"
+        },
+        "evidence": "ref/built-values-surface-b2b.json"
+      },
+      "verdict": "match"
+    },
+    {
+      "id": "surface-finance",
+      "original": {
+        "values": {
+          "layers": "2",
+          "boundary": "hairline"
+        },
+        "evidence": "ref/measure-surface-finance.json"
+      },
+      "built": {
+        "values": {
+          "layers": "2",
+          "boundary": "hairline"
+        },
+        "evidence": "ref/built-values-surface-finance.json"
+      },
+      "verdict": "match"
+    },
+    {
+      "id": "surface-shipping",
+      "original": {
+        "values": {
+          "layers": "2",
+          "boundary": "hairline"
+        },
+        "evidence": "ref/measure-surface-shipping.json"
+      },
+      "built": {
+        "values": {
+          "layers": "2",
+          "boundary": "hairline"
+        },
+        "evidence": "ref/built-values-surface-shipping.json"
+      },
+      "verdict": "match"
+    },
+    {
+      "id": "surface-developer",
+      "original": {
+        "values": {
+          "layers": "2",
+          "boundary": "hairline"
+        },
+        "evidence": "ref/measure-surface-developer.json"
+      },
+      "built": {
+        "values": {
+          "layers": "2",
+          "boundary": "hairline"
+        },
+        "evidence": "ref/built-values-surface-developer.json"
+      },
+      "verdict": "match"
+    }
+  ]
+}

@@ -1,0 +1,2704 @@
+{
+  "chapters": [
+    {
+      "id": "sidekick",
+      "top": 1350,
+      "height": 8556,
+      "items": [
+        {
+          "tag": "h2",
+          "text": "Sidekick",
+          "size": 194,
+          "y": 1350
+        },
+        {
+          "tag": "p",
+          "text": "The AI-powered Shopify expert who's just as obsessed with your business as you are.",
+          "size": 44,
+          "y": 2496
+        },
+        {
+          "tag": "h3",
+          "text": "Insights, proactively delivered",
+          "size": 44,
+          "y": 3038
+        },
+        {
+          "tag": "h4",
+          "text": "Smart suggestions",
+          "size": 18,
+          "y": 3190
+        },
+        {
+          "tag": "p",
+          "text": "Sidekick Pulse delivers personalized recommendations and next steps for your business using market trends and data from your store.",
+          "size": 28,
+          "y": 3218
+        },
+        {
+          "tag": "h3",
+          "text": "Complexity, delegated",
+          "size": 44,
+          "y": 4093
+        },
+        {
+          "tag": "h4",
+          "text": "Custom app generation",
+          "size": 18,
+          "y": 4265
+        },
+        {
+          "tag": "p",
+          "text": "Get Sidekick to build custom apps designed specifically for your business needs.",
+          "size": 28,
+          "y": 4293
+        },
+        {
+          "tag": "p",
+          "text": "Create an event prep app that generates discounted checkout links for selected products.",
+          "size": 13,
+          "y": 4443
+        },
+        {
+          "tag": "p",
+          "text": "Create an app that checks returns and cancellation eligibility for orders.",
+          "size": 13,
+          "y": 4499
+        },
+        {
+          "tag": "p",
+          "text": "Create an app that recommends which products I need to reorder.",
+          "size": 13,
+          "y": 4597
+        },
+        {
+          "tag": "p",
+          "text": "Create a bulk B2B company importer that uploads companies from a CSV file.",
+          "size": 13,
+          "y": 4648
+        },
+        {
+          "tag": "p",
+          "text": "Create a task tracker for my whole team.",
+          "size": 13,
+          "y": 4721
+        },
+        {
+          "tag": "h4",
+          "text": "Workflow automations",
+          "size": 18,
+          "y": 5129
+        },
+        {
+          "tag": "p",
+          "text": "Describe the workflow you want to automate, and Sidekick will build it in the Shopify Flow app.",
+          "size": 28,
+          "y": 5156
+        },
+        {
+          "tag": "h4",
+          "text": "Custom analytics reports",
+          "size": 14,
+          "y": 6054
+        },
+        {
+          "tag": "h4",
+          "text": "Segmentation support",
+          "size": 14,
+          "y": 6054
+        },
+        {
+          "tag": "p",
+          "text": "Sidekick can generate custom reports and data visualizations directly in the ShopifyQL query editor.",
+          "size": 14,
+          "y": 6074
+        },
+        {
+          "tag": "p",
+          "text": "Sidekick can help you build segments or generate them from scratch.",
+          "size": 14,
+          "y": 6074
+        },
+        {
+          "tag": "h3",
+          "text": "Designs, refined",
+          "size": 44,
+          "y": 6212
+        },
+        {
+          "tag": "h4",
+          "text": "Generate theme edits",
+          "size": 18,
+          "y": 6364
+        },
+        {
+          "tag": "p",
+          "text": "Tell Sidekick the specific design updates you want and watch it adjust your theme instantly.",
+          "size": 28,
+          "y": 6391
+        },
+        {
+          "tag": "h4",
+          "text": "Studio-quality photos",
+          "size": 14,
+          "y": 7855
+        },
+        {
+          "tag": "p",
+          "text": "Prompt Sidekick to change image backgrounds, add or remove elements, and expand canvas size.",
+          "size": 14,
+          "y": 7875
+        },
+        {
+          "tag": "h4",
+          "text": "Email editing",
+          "size": 14,
+          "y": 7897
+        },
+        {
+          "tag": "h4",
+          "text": "Mobile image editor",
+          "size": 14,
+          "y": 7898
+        },
+        {
+          "tag": "p",
+          "text": "Sidekick can help you edit emails in the Shopify Messaging app email editor.",
+          "size": 14,
+          "y": 7917
+        },
+        {
+          "tag": "p",
+          "text": "Turn any image into a highly polished product shot with Sidekick using the Shopify mobile app file editor.",
+          "size": 14,
+          "y": 7918
+        },
+        {
+          "tag": "h3",
+          "text": "Tedious tasks, simplified",
+          "size": 44,
+          "y": 8071
+        },
+        {
+          "tag": "h4",
+          "text": "Shortcuts for prompts",
+          "size": 18,
+          "y": 8223
+        },
+        {
+          "tag": "p",
+          "text": "Turn your Sidekick prompts into reusable Skills, then share your favorites with the community and discover new ones to try.",
+          "size": 28,
+          "y": 8251
+        },
+        {
+          "tag": "h4",
+          "text": "Voice-powered mobile chat",
+          "size": 14,
+          "y": 9411
+        },
+        {
+          "tag": "p",
+          "text": "Speak with Sidekick on the go, right in the Shopify mobile app.",
+          "size": 14,
+          "y": 9431
+        },
+        {
+          "tag": "h4",
+          "text": "Multi-step task completion",
+          "size": 14,
+          "y": 9492
+        },
+        {
+          "tag": "p",
+          "text": "Partner with Sidekick on more complex tasks now that it can plan, write to-do lists, and take on multiple actions.",
+          "size": 14,
+          "y": 9512
+        },
+        {
+          "tag": "h4",
+          "text": "Wide-mode",
+          "size": 14,
+          "y": 9634
+        },
+        {
+          "tag": "p",
+          "text": "Sidekick goes full screen so you can tackle complex tasks with more room to work.",
+          "size": 14,
+          "y": 9634
+        },
+        {
+          "tag": "h4",
+          "text": "App discovery",
+          "size": 14,
+          "y": 9634
+        },
+        {
+          "tag": "p",
+          "text": "Sidekick can help you find, compare, and install apps.",
+          "size": 14,
+          "y": 9634
+        },
+        {
+          "tag": "h4",
+          "text": "Target selection",
+          "size": 14,
+          "y": 9690
+        },
+        {
+          "tag": "p",
+          "text": "Sidekick gives contextual answers when clicking on specific areas of the admin.",
+          "size": 14,
+          "y": 9690
+        },
+        {
+          "tag": "h4",
+          "text": "Better memory",
+          "size": 14,
+          "y": 9690
+        },
+        {
+          "tag": "p",
+          "text": "Sidekick remembers your chats and unique user preferences.",
+          "size": 14,
+          "y": 9690
+        },
+        {
+          "tag": "h4",
+          "text": "Quick company creation",
+          "size": 14,
+          "y": 9745
+        },
+        {
+          "tag": "p",
+          "text": "Sidekick can easily create B2B companies.",
+          "size": 14,
+          "y": 9745
+        },
+        {
+          "tag": "h4",
+          "text": "Money management",
+          "size": 14,
+          "y": 9745
+        },
+        {
+          "tag": "p",
+          "text": "Sidekick checks your Shopify Balance and can make transfers with your approval.",
+          "size": 14,
+          "y": 9745
+        },
+        {
+          "tag": "h4",
+          "text": "Block generation for all themes",
+          "size": 14,
+          "y": 9801
+        },
+        {
+          "tag": "p",
+          "text": "Sidekick can create custom blocks in any theme from the Shopify Theme Store.",
+          "size": 14,
+          "y": 9801
+        }
+      ]
+    },
+    {
+      "id": "agentic",
+      "top": 9906,
+      "height": 2735,
+      "items": [
+        {
+          "tag": "h4",
+          "text": "Agentic Storefronts",
+          "size": 32,
+          "y": 9906
+        },
+        {
+          "tag": "h2",
+          "text": "Agentic",
+          "size": 194,
+          "y": 10280
+        },
+        {
+          "tag": "p",
+          "text": "Sell directly in AI chats with built-in tools that syndicate your products to every AI platform.",
+          "size": 44,
+          "y": 10679
+        },
+        {
+          "tag": "h3",
+          "text": "Shopify Agentic Storefronts",
+          "size": 32,
+          "y": 11491
+        },
+        {
+          "tag": "p",
+          "text": "Manage how your brand appears to the millions of users shopping in AI chats . Your products are discoverable right in ChatGPT, Copilot, and Perplexity, with other channels coming soon.",
+          "size": 20,
+          "y": 11529
+        },
+        {
+          "tag": "p",
+          "text": "Set up your data once and Shopify Agentic Storefronts will surface your products to AI chats everywhere.",
+          "size": 14,
+          "y": 12521
+        }
+      ]
+    },
+    {
+      "id": "online",
+      "top": 12641,
+      "height": 5809,
+      "items": [
+        {
+          "tag": "h2",
+          "text": "Online",
+          "size": 194,
+          "y": 13015
+        },
+        {
+          "tag": "p",
+          "text": "Validate store changes with A/B testing and an AI tool that simulates shopping behavior.",
+          "size": 44,
+          "y": 13414
+        },
+        {
+          "tag": "h3",
+          "text": "Test and time your launches with Rollouts",
+          "size": 32,
+          "y": 14126
+        },
+        {
+          "tag": "p",
+          "text": "Schedule theme changes and A/B test with Rollouts, built directly into the admin.",
+          "size": 20,
+          "y": 14164
+        },
+        {
+          "tag": "h3",
+          "text": "Shopify SimGym app",
+          "size": 32,
+          "y": 15242
+        },
+        {
+          "tag": "p",
+          "text": "Simulate shopper behavior with AI agents that use data from billions of purchases, and get actionable recommendations before going live.",
+          "size": 20,
+          "y": 15279
+        },
+        {
+          "tag": "h3",
+          "text": "Sell on WordPress",
+          "size": 14,
+          "y": 16107
+        },
+        {
+          "tag": "p",
+          "text": "Turn your WordPress site into an online store by adding products, collections, a cart, and checkout with the Shopify plugin.",
+          "size": 14,
+          "y": 16127
+        },
+        {
+          "tag": "h3",
+          "text": "Manage store details in the theme editor",
+          "size": 14,
+          "y": 16206
+        },
+        {
+          "tag": "p",
+          "text": "Make changes to products, collections, markets, metafields, and more, all without leaving your workflow in the theme editor and across the admin.",
+          "size": 14,
+          "y": 16226
+        },
+        {
+          "tag": "h3",
+          "text": "Theme generation on mobile",
+          "size": 14,
+          "y": 16261
+        },
+        {
+          "tag": "p",
+          "text": "Design your store right from the Shopify mobile app by generating a theme, previewing it, and publishing on the go.",
+          "size": 14,
+          "y": 16281
+        },
+        {
+          "tag": "h3",
+          "text": "Over 250 Horizon theme improvements",
+          "size": 14,
+          "y": 16478
+        },
+        {
+          "tag": "p",
+          "text": "Get new animations, interactive sections, faster performance, and more when using Horizon.",
+          "size": 14,
+          "y": 16478
+        },
+        {
+          "tag": "h3",
+          "text": "2048 variants per product",
+          "size": 14,
+          "y": 16478
+        },
+        {
+          "tag": "p",
+          "text": "Create products with up to 2048 variants to manage and merchandise more diverse catalogs.",
+          "size": 14,
+          "y": 16478
+        },
+        {
+          "tag": "h3",
+          "text": "Unlisted product status",
+          "size": 14,
+          "y": 16549
+        },
+        {
+          "tag": "p",
+          "text": "Hide products from search results, collections, and more, while keeping them accessible with a direct URL.",
+          "size": 14,
+          "y": 16549
+        },
+        {
+          "tag": "h3",
+          "text": "Collections improvements",
+          "size": 14,
+          "y": 16549
+        },
+        {
+          "tag": "p",
+          "text": "Duplicate collections and exclude products from smart collections using conditional logic.",
+          "size": 14,
+          "y": 16549
+        },
+        {
+          "tag": "h3",
+          "text": "Automatic discounts for eligible customers",
+          "size": 14,
+          "y": 16620
+        },
+        {
+          "tag": "p",
+          "text": "Run targeted promotions by creating automatic discounts that target specific customers, such as VIPs.",
+          "size": 14,
+          "y": 16620
+        },
+        {
+          "tag": "h3",
+          "text": "Compare-at prices in catalogs",
+          "size": 14,
+          "y": 16620
+        },
+        {
+          "tag": "p",
+          "text": "Set up compare-at prices directly in your admin without CSV imports or APIs.",
+          "size": 14,
+          "y": 16620
+        },
+        {
+          "tag": "h3",
+          "text": "Combine bundle options",
+          "size": 14,
+          "y": 16691
+        },
+        {
+          "tag": "p",
+          "text": "Combine options, such as size and length, in the Shopify Bundles app.",
+          "size": 14,
+          "y": 16691
+        },
+        {
+          "tag": "h3",
+          "text": "Unit pricing for all",
+          "size": 14,
+          "y": 16691
+        },
+        {
+          "tag": "p",
+          "text": "Display prices by weight, volume, length, or quantity in metric, imperial, or counts, now available globally.",
+          "size": 14,
+          "y": 16691
+        },
+        {
+          "tag": "h3",
+          "text": "Vibe code with Lovable",
+          "size": 14,
+          "y": 16761
+        },
+        {
+          "tag": "p",
+          "text": "Spin up a Shopify store using Lovable that includes products, inventory, analytics, checkout, and more.",
+          "size": 14,
+          "y": 16761
+        },
+        {
+          "tag": "h3",
+          "text": "AI-powered domain discovery",
+          "size": 14,
+          "y": 16761
+        },
+        {
+          "tag": "p",
+          "text": "Get suggestions for unique and available domain names from AI. English only.",
+          "size": 14,
+          "y": 16761
+        },
+        {
+          "tag": "h3",
+          "text": "Improved theme discovery",
+          "size": 14,
+          "y": 16832
+        },
+        {
+          "tag": "p",
+          "text": "Find a theme with improved search, more precise industry filters, and templates with less manual setup.",
+          "size": 14,
+          "y": 16832
+        },
+        {
+          "tag": "h3",
+          "text": "AI-generated theme before signup",
+          "size": 14,
+          "y": 16832
+        },
+        {
+          "tag": "p",
+          "text": "Describe what you want to sell and AI will generate a custom store, even without a Shopify account.",
+          "size": 14,
+          "y": 16832
+        },
+        {
+          "tag": "h3",
+          "text": "Autofill passcode on iOS 26",
+          "size": 14,
+          "y": 16903
+        },
+        {
+          "tag": "p",
+          "text": "Customers can sign into their account without leaving the browser using Apple's iOS 26 passcode autofill.",
+          "size": 14,
+          "y": 16903
+        },
+        {
+          "tag": "h3",
+          "text": "Faster customer login with Shop",
+          "size": 14,
+          "y": 16903
+        },
+        {
+          "tag": "p",
+          "text": "Let recognized Shop users sign in to any Shopify store with one tap.",
+          "size": 14,
+          "y": 16903
+        },
+        {
+          "tag": "h3",
+          "text": "Customer sign-in with social accounts",
+          "size": 14,
+          "y": 16974
+        },
+        {
+          "tag": "p",
+          "text": "Let customers sign in to your store with Google or Facebook.",
+          "size": 14,
+          "y": 16974
+        },
+        {
+          "tag": "h3",
+          "text": "Customers can edit their email addresses",
+          "size": 14,
+          "y": 16974
+        },
+        {
+          "tag": "p",
+          "text": "Allow customers to change their email addresses themselves in their account using a one-time passcode verification.",
+          "size": 14,
+          "y": 16974
+        },
+        {
+          "tag": "h3",
+          "text": "Customizable sign-in copy",
+          "size": 14,
+          "y": 17045
+        },
+        {
+          "tag": "p",
+          "text": "Change the text on your customer sign-in and one-time-passcode pages in the theme content editor.",
+          "size": 14,
+          "y": 17045
+        },
+        {
+          "tag": "h3",
+          "text": "Introducing Tinker",
+          "size": 61,
+          "y": 17470
+        },
+        {
+          "tag": "p",
+          "text": "An app where entrepreneurs can play with the latest AI tools in a single place.",
+          "size": 28,
+          "y": 17554
+        }
+      ]
+    },
+    {
+      "id": "retail",
+      "top": 18450,
+      "height": 8198,
+      "items": [
+        {
+          "tag": "h2",
+          "text": "Retail",
+          "size": 194,
+          "y": 18887
+        },
+        {
+          "tag": "p",
+          "text": "New in-store hardware that provides unwavering reliability.",
+          "size": 44,
+          "y": 19160
+        },
+        {
+          "tag": "h3",
+          "text": "Not your standard hub",
+          "size": 32,
+          "y": 20160
+        },
+        {
+          "tag": "p",
+          "text": "The POS Hub gives you the reliability of wired connections with the processing power of a computer.",
+          "size": 20,
+          "y": 20198
+        },
+        {
+          "tag": "h3",
+          "text": "Connections that never drop",
+          "size": 32,
+          "y": 21749
+        },
+        {
+          "tag": "p",
+          "text": "Plug in card readers, printers, and scanners for the strongest, most reliable connection. No pairing required.",
+          "size": 20,
+          "y": 21787
+        },
+        {
+          "tag": "h3",
+          "text": "The only hub with processing power",
+          "size": 32,
+          "y": 23338
+        },
+        {
+          "tag": "p",
+          "text": "Built-in software keeps data flowing between your hardware and Shopify POS.",
+          "size": 20,
+          "y": 23407
+        },
+        {
+          "tag": "h3",
+          "text": "Subscriptions on POS",
+          "size": 14,
+          "y": 25401
+        },
+        {
+          "tag": "h3",
+          "text": "POS Hub-compatible scanners",
+          "size": 14,
+          "y": 25406
+        },
+        {
+          "tag": "p",
+          "text": "Allow customers to sign up for subscriptions in store on your POS using the Shopify Subscriptions app.",
+          "size": 14,
+          "y": 25421
+        },
+        {
+          "tag": "p",
+          "text": "Choose from newly integrated barcode scanners or a range of HID-compatible scanners that work with the POS Hub, iPad, and Android tablets.",
+          "size": 14,
+          "y": 25426
+        },
+        {
+          "tag": "h3",
+          "text": "POS customization in one editor",
+          "size": 14,
+          "y": 25968
+        },
+        {
+          "tag": "p",
+          "text": "Customize the customer display, smart grid, receipts, and lock screen in a single editor.",
+          "size": 14,
+          "y": 25988
+        },
+        {
+          "tag": "h3",
+          "text": "Quick count with POS",
+          "size": 14,
+          "y": 26001
+        },
+        {
+          "tag": "h3",
+          "text": "Same-day delivery with Uber Direct",
+          "size": 14,
+          "y": 26001
+        },
+        {
+          "tag": "p",
+          "text": "Scan and update inventory directly from your POS to keep stock accurate across channels. Exclusive to POS Pro.",
+          "size": 14,
+          "y": 26021
+        },
+        {
+          "tag": "p",
+          "text": "Offer fast local delivery for online orders with live tracking using Uber Direct on POS. Exclusive to Plus. US, Canada, and France only.",
+          "size": 14,
+          "y": 26021
+        },
+        {
+          "tag": "h3",
+          "text": "Markets for retail",
+          "size": 14,
+          "y": 26234
+        },
+        {
+          "tag": "p",
+          "text": "Set unique prices and publish products per retail location and online. Exclusive to POS Pro.",
+          "size": 14,
+          "y": 26234
+        },
+        {
+          "tag": "h3",
+          "text": "Retail payments in more countries",
+          "size": 14,
+          "y": 26234
+        },
+        {
+          "tag": "p",
+          "text": "Accept in-person payments, including Tap to Pay on iPhone and Android, in Luxembourg, Switzerland, and the Czech Republic.",
+          "size": 14,
+          "y": 26234
+        },
+        {
+          "tag": "h3",
+          "text": "QR code payments",
+          "size": 14,
+          "y": 26320
+        },
+        {
+          "tag": "p",
+          "text": "Let customers pay in store with iDeal, Swish, Twint, Mobilepay, and USDC by scanning a QR code and completing checkout on their phone.",
+          "size": 14,
+          "y": 26320
+        },
+        {
+          "tag": "h3",
+          "text": "Tap to Pay in more countries",
+          "size": 14,
+          "y": 26320
+        },
+        {
+          "tag": "p",
+          "text": "Let customers Tap to Pay on iPhone in Germany, Ireland, Spain, and New Zealand.",
+          "size": 14,
+          "y": 26320
+        },
+        {
+          "tag": "h3",
+          "text": "Cartes Bancaires accepted on POS",
+          "size": 14,
+          "y": 26406
+        },
+        {
+          "tag": "p",
+          "text": "Accept Cartes Bancaires (CB) branded cards from your POS in France.",
+          "size": 14,
+          "y": 26406
+        },
+        {
+          "tag": "h3",
+          "text": "Receive transfer shipments in-store",
+          "size": 14,
+          "y": 26406
+        },
+        {
+          "tag": "p",
+          "text": "Accept or reject transfers in store using the Transfers POS extension. Exclusive to POS Pro.",
+          "size": 14,
+          "y": 26406
+        },
+        {
+          "tag": "h3",
+          "text": "Customizable return receipts",
+          "size": 14,
+          "y": 26477
+        },
+        {
+          "tag": "p",
+          "text": "Create custom return and exchange receipts with your return policy, logo, and contact information using the Liquid editor.",
+          "size": 14,
+          "y": 26477
+        },
+        {
+          "tag": "h3",
+          "text": "Better in-progress return visibility",
+          "size": 14,
+          "y": 26477
+        },
+        {
+          "tag": "p",
+          "text": "Accurately track in-progress returns in your POS and easily cancel unfulfilled items.",
+          "size": 14,
+          "y": 26477
+        },
+        {
+          "tag": "h3",
+          "text": "Refund selections on POS",
+          "size": 14,
+          "y": 26548
+        },
+        {
+          "tag": "p",
+          "text": "Choose between original payment, gift card, or store credit on a dedicated refund screen.",
+          "size": 14,
+          "y": 26548
+        }
+      ]
+    },
+    {
+      "id": "marketing",
+      "top": 26649,
+      "height": 4130,
+      "items": [
+        {
+          "tag": "h2",
+          "text": "Marketing",
+          "size": 194,
+          "y": 27020
+        },
+        {
+          "tag": "p",
+          "text": "Grow your sales with a first-of-its-kind product network.",
+          "size": 44,
+          "y": 27423
+        },
+        {
+          "tag": "h3",
+          "text": "Shopify Product Network",
+          "size": 32,
+          "y": 28234
+        },
+        {
+          "tag": "p",
+          "text": "Fill merchandise gaps by choosing to instantly surface products from other Shopify brands in your search, collections, emails, and post-purchase pages, and earn a commission on every sale. US only.",
+          "size": 20,
+          "y": 28271
+        },
+        {
+          "tag": "h3",
+          "text": "Shop Campaigns expands to the online store",
+          "size": 14,
+          "y": 29595
+        },
+        {
+          "tag": "p",
+          "text": "Automatically get promoted on collections, search, and post-purchase pages on other relevant Shopify stores. US only.",
+          "size": 14,
+          "y": 29615
+        },
+        {
+          "tag": "h3",
+          "text": "Shopify Messaging supports SMS marketing",
+          "size": 14,
+          "y": 29662
+        },
+        {
+          "tag": "p",
+          "text": "Create, schedule, send, and track SMS marketing campaigns in the Shopify Messaging app.",
+          "size": 14,
+          "y": 29682
+        },
+        {
+          "tag": "h3",
+          "text": "Improved segmentation template search",
+          "size": 14,
+          "y": 30138
+        },
+        {
+          "tag": "p",
+          "text": "Browse, search, and filter through a refreshed customer segmentation template library.",
+          "size": 14,
+          "y": 30158
+        },
+        {
+          "tag": "h3",
+          "text": "Auto-translation for Shopify Forms",
+          "size": 14,
+          "y": 30217
+        },
+        {
+          "tag": "p",
+          "text": "Automatically translate forms from English into 19 other languages with the Shopify Forms app.",
+          "size": 14,
+          "y": 30237
+        },
+        {
+          "tag": "h3",
+          "text": "Target all audiences in one Shop Campaign",
+          "size": 14,
+          "y": 30419
+        },
+        {
+          "tag": "p",
+          "text": "Launch a single Shop Campaign for all audiences rather than choosing between acquisition or win back. US and Canada only.",
+          "size": 14,
+          "y": 30419
+        },
+        {
+          "tag": "h3",
+          "text": "Shop Campaigns on more channels",
+          "size": 14,
+          "y": 30419
+        },
+        {
+          "tag": "p",
+          "text": "Get promoted in new ad channels, including X, Snapchat, and Bing, and only pay when customers convert. US only.",
+          "size": 14,
+          "y": 30419
+        },
+        {
+          "tag": "h3",
+          "text": "Segment customers with product categories",
+          "size": 14,
+          "y": 30505
+        },
+        {
+          "tag": "p",
+          "text": "Create customer segments based on product categories that they have viewed or purchased.",
+          "size": 14,
+          "y": 30505
+        },
+        {
+          "tag": "h3",
+          "text": "Improved email customer segmentation",
+          "size": 14,
+          "y": 30505
+        },
+        {
+          "tag": "p",
+          "text": "Strategically target customers with intuitive segment selection and recommendations in the Shopify Messaging app.",
+          "size": 14,
+          "y": 30505
+        },
+        {
+          "tag": "h3",
+          "text": "Dynamic product sections in emails",
+          "size": 14,
+          "y": 30591
+        },
+        {
+          "tag": "p",
+          "text": "Automatically display your best selling products or specific collections when creating emails in the Shopify Messaging app.",
+          "size": 14,
+          "y": 30591
+        },
+        {
+          "tag": "h3",
+          "text": "Calendar view for messaging",
+          "size": 14,
+          "y": 30591
+        },
+        {
+          "tag": "p",
+          "text": "Schedule marketing emails and SMS in the planner and create campaigns using the recommendations section in the Shopify Messaging app.",
+          "size": 14,
+          "y": 30591
+        },
+        {
+          "tag": "h3",
+          "text": "Shopify Forms marketing consent",
+          "size": 14,
+          "y": 30678
+        },
+        {
+          "tag": "p",
+          "text": "Decide how you collect marketing consent per form with the Shopify Forms app.",
+          "size": 14,
+          "y": 30678
+        },
+        {
+          "tag": "h3",
+          "text": "Web pixels on customer accounts",
+          "size": 14,
+          "y": 30678
+        },
+        {
+          "tag": "p",
+          "text": "Run web pixels and first-party analytics on customer account pages to get more visibility into post-purchase behavior.",
+          "size": 14,
+          "y": 30678
+        }
+      ]
+    },
+    {
+      "id": "checkout",
+      "top": 30778,
+      "height": 2192,
+      "items": [
+        {
+          "tag": "h2",
+          "text": "Checkout",
+          "size": 194,
+          "y": 31319
+        },
+        {
+          "tag": "p",
+          "text": "Convert customers with personalized checkout experiences and more payment options.",
+          "size": 44,
+          "y": 31925
+        },
+        {
+          "tag": "h3",
+          "text": "Personalized Shop button",
+          "size": 14,
+          "y": 32394
+        },
+        {
+          "tag": "h3",
+          "text": "Checkout and accounts customization per market",
+          "size": 14,
+          "y": 32394
+        },
+        {
+          "tag": "p",
+          "text": "The last four digits of a customer’s saved card will appear on their Shop Pay button.",
+          "size": 14,
+          "y": 32414
+        },
+        {
+          "tag": "p",
+          "text": "Customize your checkout and customer account pages for different countries and B2B buyers directly in the editor.",
+          "size": 14,
+          "y": 32414
+        },
+        {
+          "tag": "h3",
+          "text": "Shop Pay Installments in the UK",
+          "size": 14,
+          "y": 32596
+        },
+        {
+          "tag": "p",
+          "text": "Offer Shop Pay's Buy Now, Pay Later in the UK with terms up to 24 months.",
+          "size": 14,
+          "y": 32596
+        },
+        {
+          "tag": "h3",
+          "text": "Shop Pay works with Global-e",
+          "size": 14,
+          "y": 32596
+        },
+        {
+          "tag": "p",
+          "text": "Use Shop Pay in every market, with domestic orders handled by Shopify Payments and international orders processed by Global-e.",
+          "size": 14,
+          "y": 32596
+        },
+        {
+          "tag": "h3",
+          "text": "Apple Pay in Shop Pay",
+          "size": 14,
+          "y": 32682
+        },
+        {
+          "tag": "p",
+          "text": "Apple Pay is now available as a payment method in Shop Pay .",
+          "size": 14,
+          "y": 32682
+        },
+        {
+          "tag": "h3",
+          "text": "Reminders for Shop Pay subscriptions",
+          "size": 14,
+          "y": 32682
+        },
+        {
+          "tag": "p",
+          "text": "Shop Pay automatically notifies subscribers before their payment method expires.",
+          "size": 14,
+          "y": 32682
+        },
+        {
+          "tag": "h3",
+          "text": "Switch to Shopify Payments with zero downtime",
+          "size": 14,
+          "y": 32753
+        },
+        {
+          "tag": "p",
+          "text": "Move from third-party payment processors to Shopify Payments without interrupting checkout.",
+          "size": 14,
+          "y": 32753
+        },
+        {
+          "tag": "h3",
+          "text": "Streamlined Shopify Payments onboarding",
+          "size": 14,
+          "y": 32753
+        },
+        {
+          "tag": "p",
+          "text": "Set up Shopify Payments faster with localized forms, clear guidance, fewer requirements, and help from AI to fill out forms.",
+          "size": 14,
+          "y": 32753
+        },
+        {
+          "tag": "h3",
+          "text": "More payment methods in France",
+          "size": 14,
+          "y": 32839
+        },
+        {
+          "tag": "p",
+          "text": "Accept cross-border payments in France from Bancontact in Belgium, iDEAL in the Netherlands, Twint in Switzerland, Blik and Przelewy24 in Poland, MobilePay in Denmark, and EPS in Austria.",
+          "size": 14,
+          "y": 32839
+        },
+        {
+          "tag": "h3",
+          "text": "Klarna in more countries",
+          "size": 14,
+          "y": 32839
+        },
+        {
+          "tag": "p",
+          "text": "Let customers use Klarna on Shopify Payments in Belgium, Denmark, Finland, France, Switzerland, Czechia, Ireland, and Portugal.",
+          "size": 14,
+          "y": 32839
+        }
+      ]
+    },
+    {
+      "id": "operations",
+      "top": 32971,
+      "height": 2862,
+      "items": [
+        {
+          "tag": "h2",
+          "text": "Operations",
+          "size": 194,
+          "y": 33512
+        },
+        {
+          "tag": "p",
+          "text": "Improve everyday workflows with flexible inventory modeling and trend-spotting analytics.",
+          "size": 44,
+          "y": 34117
+        },
+        {
+          "tag": "h3",
+          "text": "Flexible inventory transfers",
+          "size": 14,
+          "y": 34596
+        },
+        {
+          "tag": "p",
+          "text": "Receive items from unspecified locations, edit shipments in transit, and accurately handle more real-world inventory scenarios.",
+          "size": 14,
+          "y": 34616
+        },
+        {
+          "tag": "h3",
+          "text": "Updated metrics and widgets for Apple Watch",
+          "size": 14,
+          "y": 34669
+        },
+        {
+          "tag": "p",
+          "text": "Monitor your store from your wrist with quick access to key metrics and customizable widgets.",
+          "size": 14,
+          "y": 34689
+        },
+        {
+          "tag": "h3",
+          "text": "Quick sale in the Shopify mobile app",
+          "size": 14,
+          "y": 34939
+        },
+        {
+          "tag": "p",
+          "text": "Sell in person instantly with quick sale and accept payments with Tap to Pay or payment links.",
+          "size": 14,
+          "y": 34959
+        },
+        {
+          "tag": "h3",
+          "text": "AI-enhanced chargeback management",
+          "size": 14,
+          "y": 35141
+        },
+        {
+          "tag": "p",
+          "text": "Auto-generate dispute summaries that include key factors like delivery tracking and your policies.",
+          "size": 14,
+          "y": 35141
+        },
+        {
+          "tag": "h3",
+          "text": "Password-free login",
+          "size": 14,
+          "y": 35141
+        },
+        {
+          "tag": "p",
+          "text": "Set up passkeys to access your store securely with your fingerprint, face, or PIN.",
+          "size": 14,
+          "y": 35141
+        },
+        {
+          "tag": "h3",
+          "text": "Heatmaps in analytics",
+          "size": 14,
+          "y": 35212
+        },
+        {
+          "tag": "p",
+          "text": "View data as a heatmap across two variables, such as sales by hour and day of the week to spot your highest selling time.",
+          "size": 14,
+          "y": 35212
+        },
+        {
+          "tag": "h3",
+          "text": "Customizable top items in analytics",
+          "size": 14,
+          "y": 35212
+        },
+        {
+          "tag": "p",
+          "text": "Get a flexible view of reports by configuring the number of items displayed in visualizations, no longer limited to five.",
+          "size": 14,
+          "y": 35212
+        },
+        {
+          "tag": "h3",
+          "text": "Bot filtering in analytics",
+          "size": 14,
+          "y": 35283
+        },
+        {
+          "tag": "p",
+          "text": "Exclude bot traffic for more accurate conversion rates and cleaner data.",
+          "size": 14,
+          "y": 35283
+        },
+        {
+          "tag": "h3",
+          "text": "Comprehensive inventory history",
+          "size": 14,
+          "y": 35283
+        },
+        {
+          "tag": "p",
+          "text": "Access full inventory adjustment history with the removal of the 180-day cap.",
+          "size": 14,
+          "y": 35283
+        },
+        {
+          "tag": "h3",
+          "text": "Precise date and time controls for analytics",
+          "size": 14,
+          "y": 35338
+        },
+        {
+          "tag": "p",
+          "text": "Monitor flash sales and product drops with filters that show data down to the minute.",
+          "size": 14,
+          "y": 35338
+        },
+        {
+          "tag": "h3",
+          "text": "Flash sales with multi-location inventory",
+          "size": 14,
+          "y": 35338
+        },
+        {
+          "tag": "p",
+          "text": "Run flash sales without overselling using inventory from multiple locations.",
+          "size": 14,
+          "y": 35338
+        },
+        {
+          "tag": "h3",
+          "text": "Single-view analytics for multiple stores",
+          "size": 14,
+          "y": 35394
+        },
+        {
+          "tag": "p",
+          "text": "See organization-wide performance in one view, then filter by store and compare metrics. Exclusive to Plus.",
+          "size": 14,
+          "y": 35394
+        },
+        {
+          "tag": "h3",
+          "text": "Bin locations in the Order Printer app",
+          "size": 14,
+          "y": 35394
+        },
+        {
+          "tag": "p",
+          "text": "Pick orders faster by assigning bin locations to each SKU using a CSV or the bulk editor in the Order Printer app.",
+          "size": 14,
+          "y": 35394
+        },
+        {
+          "tag": "h3",
+          "text": "More order filtering capabilities",
+          "size": 14,
+          "y": 35464
+        },
+        {
+          "tag": "p",
+          "text": "Filter orders by custom metafields, total value, and weight for smarter fulfillment workflows in admin.",
+          "size": 14,
+          "y": 35464
+        },
+        {
+          "tag": "h3",
+          "text": "Edit unfulfilled orders with duties",
+          "size": 14,
+          "y": 35464
+        },
+        {
+          "tag": "p",
+          "text": "Duties, taxes, and totals recalculate automatically when making changes to unfulfilled orders.",
+          "size": 14,
+          "y": 35464
+        },
+        {
+          "tag": "h3",
+          "text": "Smarter safeguards for inventory updates",
+          "size": 14,
+          "y": 35535
+        },
+        {
+          "tag": "p",
+          "text": "Prevent accidental overrides when you save bulk edits with color-coded changes, a warning, and a confirmation step.",
+          "size": 14,
+          "y": 35535
+        },
+        {
+          "tag": "h3",
+          "text": "Discounts on fulfilled items",
+          "size": 14,
+          "y": 35535
+        },
+        {
+          "tag": "p",
+          "text": "Issue refunds by applying discounts to fulfilled products for accurate taxes and reporting.",
+          "size": 14,
+          "y": 35535
+        },
+        {
+          "tag": "h3",
+          "text": "Preview workflow results in Flow",
+          "size": 14,
+          "y": 35606
+        },
+        {
+          "tag": "p",
+          "text": "Test workflows in the Shopify Flow app before going live and adjust logic without impacting real store data.",
+          "size": 14,
+          "y": 35606
+        },
+        {
+          "tag": "h3",
+          "text": "Redesigned Flow editor",
+          "size": 14,
+          "y": 35606
+        },
+        {
+          "tag": "p",
+          "text": "Build large automations in the Shopify Flow app with more workspace in the vertical layout.",
+          "size": 14,
+          "y": 35606
+        },
+        {
+          "tag": "h3",
+          "text": "Cancel workflow runs in Flow",
+          "size": 14,
+          "y": 35677
+        },
+        {
+          "tag": "p",
+          "text": "Stop automations by cancelling a run or multiple runs in the Shopify Flow app.",
+          "size": 14,
+          "y": 35677
+        },
+        {
+          "tag": "h3",
+          "text": "Store credit email notifications",
+          "size": 14,
+          "y": 35677
+        },
+        {
+          "tag": "p",
+          "text": "Notify customers when store credit has been issued with a customizable email.",
+          "size": 14,
+          "y": 35677
+        },
+        {
+          "tag": "h3",
+          "text": "Enhanced Managed Markets",
+          "size": 14,
+          "y": 35732
+        },
+        {
+          "tag": "p",
+          "text": "Sell internationally with instant compliance checks, faster payouts, and full Harmonized System code control. US only.",
+          "size": 14,
+          "y": 35732
+        }
+      ]
+    },
+    {
+      "id": "shop-app",
+      "top": 35833,
+      "height": 2402,
+      "items": [
+        {
+          "tag": "h2",
+          "text": "Shop app",
+          "size": 194,
+          "y": 36535
+        },
+        {
+          "tag": "p",
+          "text": "Reach millions of high-intent shoppers with personalized buying experiences.",
+          "size": 44,
+          "y": 36979
+        },
+        {
+          "tag": "h3",
+          "text": "Deals feed",
+          "size": 14,
+          "y": 37668
+        },
+        {
+          "tag": "p",
+          "text": "Highlight discounts, price drops, and Shop Campaigns in the dedicated Deals feed in Shop .",
+          "size": 14,
+          "y": 37688
+        },
+        {
+          "tag": "h3",
+          "text": "Shoppable videos",
+          "size": 14,
+          "y": 37777
+        },
+        {
+          "tag": "h3",
+          "text": "Dynamic storefronts",
+          "size": 14,
+          "y": 37785
+        },
+        {
+          "tag": "p",
+          "text": "Add shoppable videos to Shop and AI will optimize their distribution with built-in ranking and recommendations.",
+          "size": 14,
+          "y": 37797
+        },
+        {
+          "tag": "p",
+          "text": "Automatically personalize your Shop storefront with relevant products for each shopper.",
+          "size": 14,
+          "y": 37805
+        },
+        {
+          "tag": "h3",
+          "text": "Customizable product pages",
+          "size": 14,
+          "y": 37987
+        },
+        {
+          "tag": "p",
+          "text": "Design your Shop product pages with custom sections, videos, and branding, then preview how they look before going live.",
+          "size": 14,
+          "y": 37987
+        },
+        {
+          "tag": "h3",
+          "text": "Better product discovery in Shop Minis",
+          "size": 14,
+          "y": 37987
+        },
+        {
+          "tag": "p",
+          "text": "Your products automatically appear in immersive experiences, such as virtual try-on and outfit tracking, for relevant shoppers.",
+          "size": 14,
+          "y": 37987
+        },
+        {
+          "tag": "h3",
+          "text": "Order tracking in 21 more countries",
+          "size": 14,
+          "y": 38073
+        },
+        {
+          "tag": "p",
+          "text": "Shoppers can track purchases in Germany, France, Italy, Spain, New Zealand, Mexico, Switzerland, Denmark, Belgium, Sweden, Norway, Poland, Romania, Portugal, Lithuania, the Czech Republic, the Netherlands, Austria, Finland, Estonia, and Latvia.",
+          "size": 14,
+          "y": 38073
+        }
+      ]
+    },
+    {
+      "id": "b2b",
+      "top": 38235,
+      "height": 2890,
+      "items": [
+        {
+          "tag": "h2",
+          "text": "B2B",
+          "size": 194,
+          "y": 38235
+        },
+        {
+          "tag": "p",
+          "text": "Take your wholesale business global, discover new retailers, and get paid in more ways.",
+          "size": 44,
+          "y": 39382
+        },
+        {
+          "tag": "h3",
+          "text": "Shopify Collective available globally",
+          "size": 14,
+          "y": 39946
+        },
+        {
+          "tag": "h3",
+          "text": "ACH payments for B2B",
+          "size": 14,
+          "y": 39946
+        },
+        {
+          "tag": "p",
+          "text": "Source and sell other Shopify brands directly from the admin using Shopify Collective , now available in 35 additional countries.",
+          "size": 14,
+          "y": 39966
+        },
+        {
+          "tag": "p",
+          "text": "Accept ACH bank payments at checkout with Shopify Payments, and charge saved accounts directly from the admin. Exclusive to Plus. US only.",
+          "size": 14,
+          "y": 39967
+        },
+        {
+          "tag": "h3",
+          "text": "Suppliers can discover retailers",
+          "size": 14,
+          "y": 40434
+        },
+        {
+          "tag": "p",
+          "text": "Discover and connect with new retail partners using the Shopify Collective retailer directory.",
+          "size": 14,
+          "y": 40454
+        },
+        {
+          "tag": "h3",
+          "text": "Payment requests per fulfillment",
+          "size": 14,
+          "y": 40493
+        },
+        {
+          "tag": "p",
+          "text": "Send a separate payment request for each shipment of a multi-shipment order. Exclusive to Plus.",
+          "size": 14,
+          "y": 40513
+        },
+        {
+          "tag": "h3",
+          "text": "Store credit for B2B",
+          "size": 14,
+          "y": 40695
+        },
+        {
+          "tag": "p",
+          "text": "Issue store credit to company locations from their location profile or when refunding orders.",
+          "size": 14,
+          "y": 40695
+        },
+        {
+          "tag": "h3",
+          "text": "Pickup in store for B2B",
+          "size": 14,
+          "y": 40695
+        },
+        {
+          "tag": "p",
+          "text": "Let B2B customers select pick up as a delivery option at checkout.",
+          "size": 14,
+          "y": 40695
+        },
+        {
+          "tag": "h3",
+          "text": "Dynamic payment terms and deposits",
+          "size": 14,
+          "y": 40765
+        },
+        {
+          "tag": "p",
+          "text": "Use third-party or custom apps powered by Shopify Functions to set dynamic payment terms and deposit requirements. Exclusive to Plus.",
+          "size": 14,
+          "y": 40765
+        },
+        {
+          "tag": "h3",
+          "text": "Create rules for order review",
+          "size": 14,
+          "y": 40765
+        },
+        {
+          "tag": "p",
+          "text": "Set dynamic rules to determine which orders need review based on conditions like order values and products, using apps powered by Shopify Functions. Exclusive to Plus.",
+          "size": 14,
+          "y": 40765
+        },
+        {
+          "tag": "h3",
+          "text": "New B2B-compatible apps",
+          "size": 14,
+          "y": 40867
+        },
+        {
+          "tag": "p",
+          "text": "Offer quote requests, custom buyer roles, shopping lists, and more using 11 apps compatible with B2B.",
+          "size": 14,
+          "y": 40867
+        },
+        {
+          "tag": "h3",
+          "text": "Instant product imports for retailers",
+          "size": 14,
+          "y": 40867
+        },
+        {
+          "tag": "p",
+          "text": "Create public price lists that let retailers import products into their stores without waiting for approval on Shopify Collective .",
+          "size": 14,
+          "y": 40867
+        },
+        {
+          "tag": "h3",
+          "text": "ERP systems integration",
+          "size": 14,
+          "y": 40938
+        },
+        {
+          "tag": "p",
+          "text": "Sync companies, orders, and payment terms to NetSuite, BrightPearl, Fulfil, Sage, or Acumatica using pre-built integrations by Patchworks, Fulfil, and Kensium.",
+          "size": 14,
+          "y": 40938
+        },
+        {
+          "tag": "h3",
+          "text": "Improved product import for retailers",
+          "size": 14,
+          "y": 40938
+        },
+        {
+          "tag": "p",
+          "text": "Publish imported products to all channels by default on Shopify Collective .",
+          "size": 14,
+          "y": 40938
+        },
+        {
+          "tag": "h3",
+          "text": "Shopify and EDI workflows connect",
+          "size": 14,
+          "y": 41024
+        },
+        {
+          "tag": "p",
+          "text": "Sync EDI purchase orders from Crstl and SPS Commerce directly with your admin as draft orders, using pre-built integrations.",
+          "size": 14,
+          "y": 41024
+        },
+        {
+          "tag": "h3",
+          "text": "Horizon themes work with B2B",
+          "size": 14,
+          "y": 41024
+        },
+        {
+          "tag": "p",
+          "text": "All Horizon themes support built-in volume pricing, quantity rules, and quick order lists.",
+          "size": 14,
+          "y": 41024
+        }
+      ]
+    },
+    {
+      "id": "finance",
+      "top": 41125,
+      "height": 2404,
+      "items": [
+        {
+          "tag": "h2",
+          "text": "Finance",
+          "size": 194,
+          "y": 41125
+        },
+        {
+          "tag": "p",
+          "text": "Modern financial tools designed for growing your business and getting that coin.",
+          "size": 44,
+          "y": 42271
+        },
+        {
+          "tag": "h3",
+          "text": "Automatic transfers in Shopify Balance",
+          "size": 14,
+          "y": 42735
+        },
+        {
+          "tag": "p",
+          "text": "Set rules in Shopify Balance to automatically split each payout across accounts, such as expenses, inventory, marketing, and savings. US only.",
+          "size": 14,
+          "y": 42755
+        },
+        {
+          "tag": "h3",
+          "text": "Staff cards with spend controls",
+          "size": 14,
+          "y": 42830
+        },
+        {
+          "tag": "h3",
+          "text": "Continuous funding with the Shopify Capital flex account",
+          "size": 14,
+          "y": 42850
+        },
+        {
+          "tag": "p",
+          "text": "Issue Shopify Balance cards to staff and set spend controls. US only.",
+          "size": 14,
+          "y": 42850
+        },
+        {
+          "tag": "p",
+          "text": "Apply once for ongoing access to funding with Shopify Capital and only pay fees on your outstanding balance. Get replenished funds, subject to approval, as you repay. US only.",
+          "size": 14,
+          "y": 42870
+        },
+        {
+          "tag": "h3",
+          "text": "Shopify Capital in more European countries",
+          "size": 14,
+          "y": 43068
+        },
+        {
+          "tag": "p",
+          "text": "Access fast funding with adjustable repayment terms in the Netherlands, Spain, and Ireland with Shopify Capital .",
+          "size": 14,
+          "y": 43068
+        },
+        {
+          "tag": "h3",
+          "text": "Track international profit margins",
+          "size": 14,
+          "y": 43068
+        },
+        {
+          "tag": "p",
+          "text": "Compare actual and estimated costs by market, including duties, taxes, and shipping adjustments.",
+          "size": 14,
+          "y": 43068
+        },
+        {
+          "tag": "h3",
+          "text": "Credits on USDC transactions",
+          "size": 14,
+          "y": 43138
+        },
+        {
+          "tag": "p",
+          "text": "Earn automatic credits on every order paid with USDC, which appear in your order timeline and payouts—paid in fiat or USDC on settlement. US, Mexico, and Hong Kong only.",
+          "size": 14,
+          "y": 43138
+        },
+        {
+          "tag": "h3",
+          "text": "Same-day ACH transfers",
+          "size": 14,
+          "y": 43138
+        },
+        {
+          "tag": "p",
+          "text": "Send money from your Shopify Balance account by 1pm ET to have transfers arrive the same business day. US only.",
+          "size": 14,
+          "y": 43138
+        },
+        {
+          "tag": "h3",
+          "text": "Unified card dispute",
+          "size": 14,
+          "y": 43240
+        },
+        {
+          "tag": "p",
+          "text": "File and track disputes directly from both Shopify Balance and Shopify Credit transactions lists in a clear, self-serve flow. US only.",
+          "size": 14,
+          "y": 43240
+        },
+        {
+          "tag": "h3",
+          "text": "Increased Shopify Credit rewards cap",
+          "size": 14,
+          "y": 43240
+        },
+        {
+          "tag": "p",
+          "text": "Earn 3% cashback on up to $250,000 in eligible purchases on your top spend category annually, and 1% after with Shopify Credit. Earn 1% for all other eligible categories. US only.",
+          "size": 14,
+          "y": 43240
+        },
+        {
+          "tag": "h3",
+          "text": "Dynamic credit limits",
+          "size": 14,
+          "y": 43342
+        },
+        {
+          "tag": "p",
+          "text": "Get access to a credit limit that automatically adjusts based on your sales, utilization, and repayments with Shopify Credit . US only.",
+          "size": 14,
+          "y": 43342
+        },
+        {
+          "tag": "h3",
+          "text": "Add checks in Shopify Balance",
+          "size": 14,
+          "y": 43342
+        },
+        {
+          "tag": "p",
+          "text": "Add checks directly to your Shopify Balance account using the Shopify mobile app with no fees. US only.",
+          "size": 14,
+          "y": 43342
+        },
+        {
+          "tag": "h3",
+          "text": "Real‑time fraud alerts for Shopify cards",
+          "size": 14,
+          "y": 43428
+        },
+        {
+          "tag": "p",
+          "text": "Get SMS fraud alerts for suspicious activity on Shopify Balance and Shopify Credit . US only.",
+          "size": 14,
+          "y": 43428
+        }
+      ]
+    },
+    {
+      "id": "shipping",
+      "top": 43529,
+      "height": 2220,
+      "items": [
+        {
+          "tag": "h2",
+          "text": "Shipping",
+          "size": 194,
+          "y": 44231
+        },
+        {
+          "tag": "p",
+          "text": "Ship confidently and cheetah-fast with more label, partner, and carrier options.",
+          "size": 44,
+          "y": 44675
+        },
+        {
+          "tag": "h3",
+          "text": "FedEx return labels",
+          "size": 14,
+          "y": 45227
+        },
+        {
+          "tag": "h3",
+          "text": "Default package per variant",
+          "size": 14,
+          "y": 45227
+        },
+        {
+          "tag": "p",
+          "text": "Create, send, and track FedEx return labels in the Shopify admin with discounted pay‑on‑scan rates. US only.",
+          "size": 14,
+          "y": 45247
+        },
+        {
+          "tag": "p",
+          "text": "Set a default package for each variant to get more accurate shipping rates at checkout and buy labels faster for single‑item orders.",
+          "size": 14,
+          "y": 45247
+        },
+        {
+          "tag": "h3",
+          "text": "Custom sender name on labels",
+          "size": 14,
+          "y": 45444
+        },
+        {
+          "tag": "p",
+          "text": "Choose the sender name that appears on your shipping labels to protect privacy, satisfy legal requirements, and keep gifts discreet.",
+          "size": 14,
+          "y": 45444
+        },
+        {
+          "tag": "h3",
+          "text": "More logistics partners",
+          "size": 14,
+          "y": 45444
+        },
+        {
+          "tag": "p",
+          "text": "Choose from more third‑party fulfillment partners, including Amazon, Bigblue, DHL, GoBolt, and Mayple, and track performance in the Shopify Fulfillment Network .",
+          "size": 14,
+          "y": 45444
+        },
+        {
+          "tag": "h3",
+          "text": "Expanded US and Canada cross-border labels",
+          "size": 14,
+          "y": 45546
+        },
+        {
+          "tag": "p",
+          "text": "Buy DHL Express Delivered Duty Paid (DDP) or Delivered Duty Unpaid (DDU) and Canada Post DDP labels in Canada, and buy DHL eCommerce DDU labels in the US—directly in the admin.",
+          "size": 14,
+          "y": 45546
+        },
+        {
+          "tag": "h3",
+          "text": "More global shipping carriers",
+          "size": 14,
+          "y": 45546
+        },
+        {
+          "tag": "p",
+          "text": "Buy shipping labels directly in the admin for Royal Mail in the UK, Australia Post in Australia, and DHL Express in Canada.",
+          "size": 14,
+          "y": 45546
+        },
+        {
+          "tag": "h3",
+          "text": "In-progress fulfillment status",
+          "size": 14,
+          "y": 45648
+        },
+        {
+          "tag": "p",
+          "text": "Mark orders as in progress, add timeline notes, run bulk actions, and manage statuses in a redesigned fulfillment card.",
+          "size": 14,
+          "y": 45648
+        }
+      ]
+    },
+    {
+      "id": "developer",
+      "top": 45748,
+      "height": 8381,
+      "items": [
+        {
+          "tag": "h2",
+          "text": "Developer",
+          "size": 194,
+          "y": 46095
+        },
+        {
+          "tag": "p",
+          "text": "A completely new way to build for commerce with the power of AI.",
+          "size": 44,
+          "y": 46548
+        },
+        {
+          "tag": "h3",
+          "text": "Agentic Commerce",
+          "size": 32,
+          "y": 47050
+        },
+        {
+          "tag": "h4",
+          "text": "Build commerce agents",
+          "size": 32,
+          "y": 47370
+        },
+        {
+          "tag": "p",
+          "text": "Bring native shopping into AI conversations with access to the Shopify Catalog API and Checkout MCP, all from the new Dev Dash.",
+          "size": 20,
+          "y": 47408
+        },
+        {
+          "tag": "h3",
+          "text": "Shopify Catalog for all",
+          "size": 14,
+          "y": 48319
+        },
+        {
+          "tag": "h3",
+          "text": "Checkout Kit for web",
+          "size": 14,
+          "y": 48319
+        },
+        {
+          "tag": "p",
+          "text": "Search billions of products across Shopify merchants using MCP tools or REST—and soon, select partners can access a direct catalog feed.",
+          "size": 14,
+          "y": 48339
+        },
+        {
+          "tag": "p",
+          "text": "Bring a merchant’s checkout to any agentic flow in a browser with a JS library that renders in a pop-up or a new tab—also available in Swift, Android, and React Native.",
+          "size": 14,
+          "y": 48339
+        },
+        {
+          "tag": "h3",
+          "text": "Sidekick",
+          "size": 32,
+          "y": 48497
+        },
+        {
+          "tag": "h3",
+          "text": "Sidekick recommends apps",
+          "size": 14,
+          "y": 49016
+        },
+        {
+          "tag": "h3",
+          "text": "Sidekick app extensions",
+          "size": 14,
+          "y": 49016
+        },
+        {
+          "tag": "p",
+          "text": "Merchants can find and install apps directly in Sidekick, with Built for Shopify apps receiving higher prioritization and clear badges.",
+          "size": 14,
+          "y": 49036
+        },
+        {
+          "tag": "p",
+          "text": "Build Sidekick app extensions that let merchants access your app's data and invoke app actions from Sidekick.",
+          "size": 14,
+          "y": 49036
+        },
+        {
+          "tag": "h3",
+          "text": "Apps + Themes",
+          "size": 32,
+          "y": 49178
+        },
+        {
+          "tag": "h3",
+          "text": "Improved discovery for Built for Shopify apps",
+          "size": 14,
+          "y": 49265
+        },
+        {
+          "tag": "p",
+          "text": "Built for Shopify apps are featured more prominently on the Shopify App Store homepage and in recommendation sections.",
+          "size": 14,
+          "y": 49265
+        },
+        {
+          "tag": "h3",
+          "text": "60-day grace period on Built for Shopify",
+          "size": 14,
+          "y": 49265
+        },
+        {
+          "tag": "p",
+          "text": "Get 60 days to resolve issues across all automated criteria failures while retaining your Built for Shopify badge.",
+          "size": 14,
+          "y": 49265
+        },
+        {
+          "tag": "h3",
+          "text": "Improved theme discovery",
+          "size": 14,
+          "y": 49351
+        },
+        {
+          "tag": "p",
+          "text": "Themes are more discoverable with embedded demos and smarter filters.",
+          "size": 14,
+          "y": 49351
+        },
+        {
+          "tag": "h3",
+          "text": "Clearer app store requirements",
+          "size": 14,
+          "y": 49351
+        },
+        {
+          "tag": "p",
+          "text": "Get your app review-ready faster with streamlined requirements and clearer documentation.",
+          "size": 14,
+          "y": 49351
+        },
+        {
+          "tag": "h3",
+          "text": "Regional admin performance data optimization",
+          "size": 14,
+          "y": 49422
+        },
+        {
+          "tag": "p",
+          "text": "Access regional Web Vitals data to pinpoint slowdowns and optimize your app to deliver faster admin experiences.",
+          "size": 14,
+          "y": 49422
+        },
+        {
+          "tag": "h3",
+          "text": "Platform + Tools",
+          "size": 32,
+          "y": 49547
+        },
+        {
+          "tag": "h3",
+          "text": "Build with full MCP support",
+          "size": 32,
+          "y": 49653
+        },
+        {
+          "tag": "p",
+          "text": "Code faster with Shopify Dev MCP that validates every API call in real-time, catches errors before you see them, and generates production-ready code.",
+          "size": 14,
+          "y": 50203
+        },
+        {
+          "tag": "h3",
+          "text": "Seamless workflows with the Admin Intents API",
+          "size": 14,
+          "y": 50773
+        },
+        {
+          "tag": "p",
+          "text": "Launch admin workflows for creating, editing, and managing Shopify resources with a single line of code.",
+          "size": 14,
+          "y": 50793
+        },
+        {
+          "tag": "h3",
+          "text": "Faster bulk operations",
+          "size": 14,
+          "y": 50869
+        },
+        {
+          "tag": "p",
+          "text": "Shopify's bulk operations API now supports all Admin API mutations, accepts 100MB files, and runs up to five concurrent operations.",
+          "size": 14,
+          "y": 50889
+        },
+        {
+          "tag": "h3",
+          "text": "Improved metafields and metaobjects",
+          "size": 14,
+          "y": 51428
+        },
+        {
+          "tag": "p",
+          "text": "Metafields and metaobjects render faster on storefronts, support richer query filtering, allow higher entry limits, and more.",
+          "size": 14,
+          "y": 51448
+        },
+        {
+          "tag": "h3",
+          "text": "Introducing Tangle",
+          "size": 14,
+          "y": 51509
+        },
+        {
+          "tag": "p",
+          "text": "Build ML and data pipelines collaboratively with an open-source experimentation platform that comes with a powerful visual editor.",
+          "size": 14,
+          "y": 51529
+        },
+        {
+          "tag": "h3",
+          "text": "Binary testing in Shopify Functions",
+          "size": 14,
+          "y": 51651
+        },
+        {
+          "tag": "p",
+          "text": "Build tests from real production data and catch breaking changes before they hit production when you migrate from JavaScript to Rust.",
+          "size": 14,
+          "y": 51651
+        },
+        {
+          "tag": "h3",
+          "text": "Shopify Dev MCP supports Hydrogen and Shopify API",
+          "size": 14,
+          "y": 51651
+        },
+        {
+          "tag": "p",
+          "text": "Access documentation for Hydrogen and Storefront API in the Dev MCP to build headless Shopify stores with AI coding tools such as Cursor or Claude Code.",
+          "size": 14,
+          "y": 51651
+        },
+        {
+          "tag": "h3",
+          "text": "Liquid support in Shopify Dev MCP",
+          "size": 14,
+          "y": 51737
+        },
+        {
+          "tag": "p",
+          "text": "Validate Liquid code in Shopify Dev MCP to catch errors before deployment.",
+          "size": 14,
+          "y": 51737
+        },
+        {
+          "tag": "h3",
+          "text": "Shopify Dev MCP supports POS UI extensions",
+          "size": 14,
+          "y": 51737
+        },
+        {
+          "tag": "p",
+          "text": "Build POS UI extensions faster with AI using Shopify Dev MCP, which pulls right from the POS dev docs, generates valid code, and cuts errors.",
+          "size": 14,
+          "y": 51737
+        },
+        {
+          "tag": "h3",
+          "text": "Shopify Functions replace Scripts in 2026",
+          "size": 14,
+          "y": 51824
+        },
+        {
+          "tag": "p",
+          "text": "In June 2026, Shopify Functions will replace Scripts with faster execution and increased parity for a safer migration.",
+          "size": 14,
+          "y": 51824
+        },
+        {
+          "tag": "h3",
+          "text": "Dev Assistant supports all of Shopify",
+          "size": 14,
+          "y": 51824
+        },
+        {
+          "tag": "p",
+          "text": "Get access to the full developer platform with the upgraded Dev Assistant, which surfaces targeted documentation and code examples based on what you're trying to build.",
+          "size": 14,
+          "y": 51824
+        },
+        {
+          "tag": "h3",
+          "text": "Enhanced security with token expiry",
+          "size": 14,
+          "y": 51925
+        },
+        {
+          "tag": "p",
+          "text": "Use expiring tokens to make your app more secure with OAuth 2.0-compliant token refresh, including programmatic exchange for existing non-expiring tokens.",
+          "size": 14,
+          "y": 51925
+        },
+        {
+          "tag": "h3",
+          "text": "Enhanced Dev Console",
+          "size": 14,
+          "y": 51925
+        },
+        {
+          "tag": "p",
+          "text": "Clean up dev previews, uninstall apps, and open the Dev Dashboard directly from the console.",
+          "size": 14,
+          "y": 51925
+        },
+        {
+          "tag": "h3",
+          "text": "Multi-environment theme commands",
+          "size": 14,
+          "y": 52011
+        },
+        {
+          "tag": "p",
+          "text": "Execute theme commands in the CLI for multiple environments simultaneously, enabling bulk operations across different stores.",
+          "size": 14,
+          "y": 52011
+        },
+        {
+          "tag": "h3",
+          "text": "Polaris unified UI components expand to POS",
+          "size": 14,
+          "y": 52011
+        },
+        {
+          "tag": "p",
+          "text": "Build POS extensions with Polaris web components using a standardized, web-component-based UI system.",
+          "size": 14,
+          "y": 52011
+        },
+        {
+          "tag": "h3",
+          "text": "Discount code rejection with Shopify Functions",
+          "size": 14,
+          "y": 52098
+        },
+        {
+          "tag": "p",
+          "text": "Use Shopify Functions to reject discount codes and include an associated custom message displayed at checkout.",
+          "size": 14,
+          "y": 52098
+        },
+        {
+          "tag": "h3",
+          "text": "Storefronts + Extensions",
+          "size": 32,
+          "y": 52222
+        },
+        {
+          "tag": "h3",
+          "text": "Shop Minis SDK",
+          "size": 14,
+          "y": 52764
+        },
+        {
+          "tag": "p",
+          "text": "Build Shop Minis to create immersive shopping experiences, such as virtual try-on and live shopping, and distribute them directly to Shop app users.",
+          "size": 14,
+          "y": 52784
+        },
+        {
+          "tag": "h3",
+          "text": "POS Extensions Storage API",
+          "size": 14,
+          "y": 52879
+        },
+        {
+          "tag": "p",
+          "text": "Reduce API calls and improve performance with persistent, namespaced storage inside the POS app.",
+          "size": 14,
+          "y": 52899
+        },
+        {
+          "tag": "h3",
+          "text": "Unlisted product status value",
+          "size": 14,
+          "y": 53021
+        },
+        {
+          "tag": "p",
+          "text": "Build support for the unlisted product status to hide products from search results, collections, and more, while keeping them accessible with a direct URL.",
+          "size": 14,
+          "y": 53021
+        },
+        {
+          "tag": "h3",
+          "text": "Combine bundle options with the Admin API",
+          "size": 14,
+          "y": 53021
+        },
+        {
+          "tag": "p",
+          "text": "Use the Admin API to let merchants combine bundle options, such as size and length, into one selection.",
+          "size": 14,
+          "y": 53021
+        },
+        {
+          "tag": "h3",
+          "text": "Due on fulfillment terms for pre-orders",
+          "size": 14,
+          "y": 53107
+        },
+        {
+          "tag": "p",
+          "text": "Pre-order apps support customers paying a deposit at checkout and the remaining balance when the order is fulfilled.",
+          "size": 14,
+          "y": 53107
+        },
+        {
+          "tag": "h3",
+          "text": "New code editor for themes",
+          "size": 14,
+          "y": 53107
+        },
+        {
+          "tag": "p",
+          "text": "Get Liquid code editing with multi-file search, syntax highlighting, intelligent autocomplete, keyboard shortcuts, side-by-side version diffs, and more.",
+          "size": 14,
+          "y": 53107
+        },
+        {
+          "tag": "h3",
+          "text": "Storefront MCP works with Hydrogen stores",
+          "size": 14,
+          "y": 53193
+        },
+        {
+          "tag": "p",
+          "text": "Use Storefront MCP with Hydrogen to build agents that can tailor recommendations, assist with cart building, and hand off to checkout.",
+          "size": 14,
+          "y": 53193
+        },
+        {
+          "tag": "h3",
+          "text": "AI discovery for headless stores",
+          "size": 14,
+          "y": 53193
+        },
+        {
+          "tag": "p",
+          "text": "Headless stores are discoverable in AI chats like ChatGPT and Perplexity by automatically being part of the Shopify Catalog.",
+          "size": 14,
+          "y": 53193
+        },
+        {
+          "tag": "h3",
+          "text": "Nested cart lines",
+          "size": 14,
+          "y": 53279
+        },
+        {
+          "tag": "p",
+          "text": "Build support for merchants to nest cart lines in cart, checkout, and post-purchase views for product add-ons, such as extended warranties.",
+          "size": 14,
+          "y": 53279
+        },
+        {
+          "tag": "h3",
+          "text": "Native wallet buttons before checkout",
+          "size": 14,
+          "y": 53279
+        },
+        {
+          "tag": "p",
+          "text": "Add Shop Pay and Apple Pay wallet buttons on PDP and Cart pages in mobile apps using the Checkout Kit.",
+          "size": 14,
+          "y": 53279
+        },
+        {
+          "tag": "h3",
+          "text": "Discount eligibility context field",
+          "size": 14,
+          "y": 53365
+        },
+        {
+          "tag": "p",
+          "text": "Natively support targeted automatic discounts for customer segments, like VIP, without needing Shopify Scripts.",
+          "size": 14,
+          "y": 53365
+        },
+        {
+          "tag": "h3",
+          "text": "Payment requirement removed on subscriptions",
+          "size": 14,
+          "y": 53365
+        },
+        {
+          "tag": "p",
+          "text": "Import existing subscribers via API, even if their payment method is missing or expired—just collect or update the details later.",
+          "size": 14,
+          "y": 53365
+        },
+        {
+          "tag": "h3",
+          "text": "POS UI extensions for cart line items",
+          "size": 14,
+          "y": 53436
+        },
+        {
+          "tag": "p",
+          "text": "Add contextual actions to an individual POS cart line item, such as dynamic bundles.",
+          "size": 14,
+          "y": 53436
+        },
+        {
+          "tag": "h3",
+          "text": "Variant customization on POS",
+          "size": 14,
+          "y": 53436
+        },
+        {
+          "tag": "p",
+          "text": "Sell customizable products in person by adding the same variant to the cart with different configurations, which you can see split into distinct lines.",
+          "size": 14,
+          "y": 53436
+        },
+        {
+          "tag": "h3",
+          "text": "More POS UI extension tools",
+          "size": 14,
+          "y": 53522
+        },
+        {
+          "tag": "p",
+          "text": "Build POS UI extensions faster with stable hot reloading, clear in-app build errors, QR deep links, and a new in-app dev console.",
+          "size": 14,
+          "y": 53522
+        },
+        {
+          "tag": "h3",
+          "text": "POS UI extensions open native screens",
+          "size": 14,
+          "y": 53522
+        },
+        {
+          "tag": "p",
+          "text": "Open native POS products, orders, customers, draft orders, and staff details in modals that respect staff permissions right in UI extensions.",
+          "size": 14,
+          "y": 53522
+        },
+        {
+          "tag": "h3",
+          "text": "Cart Transform Function API on POS",
+          "size": 14,
+          "y": 53609
+        },
+        {
+          "tag": "p",
+          "text": "Use this API to let the POS dynamically expand, merge, or update cart lines for bundles, custom pricing, and rich cart customization.",
+          "size": 14,
+          "y": 53609
+        },
+        {
+          "tag": "h3",
+          "text": "Customize subscriptions with POS UI Extensions",
+          "size": 14,
+          "y": 53609
+        },
+        {
+          "tag": "p",
+          "text": "Add and manage subscriptions with detailed line item data using the Cart APIs in POS UI Extensions 2025-10.",
+          "size": 14,
+          "y": 53609
+        },
+        {
+          "tag": "h3",
+          "text": "Transfers API",
+          "size": 14,
+          "y": 53695
+        },
+        {
+          "tag": "p",
+          "text": "Model real-world transfers, including those from locations not tracked in Shopify, with the Transfers API.",
+          "size": 14,
+          "y": 53695
+        },
+        {
+          "tag": "h3",
+          "text": "Return APIs with payment reference",
+          "size": 14,
+          "y": 53695
+        },
+        {
+          "tag": "p",
+          "text": "Simplify reconciliation for returns through a direct reference to the transaction with the Return API.",
+          "size": 14,
+          "y": 53695
+        },
+        {
+          "tag": "h3",
+          "text": "Customer Account API supports third-party apps",
+          "size": 14,
+          "y": 53766
+        },
+        {
+          "tag": "p",
+          "text": "Use Shopify customer authentication to give customers a unified sign-in experience and securely access customer data.",
+          "size": 14,
+          "y": 53766
+        },
+        {
+          "tag": "h3",
+          "text": "Store credit refunds in returns API",
+          "size": 14,
+          "y": 53766
+        },
+        {
+          "tag": "p",
+          "text": "Refund to store credit through the return and order cancellation APIs, even when store credit was not the original payment method.",
+          "size": 14,
+          "y": 53766
+        },
+        {
+          "tag": "h3",
+          "text": "ShopifyQL API for Shopify Analytics",
+          "size": 14,
+          "y": 53852
+        },
+        {
+          "tag": "p",
+          "text": "Build analytics features faster by querying thousands of combinations of Shopify Analytics metrics and dimensions.",
+          "size": 14,
+          "y": 53852
+        },
+        {
+          "tag": "h3",
+          "text": "Returns processing API",
+          "size": 14,
+          "y": 53852
+        },
+        {
+          "tag": "p",
+          "text": "Control when return sales are recorded in Shopify using a new processing mutation.",
+          "size": 14,
+          "y": 53852
+        },
+        {
+          "tag": "h3",
+          "text": "Improved onboarding flows with App Bridge",
+          "size": 14,
+          "y": 53923
+        },
+        {
+          "tag": "p",
+          "text": "Use shopify.app.extensions() to check which of your checkout and customer account extensions are active.",
+          "size": 14,
+          "y": 53923
+        },
+        {
+          "tag": "h3",
+          "text": "Inventory adjustments reference",
+          "size": 14,
+          "y": 53923
+        },
+        {
+          "tag": "p",
+          "text": "Add referenceDocumentUri to adjustments to show your app in admin history, create audit‑ready trails, and trace changes to its source.",
+          "size": 14,
+          "y": 53923
+        },
+        {
+          "tag": "h3",
+          "text": "Payment terms and deposit configurations",
+          "size": 14,
+          "y": 54009
+        },
+        {
+          "tag": "p",
+          "text": "Use the paymentTermsSet operation in Shopify Payment Customization Functions to dynamically change payment terms and deposit requirements. Exclusive to Plus.",
+          "size": 14,
+          "y": 54009
+        },
+        {
+          "tag": "h3",
+          "text": "Order review operation in Shopify Functions",
+          "size": 14,
+          "y": 54009
+        },
+        {
+          "tag": "p",
+          "text": "Determine which B2B orders require review based on specific conditions using the orderReviewAdd operation in payment customization. Exclusive to Plus.",
+          "size": 14,
+          "y": 54009
+        }
+      ]
+    }
+  ]
+}

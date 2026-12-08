@@ -1,0 +1,1737 @@
+{
+  "hero": {
+    "tag": "H1",
+    "text": "Shopify Editions Winter ’26",
+    "size": "14px",
+    "family": "ui-sans-serif, system-ui, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", \"Noto Color Emoji\"",
+    "color": "rgb(255, 255, 255)",
+    "bg": "rgb(0, 0, 0)",
+    "weight": "400"
+  },
+  "chapters": [
+    {
+      "id": "sidekick",
+      "h2": {
+        "text": "Sidekick",
+        "size": "193.684px",
+        "family": "NeueMontreal, Helvetica, Arial, sans-serif",
+        "weight": "700",
+        "color": "rgb(247, 247, 238)",
+        "tracking": "-5.81052px"
+      },
+      "items": [
+        {
+          "tag": "h2",
+          "text": "Sidekick",
+          "size": 194,
+          "family": "NeueMontreal",
+          "color": "rgb(247, 247, 238)",
+          "weight": "700"
+        },
+        {
+          "tag": "p",
+          "text": "The AI-powered Shopify expert who's just as obsessed with your business as you are.",
+          "size": 44,
+          "family": "HWCigars",
+          "color": "rgb(247, 247, 238)",
+          "weight": "400"
+        },
+        {
+          "tag": "h3",
+          "text": "Insights, proactively delivered",
+          "size": 44,
+          "family": "HWCigars",
+          "color": "rgb(41, 41, 25)",
+          "weight": "400"
+        },
+        {
+          "tag": "h4",
+          "text": "Smart suggestions",
+          "size": 18,
+          "family": "NeueMontreal",
+          "color": "rgb(41, 41, 25)",
+          "weight": "700"
+        },
+        {
+          "tag": "p",
+          "text": "Sidekick Pulse delivers personalized recommendations and next steps for your business using market trends and data from your store.",
+          "size": 28,
+          "family": "HWCigars",
+          "color": "rgb(41, 41, 25)",
+          "weight": "400"
+        }
+      ]
+    },
+    {
+      "id": "agentic",
+      "h2": {
+        "text": "Agentic",
+        "size": "193.684px",
+        "family": "NeueMontreal, Helvetica, Arial, sans-serif",
+        "weight": "700",
+        "color": "rgb(247, 247, 238)",
+        "tracking": "-5.81052px"
+      },
+      "items": [
+        {
+          "tag": "h2",
+          "text": "Agentic",
+          "size": 194,
+          "family": "NeueMontreal",
+          "color": "rgb(247, 247, 238)",
+          "weight": "700"
+        },
+        {
+          "tag": "p",
+          "text": "Sell directly in AI chats with built-in tools that syndicate your products to every AI platform.",
+          "size": 44,
+          "family": "HWCigars",
+          "color": "rgb(247, 247, 238)",
+          "weight": "400"
+        },
+        {
+          "tag": "h3",
+          "text": "Shopify Agentic Storefronts",
+          "size": 32,
+          "family": "NeueMontreal",
+          "color": "rgb(247, 247, 238)",
+          "weight": "700"
+        },
+        {
+          "tag": "p",
+          "text": "Manage how your brand appears to the millions of users shopping in AI chats . Your products are discoverable right in ChatGPT, Copilot, and Perplexity, with other channels coming soon.",
+          "size": 20,
+          "family": "HWCigars",
+          "color": "rgb(247, 247, 238)",
+          "weight": "400"
+        },
+        {
+          "tag": "p",
+          "text": "Set up your data once and Shopify Agentic Storefronts will surface your products to AI chats everywhere.",
+          "size": 14,
+          "family": "NeueMontreal",
+          "color": "rgb(255, 255, 255)",
+          "weight": "700"
+        }
+      ]
+    },
+    {
+      "id": "online",
+      "h2": {
+        "text": "Online",
+        "size": "193.684px",
+        "family": "NeueMontreal, Helvetica, Arial, sans-serif",
+        "weight": "700",
+        "color": "rgb(247, 247, 238)",
+        "tracking": "-5.81052px"
+      },
+      "items": [
+        {
+          "tag": "h2",
+          "text": "Online",
+          "size": 194,
+          "family": "NeueMontreal",
+          "color": "rgb(247, 247, 238)",
+          "weight": "700"
+        },
+        {
+          "tag": "p",
+          "text": "Validate store changes with A/B testing and an AI tool that simulates shopping behavior.",
+          "size": 44,
+          "family": "HWCigars",
+          "color": "rgb(247, 247, 238)",
+          "weight": "400"
+        },
+        {
+          "tag": "h3",
+          "text": "Test and time your launches with Rollouts",
+          "size": 32,
+          "family": "NeueMontreal",
+          "color": "rgb(41, 41, 25)",
+          "weight": "700"
+        },
+        {
+          "tag": "p",
+          "text": "Schedule theme changes and A/B test with Rollouts, built directly into the admin.",
+          "size": 20,
+          "family": "HWCigars",
+          "color": "rgb(41, 41, 25)",
+          "weight": "400"
+        },
+        {
+          "tag": "h3",
+          "text": "Shopify SimGym app",
+          "size": 32,
+          "family": "NeueMontreal",
+          "color": "rgb(41, 41, 25)",
+          "weight": "700"
+        },
+        {
+          "tag": "p",
+          "text": "Simulate shopper behavior with AI agents that use data from billions of purchases, and get actionable recommendations before going live.",
+          "size": 20,
+          "family": "HWCigars",
+          "color": "rgb(41, 41, 25)",
+          "weight": "400"
+        }
+      ]
+    },
+    {
+      "id": "retail",
+      "h2": {
+        "text": "Retail",
+        "size": "193.684px",
+        "family": "NeueMontreal, Helvetica, Arial, sans-serif",
+        "weight": "700",
+        "color": "rgb(247, 247, 238)",
+        "tracking": "-5.81052px"
+      },
+      "items": [
+        {
+          "tag": "h2",
+          "text": "Retail",
+          "size": 194,
+          "family": "NeueMontreal",
+          "color": "rgb(247, 247, 238)",
+          "weight": "700"
+        },
+        {
+          "tag": "p",
+          "text": "New in-store hardware that provides unwavering reliability.",
+          "size": 44,
+          "family": "HWCigars",
+          "color": "rgb(247, 247, 238)",
+          "weight": "400"
+        },
+        {
+          "tag": "h3",
+          "text": "Not your standard hub",
+          "size": 32,
+          "family": "NeueMontreal",
+          "color": "rgb(247, 247, 238)",
+          "weight": "700"
+        },
+        {
+          "tag": "p",
+          "text": "The POS Hub gives you the reliability of wired connections with the processing power of a computer.",
+          "size": 20,
+          "family": "HWCigars",
+          "color": "rgb(247, 247, 238)",
+          "weight": "400"
+        },
+        {
+          "tag": "h3",
+          "text": "Connections that never drop",
+          "size": 32,
+          "family": "NeueMontreal",
+          "color": "rgb(247, 247, 238)",
+          "weight": "700"
+        },
+        {
+          "tag": "p",
+          "text": "Plug in card readers, printers, and scanners for the strongest, most reliable connection. No pairing required.",
+          "size": 20,
+          "family": "HWCigars",
+          "color": "rgb(247, 247, 238)",
+          "weight": "400"
+        },
+        {
+          "tag": "h3",
+          "text": "The only hub with processing power",
+          "size": 32,
+          "family": "NeueMontreal",
+          "color": "rgb(247, 247, 238)",
+          "weight": "700"
+        },
+        {
+          "tag": "p",
+          "text": "Built-in software keeps data flowing between your hardware and Shopify POS.",
+          "size": 20,
+          "family": "HWCigars",
+          "color": "rgb(247, 247, 238)",
+          "weight": "400"
+        },
+        {
+          "tag": "li",
+          "text": "Compatible with iPad via MFi Authentication Coprocessor",
+          "size": 14,
+          "family": "ui-sans-serif",
+          "color": "rgb(247, 247, 238)",
+          "weight": "400"
+        },
+        {
+          "tag": "li",
+          "text": "Performance powered by ARM Cortex-A7 MPU with built-in data security",
+          "size": 14,
+          "family": "ui-sans-serif",
+          "color": "rgb(247, 247, 238)",
+          "weight": "400"
+        },
+        {
+          "tag": "li",
+          "text": "Built-in health monitoring with automatic fault recovery",
+          "size": 14,
+          "family": "ui-sans-serif",
+          "color": "rgb(247, 247, 238)",
+          "weight": "400"
+        },
+        {
+          "tag": "li",
+          "text": "Automatic firmware updates",
+          "size": 14,
+          "family": "ui-sans-serif",
+          "color": "rgb(247, 247, 238)",
+          "weight": "400"
+        },
+        {
+          "tag": "li",
+          "text": "Rock-solid connectivity with 3 USB-A ports and 1 USB‑C port",
+          "size": 14,
+          "family": "ui-sans-serif",
+          "color": "rgb(247, 247, 238)",
+          "weight": "400"
+        }
+      ]
+    },
+    {
+      "id": "marketing",
+      "h2": {
+        "text": "Marketing",
+        "size": "193.684px",
+        "family": "NeueMontreal, Helvetica, Arial, sans-serif",
+        "weight": "700",
+        "color": "rgb(247, 247, 238)",
+        "tracking": "-5.81052px"
+      },
+      "items": [
+        {
+          "tag": "h2",
+          "text": "Marketing",
+          "size": 194,
+          "family": "NeueMontreal",
+          "color": "rgb(247, 247, 238)",
+          "weight": "700"
+        },
+        {
+          "tag": "p",
+          "text": "Grow your sales with a first-of-its-kind product network.",
+          "size": 44,
+          "family": "HWCigars",
+          "color": "rgb(247, 247, 238)",
+          "weight": "400"
+        },
+        {
+          "tag": "h3",
+          "text": "Shopify Product Network",
+          "size": 32,
+          "family": "NeueMontreal",
+          "color": "rgb(247, 247, 238)",
+          "weight": "700"
+        },
+        {
+          "tag": "p",
+          "text": "Fill merchandise gaps by choosing to instantly surface products from other Shopify brands in your search, collections, emails, and post-purchase pages, and earn a commission on every sale. US only.",
+          "size": 20,
+          "family": "HWCigars",
+          "color": "rgb(247, 247, 238)",
+          "weight": "400"
+        }
+      ]
+    },
+    {
+      "id": "checkout",
+      "h2": {
+        "text": "Checkout",
+        "size": "193.684px",
+        "family": "NeueMontreal, Helvetica, Arial, sans-serif",
+        "weight": "700",
+        "color": "rgb(247, 247, 238)",
+        "tracking": "-5.81052px"
+      },
+      "items": [
+        {
+          "tag": "h2",
+          "text": "Checkout",
+          "size": 194,
+          "family": "NeueMontreal",
+          "color": "rgb(247, 247, 238)",
+          "weight": "700"
+        },
+        {
+          "tag": "p",
+          "text": "Convert customers with personalized checkout experiences and more payment options.",
+          "size": 44,
+          "family": "HWCigars",
+          "color": "rgb(247, 247, 238)",
+          "weight": "400"
+        },
+        {
+          "tag": "h3",
+          "text": "Personalized Shop button",
+          "size": 14,
+          "family": "NeueMontreal",
+          "color": "rgb(0, 0, 0)",
+          "weight": "700"
+        },
+        {
+          "tag": "p",
+          "text": "The last four digits of a customer’s saved card will appear on their Shop Pay button.",
+          "size": 14,
+          "family": "NeueMontreal",
+          "color": "rgb(92, 92, 78)",
+          "weight": "700"
+        },
+        {
+          "tag": "h3",
+          "text": "Checkout and accounts customization per market",
+          "size": 14,
+          "family": "NeueMontreal",
+          "color": "rgb(0, 0, 0)",
+          "weight": "700"
+        },
+        {
+          "tag": "p",
+          "text": "Customize your checkout and customer account pages for different countries and B2B buyers directly in the editor.",
+          "size": 14,
+          "family": "NeueMontreal",
+          "color": "rgb(92, 92, 78)",
+          "weight": "700"
+        },
+        {
+          "tag": "h3",
+          "text": "Shop Pay Installments in the UK",
+          "size": 14,
+          "family": "NeueMontreal",
+          "color": "rgb(0, 0, 0)",
+          "weight": "700"
+        },
+        {
+          "tag": "p",
+          "text": "Offer Shop Pay's Buy Now, Pay Later in the UK with terms up to 24 months.",
+          "size": 14,
+          "family": "NeueMontreal",
+          "color": "rgb(144, 144, 131)",
+          "weight": "700"
+        },
+        {
+          "tag": "h3",
+          "text": "Shop Pay works with Global-e",
+          "size": 14,
+          "family": "NeueMontreal",
+          "color": "rgb(0, 0, 0)",
+          "weight": "700"
+        },
+        {
+          "tag": "p",
+          "text": "Use Shop Pay in every market, with domestic orders handled by Shopify Payments and international orders processed by Global-e.",
+          "size": 14,
+          "family": "NeueMontreal",
+          "color": "rgb(144, 144, 131)",
+          "weight": "700"
+        },
+        {
+          "tag": "h3",
+          "text": "Apple Pay in Shop Pay",
+          "size": 14,
+          "family": "NeueMontreal",
+          "color": "rgb(0, 0, 0)",
+          "weight": "700"
+        },
+        {
+          "tag": "p",
+          "text": "Apple Pay is now available as a payment method in Shop Pay .",
+          "size": 14,
+          "family": "NeueMontreal",
+          "color": "rgb(144, 144, 131)",
+          "weight": "700"
+        },
+        {
+          "tag": "h3",
+          "text": "Reminders for Shop Pay subscriptions",
+          "size": 14,
+          "family": "NeueMontreal",
+          "color": "rgb(0, 0, 0)",
+          "weight": "700"
+        },
+        {
+          "tag": "p",
+          "text": "Shop Pay automatically notifies subscribers before their payment method expires.",
+          "size": 14,
+          "family": "NeueMontreal",
+          "color": "rgb(144, 144, 131)",
+          "weight": "700"
+        },
+        {
+          "tag": "h3",
+          "text": "Switch to Shopify Payments with zero downtime",
+          "size": 14,
+          "family": "NeueMontreal",
+          "color": "rgb(0, 0, 0)",
+          "weight": "700"
+        },
+        {
+          "tag": "p",
+          "text": "Move from third-party payment processors to Shopify Payments without interrupting checkout.",
+          "size": 14,
+          "family": "NeueMontreal",
+          "color": "rgb(144, 144, 131)",
+          "weight": "700"
+        },
+        {
+          "tag": "h3",
+          "text": "Streamlined Shopify Payments onboarding",
+          "size": 14,
+          "family": "NeueMontreal",
+          "color": "rgb(0, 0, 0)",
+          "weight": "700"
+        },
+        {
+          "tag": "p",
+          "text": "Set up Shopify Payments faster with localized forms, clear guidance, fewer requirements, and help from AI to fill out forms.",
+          "size": 14,
+          "family": "NeueMontreal",
+          "color": "rgb(144, 144, 131)",
+          "weight": "700"
+        },
+        {
+          "tag": "h3",
+          "text": "More payment methods in France",
+          "size": 14,
+          "family": "NeueMontreal",
+          "color": "rgb(0, 0, 0)",
+          "weight": "700"
+        },
+        {
+          "tag": "p",
+          "text": "Accept cross-border payments in France from Bancontact in Belgium, iDEAL in the Netherlands, Twint in Switzerland, Blik and Przelewy24 in Poland, MobilePay in Denmark, and EPS in Austria.",
+          "size": 14,
+          "family": "NeueMontreal",
+          "color": "rgb(144, 144, 131)",
+          "weight": "700"
+        },
+        {
+          "tag": "h3",
+          "text": "Klarna in more countries",
+          "size": 14,
+          "family": "NeueMontreal",
+          "color": "rgb(0, 0, 0)",
+          "weight": "700"
+        },
+        {
+          "tag": "p",
+          "text": "Let customers use Klarna on Shopify Payments in Belgium, Denmark, Finland, France, Switzerland, Czechia, Ireland, and Portugal.",
+          "size": 14,
+          "family": "NeueMontreal",
+          "color": "rgb(144, 144, 131)",
+          "weight": "700"
+        }
+      ]
+    },
+    {
+      "id": "operations",
+      "h2": {
+        "text": "Operations",
+        "size": "193.684px",
+        "family": "NeueMontreal, Helvetica, Arial, sans-serif",
+        "weight": "700",
+        "color": "rgb(247, 247, 238)",
+        "tracking": "-5.81052px"
+      },
+      "items": [
+        {
+          "tag": "h2",
+          "text": "Operations",
+          "size": 194,
+          "family": "NeueMontreal",
+          "color": "rgb(247, 247, 238)",
+          "weight": "700"
+        },
+        {
+          "tag": "p",
+          "text": "Improve everyday workflows with flexible inventory modeling and trend-spotting analytics.",
+          "size": 44,
+          "family": "HWCigars",
+          "color": "rgb(247, 247, 238)",
+          "weight": "400"
+        },
+        {
+          "tag": "h3",
+          "text": "Flexible inventory transfers",
+          "size": 14,
+          "family": "NeueMontreal",
+          "color": "rgb(0, 0, 0)",
+          "weight": "700"
+        },
+        {
+          "tag": "p",
+          "text": "Receive items from unspecified locations, edit shipments in transit, and accurately handle more real-world inventory scenarios.",
+          "size": 14,
+          "family": "NeueMontreal",
+          "color": "rgb(92, 92, 78)",
+          "weight": "700"
+        },
+        {
+          "tag": "h3",
+          "text": "Quick sale in the Shopify mobile app",
+          "size": 14,
+          "family": "NeueMontreal",
+          "color": "rgb(0, 0, 0)",
+          "weight": "700"
+        },
+        {
+          "tag": "p",
+          "text": "Sell in person instantly with quick sale and accept payments with Tap to Pay or payment links.",
+          "size": 14,
+          "family": "NeueMontreal",
+          "color": "rgb(92, 92, 78)",
+          "weight": "700"
+        },
+        {
+          "tag": "h3",
+          "text": "Updated metrics and widgets for Apple Watch",
+          "size": 14,
+          "family": "NeueMontreal",
+          "color": "rgb(0, 0, 0)",
+          "weight": "700"
+        },
+        {
+          "tag": "p",
+          "text": "Monitor your store from your wrist with quick access to key metrics and customizable widgets.",
+          "size": 14,
+          "family": "NeueMontreal",
+          "color": "rgb(92, 92, 78)",
+          "weight": "700"
+        },
+        {
+          "tag": "h3",
+          "text": "AI-enhanced chargeback management",
+          "size": 14,
+          "family": "NeueMontreal",
+          "color": "rgb(0, 0, 0)",
+          "weight": "700"
+        },
+        {
+          "tag": "p",
+          "text": "Auto-generate dispute summaries that include key factors like delivery tracking and your policies.",
+          "size": 14,
+          "family": "NeueMontreal",
+          "color": "rgb(144, 144, 131)",
+          "weight": "700"
+        },
+        {
+          "tag": "h3",
+          "text": "Password-free login",
+          "size": 14,
+          "family": "NeueMontreal",
+          "color": "rgb(0, 0, 0)",
+          "weight": "700"
+        },
+        {
+          "tag": "p",
+          "text": "Set up passkeys to access your store securely with your fingerprint, face, or PIN.",
+          "size": 14,
+          "family": "NeueMontreal",
+          "color": "rgb(144, 144, 131)",
+          "weight": "700"
+        },
+        {
+          "tag": "h3",
+          "text": "Heatmaps in analytics",
+          "size": 14,
+          "family": "NeueMontreal",
+          "color": "rgb(0, 0, 0)",
+          "weight": "700"
+        },
+        {
+          "tag": "p",
+          "text": "View data as a heatmap across two variables, such as sales by hour and day of the week to spot your highest selling time.",
+          "size": 14,
+          "family": "NeueMontreal",
+          "color": "rgb(144, 144, 131)",
+          "weight": "700"
+        },
+        {
+          "tag": "h3",
+          "text": "Customizable top items in analytics",
+          "size": 14,
+          "family": "NeueMontreal",
+          "color": "rgb(0, 0, 0)",
+          "weight": "700"
+        },
+        {
+          "tag": "p",
+          "text": "Get a flexible view of reports by configuring the number of items displayed in visualizations, no longer limited to five.",
+          "size": 14,
+          "family": "NeueMontreal",
+          "color": "rgb(144, 144, 131)",
+          "weight": "700"
+        },
+        {
+          "tag": "h3",
+          "text": "Bot filtering in analytics",
+          "size": 14,
+          "family": "NeueMontreal",
+          "color": "rgb(0, 0, 0)",
+          "weight": "700"
+        },
+        {
+          "tag": "p",
+          "text": "Exclude bot traffic for more accurate conversion rates and cleaner data.",
+          "size": 14,
+          "family": "NeueMontreal",
+          "color": "rgb(144, 144, 131)",
+          "weight": "700"
+        },
+        {
+          "tag": "h3",
+          "text": "Comprehensive inventory history",
+          "size": 14,
+          "family": "NeueMontreal",
+          "color": "rgb(0, 0, 0)",
+          "weight": "700"
+        },
+        {
+          "tag": "p",
+          "text": "Access full inventory adjustment history with the removal of the 180-day cap.",
+          "size": 14,
+          "family": "NeueMontreal",
+          "color": "rgb(144, 144, 131)",
+          "weight": "700"
+        },
+        {
+          "tag": "h3",
+          "text": "Precise date and time controls for analytics",
+          "size": 14,
+          "family": "NeueMontreal",
+          "color": "rgb(0, 0, 0)",
+          "weight": "700"
+        },
+        {
+          "tag": "p",
+          "text": "Monitor flash sales and product drops with filters that show data down to the minute.",
+          "size": 14,
+          "family": "NeueMontreal",
+          "color": "rgb(144, 144, 131)",
+          "weight": "700"
+        },
+        {
+          "tag": "h3",
+          "text": "Flash sales with multi-location inventory",
+          "size": 14,
+          "family": "NeueMontreal",
+          "color": "rgb(0, 0, 0)",
+          "weight": "700"
+        },
+        {
+          "tag": "p",
+          "text": "Run flash sales without overselling using inventory from multiple locations.",
+          "size": 14,
+          "family": "NeueMontreal",
+          "color": "rgb(144, 144, 131)",
+          "weight": "700"
+        },
+        {
+          "tag": "h3",
+          "text": "Single-view analytics for multiple stores",
+          "size": 14,
+          "family": "NeueMontreal",
+          "color": "rgb(0, 0, 0)",
+          "weight": "700"
+        },
+        {
+          "tag": "p",
+          "text": "See organization-wide performance in one view, then filter by store and compare metrics. Exclusive to Plus.",
+          "size": 14,
+          "family": "NeueMontreal",
+          "color": "rgb(144, 144, 131)",
+          "weight": "700"
+        },
+        {
+          "tag": "h3",
+          "text": "Bin locations in the Order Printer app",
+          "size": 14,
+          "family": "NeueMontreal",
+          "color": "rgb(0, 0, 0)",
+          "weight": "700"
+        },
+        {
+          "tag": "p",
+          "text": "Pick orders faster by assigning bin locations to each SKU using a CSV or the bulk editor in the Order Printer app.",
+          "size": 14,
+          "family": "NeueMontreal",
+          "color": "rgb(144, 144, 131)",
+          "weight": "700"
+        },
+        {
+          "tag": "h3",
+          "text": "More order filtering capabilities",
+          "size": 14,
+          "family": "NeueMontreal",
+          "color": "rgb(0, 0, 0)",
+          "weight": "700"
+        },
+        {
+          "tag": "p",
+          "text": "Filter orders by custom metafields, total value, and weight for smarter fulfillment workflows in admin.",
+          "size": 14,
+          "family": "NeueMontreal",
+          "color": "rgb(144, 144, 131)",
+          "weight": "700"
+        },
+        {
+          "tag": "h3",
+          "text": "Edit unfulfilled orders with duties",
+          "size": 14,
+          "family": "NeueMontreal",
+          "color": "rgb(0, 0, 0)",
+          "weight": "700"
+        },
+        {
+          "tag": "p",
+          "text": "Duties, taxes, and totals recalculate automatically when making changes to unfulfilled orders.",
+          "size": 14,
+          "family": "NeueMontreal",
+          "color": "rgb(144, 144, 131)",
+          "weight": "700"
+        },
+        {
+          "tag": "h3",
+          "text": "Smarter safeguards for inventory updates",
+          "size": 14,
+          "family": "NeueMontreal",
+          "color": "rgb(0, 0, 0)",
+          "weight": "700"
+        },
+        {
+          "tag": "p",
+          "text": "Prevent accidental overrides when you save bulk edits with color-coded changes, a warning, and a confirmation step.",
+          "size": 14,
+          "family": "NeueMontreal",
+          "color": "rgb(144, 144, 131)",
+          "weight": "700"
+        },
+        {
+          "tag": "h3",
+          "text": "Discounts on fulfilled items",
+          "size": 14,
+          "family": "NeueMontreal",
+          "color": "rgb(0, 0, 0)",
+          "weight": "700"
+        },
+        {
+          "tag": "p",
+          "text": "Issue refunds by applying discounts to fulfilled products for accurate taxes and reporting.",
+          "size": 14,
+          "family": "NeueMontreal",
+          "color": "rgb(144, 144, 131)",
+          "weight": "700"
+        },
+        {
+          "tag": "h3",
+          "text": "Preview workflow results in Flow",
+          "size": 14,
+          "family": "NeueMontreal",
+          "color": "rgb(0, 0, 0)",
+          "weight": "700"
+        },
+        {
+          "tag": "p",
+          "text": "Test workflows in the Shopify Flow app before going live and adjust logic without impacting real store data.",
+          "size": 14,
+          "family": "NeueMontreal",
+          "color": "rgb(144, 144, 131)",
+          "weight": "700"
+        },
+        {
+          "tag": "h3",
+          "text": "Redesigned Flow editor",
+          "size": 14,
+          "family": "NeueMontreal",
+          "color": "rgb(0, 0, 0)",
+          "weight": "700"
+        },
+        {
+          "tag": "p",
+          "text": "Build large automations in the Shopify Flow app with more workspace in the vertical layout.",
+          "size": 14,
+          "family": "NeueMontreal",
+          "color": "rgb(144, 144, 131)",
+          "weight": "700"
+        },
+        {
+          "tag": "h3",
+          "text": "Cancel workflow runs in Flow",
+          "size": 14,
+          "family": "NeueMontreal",
+          "color": "rgb(0, 0, 0)",
+          "weight": "700"
+        },
+        {
+          "tag": "p",
+          "text": "Stop automations by cancelling a run or multiple runs in the Shopify Flow app.",
+          "size": 14,
+          "family": "NeueMontreal",
+          "color": "rgb(144, 144, 131)",
+          "weight": "700"
+        },
+        {
+          "tag": "h3",
+          "text": "Store credit email notifications",
+          "size": 14,
+          "family": "NeueMontreal",
+          "color": "rgb(0, 0, 0)",
+          "weight": "700"
+        },
+        {
+          "tag": "p",
+          "text": "Notify customers when store credit has been issued with a customizable email.",
+          "size": 14,
+          "family": "NeueMontreal",
+          "color": "rgb(144, 144, 131)",
+          "weight": "700"
+        },
+        {
+          "tag": "h3",
+          "text": "Enhanced Managed Markets",
+          "size": 14,
+          "family": "NeueMontreal",
+          "color": "rgb(0, 0, 0)",
+          "weight": "700"
+        },
+        {
+          "tag": "p",
+          "text": "Sell internationally with instant compliance checks, faster payouts, and full Harmonized System code control. US only.",
+          "size": 14,
+          "family": "NeueMontreal",
+          "color": "rgb(144, 144, 131)",
+          "weight": "700"
+        }
+      ]
+    },
+    {
+      "id": "shop-app",
+      "h2": {
+        "text": "Shop app",
+        "size": "193.684px",
+        "family": "NeueMontreal, Helvetica, Arial, sans-serif",
+        "weight": "700",
+        "color": "rgb(247, 247, 238)",
+        "tracking": "-5.81052px"
+      },
+      "items": [
+        {
+          "tag": "h2",
+          "text": "Shop app",
+          "size": 194,
+          "family": "NeueMontreal",
+          "color": "rgb(247, 247, 238)",
+          "weight": "700"
+        },
+        {
+          "tag": "p",
+          "text": "Reach millions of high-intent shoppers with personalized buying experiences.",
+          "size": 44,
+          "family": "HWCigars",
+          "color": "rgb(247, 247, 238)",
+          "weight": "400"
+        },
+        {
+          "tag": "h3",
+          "text": "Dynamic storefronts",
+          "size": 14,
+          "family": "NeueMontreal",
+          "color": "rgb(0, 0, 0)",
+          "weight": "700"
+        },
+        {
+          "tag": "p",
+          "text": "Automatically personalize your Shop storefront with relevant products for each shopper.",
+          "size": 14,
+          "family": "NeueMontreal",
+          "color": "rgb(92, 92, 78)",
+          "weight": "700"
+        },
+        {
+          "tag": "h3",
+          "text": "Deals feed",
+          "size": 14,
+          "family": "NeueMontreal",
+          "color": "rgb(0, 0, 0)",
+          "weight": "700"
+        },
+        {
+          "tag": "p",
+          "text": "Highlight discounts, price drops, and Shop Campaigns in the dedicated Deals feed in Shop .",
+          "size": 14,
+          "family": "NeueMontreal",
+          "color": "rgb(92, 92, 78)",
+          "weight": "700"
+        },
+        {
+          "tag": "h3",
+          "text": "Shoppable videos",
+          "size": 14,
+          "family": "NeueMontreal",
+          "color": "rgb(0, 0, 0)",
+          "weight": "700"
+        },
+        {
+          "tag": "p",
+          "text": "Add shoppable videos to Shop and AI will optimize their distribution with built-in ranking and recommendations.",
+          "size": 14,
+          "family": "NeueMontreal",
+          "color": "rgb(92, 92, 78)",
+          "weight": "700"
+        },
+        {
+          "tag": "h3",
+          "text": "Customizable product pages",
+          "size": 14,
+          "family": "NeueMontreal",
+          "color": "rgb(0, 0, 0)",
+          "weight": "700"
+        },
+        {
+          "tag": "p",
+          "text": "Design your Shop product pages with custom sections, videos, and branding, then preview how they look before going live.",
+          "size": 14,
+          "family": "NeueMontreal",
+          "color": "rgb(144, 144, 131)",
+          "weight": "700"
+        },
+        {
+          "tag": "h3",
+          "text": "Better product discovery in Shop Minis",
+          "size": 14,
+          "family": "NeueMontreal",
+          "color": "rgb(0, 0, 0)",
+          "weight": "700"
+        },
+        {
+          "tag": "p",
+          "text": "Your products automatically appear in immersive experiences, such as virtual try-on and outfit tracking, for relevant shoppers.",
+          "size": 14,
+          "family": "NeueMontreal",
+          "color": "rgb(144, 144, 131)",
+          "weight": "700"
+        },
+        {
+          "tag": "h3",
+          "text": "Order tracking in 21 more countries",
+          "size": 14,
+          "family": "NeueMontreal",
+          "color": "rgb(0, 0, 0)",
+          "weight": "700"
+        },
+        {
+          "tag": "p",
+          "text": "Shoppers can track purchases in Germany, France, Italy, Spain, New Zealand, Mexico, Switzerland, Denmark, Belgium, Sweden, Norway, Poland, Romania, Portugal, Lithuania, the Czech Republic, the Netherlands, Austria, Finland, Estonia, and Latvia.",
+          "size": 14,
+          "family": "NeueMontreal",
+          "color": "rgb(144, 144, 131)",
+          "weight": "700"
+        }
+      ]
+    },
+    {
+      "id": "b2b",
+      "h2": {
+        "text": "B2B",
+        "size": "193.684px",
+        "family": "NeueMontreal, Helvetica, Arial, sans-serif",
+        "weight": "700",
+        "color": "rgb(247, 247, 238)",
+        "tracking": "-5.81052px"
+      },
+      "items": [
+        {
+          "tag": "h2",
+          "text": "B2B",
+          "size": 194,
+          "family": "NeueMontreal",
+          "color": "rgb(247, 247, 238)",
+          "weight": "700"
+        },
+        {
+          "tag": "p",
+          "text": "Take your wholesale business global, discover new retailers, and get paid in more ways.",
+          "size": 44,
+          "family": "HWCigars",
+          "color": "rgb(247, 247, 238)",
+          "weight": "400"
+        },
+        {
+          "tag": "h3",
+          "text": "Shopify Collective available globally",
+          "size": 14,
+          "family": "NeueMontreal",
+          "color": "rgb(0, 0, 0)",
+          "weight": "700"
+        },
+        {
+          "tag": "p",
+          "text": "Source and sell other Shopify brands directly from the admin using Shopify Collective , now available in 35 additional countries.",
+          "size": 14,
+          "family": "NeueMontreal",
+          "color": "rgb(92, 92, 78)",
+          "weight": "700"
+        },
+        {
+          "tag": "h3",
+          "text": "ACH payments for B2B",
+          "size": 14,
+          "family": "NeueMontreal",
+          "color": "rgb(0, 0, 0)",
+          "weight": "700"
+        },
+        {
+          "tag": "p",
+          "text": "Accept ACH bank payments at checkout with Shopify Payments, and charge saved accounts directly from the admin. Exclusive to Plus. US only.",
+          "size": 14,
+          "family": "NeueMontreal",
+          "color": "rgb(92, 92, 78)",
+          "weight": "700"
+        },
+        {
+          "tag": "h3",
+          "text": "Suppliers can discover retailers",
+          "size": 14,
+          "family": "NeueMontreal",
+          "color": "rgb(0, 0, 0)",
+          "weight": "700"
+        },
+        {
+          "tag": "p",
+          "text": "Discover and connect with new retail partners using the Shopify Collective retailer directory.",
+          "size": 14,
+          "family": "NeueMontreal",
+          "color": "rgb(92, 92, 78)",
+          "weight": "700"
+        },
+        {
+          "tag": "h3",
+          "text": "Payment requests per fulfillment",
+          "size": 14,
+          "family": "NeueMontreal",
+          "color": "rgb(0, 0, 0)",
+          "weight": "700"
+        },
+        {
+          "tag": "p",
+          "text": "Send a separate payment request for each shipment of a multi-shipment order. Exclusive to Plus.",
+          "size": 14,
+          "family": "NeueMontreal",
+          "color": "rgb(92, 92, 78)",
+          "weight": "700"
+        },
+        {
+          "tag": "h3",
+          "text": "Store credit for B2B",
+          "size": 14,
+          "family": "NeueMontreal",
+          "color": "rgb(0, 0, 0)",
+          "weight": "700"
+        },
+        {
+          "tag": "p",
+          "text": "Issue store credit to company locations from their location profile or when refunding orders.",
+          "size": 14,
+          "family": "NeueMontreal",
+          "color": "rgb(144, 144, 131)",
+          "weight": "700"
+        },
+        {
+          "tag": "h3",
+          "text": "Pickup in store for B2B",
+          "size": 14,
+          "family": "NeueMontreal",
+          "color": "rgb(0, 0, 0)",
+          "weight": "700"
+        },
+        {
+          "tag": "p",
+          "text": "Let B2B customers select pick up as a delivery option at checkout.",
+          "size": 14,
+          "family": "NeueMontreal",
+          "color": "rgb(144, 144, 131)",
+          "weight": "700"
+        },
+        {
+          "tag": "h3",
+          "text": "Dynamic payment terms and deposits",
+          "size": 14,
+          "family": "NeueMontreal",
+          "color": "rgb(0, 0, 0)",
+          "weight": "700"
+        },
+        {
+          "tag": "p",
+          "text": "Use third-party or custom apps powered by Shopify Functions to set dynamic payment terms and deposit requirements. Exclusive to Plus.",
+          "size": 14,
+          "family": "NeueMontreal",
+          "color": "rgb(144, 144, 131)",
+          "weight": "700"
+        },
+        {
+          "tag": "h3",
+          "text": "Create rules for order review",
+          "size": 14,
+          "family": "NeueMontreal",
+          "color": "rgb(0, 0, 0)",
+          "weight": "700"
+        },
+        {
+          "tag": "p",
+          "text": "Set dynamic rules to determine which orders need review based on conditions like order values and products, using apps powered by Shopify Functions. Exclusive to Plus.",
+          "size": 14,
+          "family": "NeueMontreal",
+          "color": "rgb(144, 144, 131)",
+          "weight": "700"
+        },
+        {
+          "tag": "h3",
+          "text": "New B2B-compatible apps",
+          "size": 14,
+          "family": "NeueMontreal",
+          "color": "rgb(0, 0, 0)",
+          "weight": "700"
+        },
+        {
+          "tag": "p",
+          "text": "Offer quote requests, custom buyer roles, shopping lists, and more using 11 apps compatible with B2B.",
+          "size": 14,
+          "family": "NeueMontreal",
+          "color": "rgb(144, 144, 131)",
+          "weight": "700"
+        },
+        {
+          "tag": "h3",
+          "text": "Instant product imports for retailers",
+          "size": 14,
+          "family": "NeueMontreal",
+          "color": "rgb(0, 0, 0)",
+          "weight": "700"
+        },
+        {
+          "tag": "p",
+          "text": "Create public price lists that let retailers import products into their stores without waiting for approval on Shopify Collective .",
+          "size": 14,
+          "family": "NeueMontreal",
+          "color": "rgb(144, 144, 131)",
+          "weight": "700"
+        },
+        {
+          "tag": "h3",
+          "text": "ERP systems integration",
+          "size": 14,
+          "family": "NeueMontreal",
+          "color": "rgb(0, 0, 0)",
+          "weight": "700"
+        },
+        {
+          "tag": "p",
+          "text": "Sync companies, orders, and payment terms to NetSuite, BrightPearl, Fulfil, Sage, or Acumatica using pre-built integrations by Patchworks, Fulfil, and Kensium.",
+          "size": 14,
+          "family": "NeueMontreal",
+          "color": "rgb(144, 144, 131)",
+          "weight": "700"
+        },
+        {
+          "tag": "h3",
+          "text": "Improved product import for retailers",
+          "size": 14,
+          "family": "NeueMontreal",
+          "color": "rgb(0, 0, 0)",
+          "weight": "700"
+        },
+        {
+          "tag": "p",
+          "text": "Publish imported products to all channels by default on Shopify Collective .",
+          "size": 14,
+          "family": "NeueMontreal",
+          "color": "rgb(144, 144, 131)",
+          "weight": "700"
+        },
+        {
+          "tag": "h3",
+          "text": "Shopify and EDI workflows connect",
+          "size": 14,
+          "family": "NeueMontreal",
+          "color": "rgb(0, 0, 0)",
+          "weight": "700"
+        },
+        {
+          "tag": "p",
+          "text": "Sync EDI purchase orders from Crstl and SPS Commerce directly with your admin as draft orders, using pre-built integrations.",
+          "size": 14,
+          "family": "NeueMontreal",
+          "color": "rgb(144, 144, 131)",
+          "weight": "700"
+        },
+        {
+          "tag": "h3",
+          "text": "Horizon themes work with B2B",
+          "size": 14,
+          "family": "NeueMontreal",
+          "color": "rgb(0, 0, 0)",
+          "weight": "700"
+        },
+        {
+          "tag": "p",
+          "text": "All Horizon themes support built-in volume pricing, quantity rules, and quick order lists.",
+          "size": 14,
+          "family": "NeueMontreal",
+          "color": "rgb(144, 144, 131)",
+          "weight": "700"
+        }
+      ]
+    },
+    {
+      "id": "finance",
+      "h2": {
+        "text": "Finance",
+        "size": "193.684px",
+        "family": "NeueMontreal, Helvetica, Arial, sans-serif",
+        "weight": "700",
+        "color": "rgb(247, 247, 238)",
+        "tracking": "-5.81052px"
+      },
+      "items": [
+        {
+          "tag": "h2",
+          "text": "Finance",
+          "size": 194,
+          "family": "NeueMontreal",
+          "color": "rgb(247, 247, 238)",
+          "weight": "700"
+        },
+        {
+          "tag": "p",
+          "text": "Modern financial tools designed for growing your business and getting that coin.",
+          "size": 44,
+          "family": "HWCigars",
+          "color": "rgb(247, 247, 238)",
+          "weight": "400"
+        },
+        {
+          "tag": "h3",
+          "text": "Continuous funding with the Shopify Capital flex account",
+          "size": 14,
+          "family": "NeueMontreal",
+          "color": "rgb(0, 0, 0)",
+          "weight": "700"
+        },
+        {
+          "tag": "p",
+          "text": "Apply once for ongoing access to funding with Shopify Capital and only pay fees on your outstanding balance. Get replenished funds, subject to approval, as you repay. US only.",
+          "size": 14,
+          "family": "NeueMontreal",
+          "color": "rgb(92, 92, 78)",
+          "weight": "700"
+        },
+        {
+          "tag": "h3",
+          "text": "Automatic transfers in Shopify Balance",
+          "size": 14,
+          "family": "NeueMontreal",
+          "color": "rgb(0, 0, 0)",
+          "weight": "700"
+        },
+        {
+          "tag": "p",
+          "text": "Set rules in Shopify Balance to automatically split each payout across accounts, such as expenses, inventory, marketing, and savings. US only.",
+          "size": 14,
+          "family": "NeueMontreal",
+          "color": "rgb(92, 92, 78)",
+          "weight": "700"
+        },
+        {
+          "tag": "h3",
+          "text": "Staff cards with spend controls",
+          "size": 14,
+          "family": "NeueMontreal",
+          "color": "rgb(0, 0, 0)",
+          "weight": "700"
+        },
+        {
+          "tag": "p",
+          "text": "Issue Shopify Balance cards to staff and set spend controls. US only.",
+          "size": 14,
+          "family": "NeueMontreal",
+          "color": "rgb(92, 92, 78)",
+          "weight": "700"
+        },
+        {
+          "tag": "h3",
+          "text": "Shopify Capital in more European countries",
+          "size": 14,
+          "family": "NeueMontreal",
+          "color": "rgb(0, 0, 0)",
+          "weight": "700"
+        },
+        {
+          "tag": "p",
+          "text": "Access fast funding with adjustable repayment terms in the Netherlands, Spain, and Ireland with Shopify Capital .",
+          "size": 14,
+          "family": "NeueMontreal",
+          "color": "rgb(144, 144, 131)",
+          "weight": "700"
+        },
+        {
+          "tag": "h3",
+          "text": "Track international profit margins",
+          "size": 14,
+          "family": "NeueMontreal",
+          "color": "rgb(0, 0, 0)",
+          "weight": "700"
+        },
+        {
+          "tag": "p",
+          "text": "Compare actual and estimated costs by market, including duties, taxes, and shipping adjustments.",
+          "size": 14,
+          "family": "NeueMontreal",
+          "color": "rgb(144, 144, 131)",
+          "weight": "700"
+        },
+        {
+          "tag": "h3",
+          "text": "Credits on USDC transactions",
+          "size": 14,
+          "family": "NeueMontreal",
+          "color": "rgb(0, 0, 0)",
+          "weight": "700"
+        },
+        {
+          "tag": "p",
+          "text": "Earn automatic credits on every order paid with USDC, which appear in your order timeline and payouts—paid in fiat or USDC on settlement. US, Mexico, and Hong Kong only.",
+          "size": 14,
+          "family": "NeueMontreal",
+          "color": "rgb(144, 144, 131)",
+          "weight": "700"
+        },
+        {
+          "tag": "h3",
+          "text": "Same-day ACH transfers",
+          "size": 14,
+          "family": "NeueMontreal",
+          "color": "rgb(0, 0, 0)",
+          "weight": "700"
+        },
+        {
+          "tag": "p",
+          "text": "Send money from your Shopify Balance account by 1pm ET to have transfers arrive the same business day. US only.",
+          "size": 14,
+          "family": "NeueMontreal",
+          "color": "rgb(144, 144, 131)",
+          "weight": "700"
+        },
+        {
+          "tag": "h3",
+          "text": "Unified card dispute",
+          "size": 14,
+          "family": "NeueMontreal",
+          "color": "rgb(0, 0, 0)",
+          "weight": "700"
+        },
+        {
+          "tag": "p",
+          "text": "File and track disputes directly from both Shopify Balance and Shopify Credit transactions lists in a clear, self-serve flow. US only.",
+          "size": 14,
+          "family": "NeueMontreal",
+          "color": "rgb(144, 144, 131)",
+          "weight": "700"
+        },
+        {
+          "tag": "h3",
+          "text": "Increased Shopify Credit rewards cap",
+          "size": 14,
+          "family": "NeueMontreal",
+          "color": "rgb(0, 0, 0)",
+          "weight": "700"
+        },
+        {
+          "tag": "p",
+          "text": "Earn 3% cashback on up to $250,000 in eligible purchases on your top spend category annually, and 1% after with Shopify Credit. Earn 1% for all other eligible categories. US only.",
+          "size": 14,
+          "family": "NeueMontreal",
+          "color": "rgb(144, 144, 131)",
+          "weight": "700"
+        },
+        {
+          "tag": "h3",
+          "text": "Dynamic credit limits",
+          "size": 14,
+          "family": "NeueMontreal",
+          "color": "rgb(0, 0, 0)",
+          "weight": "700"
+        },
+        {
+          "tag": "p",
+          "text": "Get access to a credit limit that automatically adjusts based on your sales, utilization, and repayments with Shopify Credit . US only.",
+          "size": 14,
+          "family": "NeueMontreal",
+          "color": "rgb(144, 144, 131)",
+          "weight": "700"
+        },
+        {
+          "tag": "h3",
+          "text": "Add checks in Shopify Balance",
+          "size": 14,
+          "family": "NeueMontreal",
+          "color": "rgb(0, 0, 0)",
+          "weight": "700"
+        },
+        {
+          "tag": "p",
+          "text": "Add checks directly to your Shopify Balance account using the Shopify mobile app with no fees. US only.",
+          "size": 14,
+          "family": "NeueMontreal",
+          "color": "rgb(144, 144, 131)",
+          "weight": "700"
+        },
+        {
+          "tag": "h3",
+          "text": "Real‑time fraud alerts for Shopify cards",
+          "size": 14,
+          "family": "NeueMontreal",
+          "color": "rgb(0, 0, 0)",
+          "weight": "700"
+        },
+        {
+          "tag": "p",
+          "text": "Get SMS fraud alerts for suspicious activity on Shopify Balance and Shopify Credit . US only.",
+          "size": 14,
+          "family": "NeueMontreal",
+          "color": "rgb(144, 144, 131)",
+          "weight": "700"
+        }
+      ]
+    },
+    {
+      "id": "shipping",
+      "h2": {
+        "text": "Shipping",
+        "size": "193.684px",
+        "family": "NeueMontreal, Helvetica, Arial, sans-serif",
+        "weight": "700",
+        "color": "rgb(247, 247, 238)",
+        "tracking": "-5.81052px"
+      },
+      "items": [
+        {
+          "tag": "h2",
+          "text": "Shipping",
+          "size": 194,
+          "family": "NeueMontreal",
+          "color": "rgb(247, 247, 238)",
+          "weight": "700"
+        },
+        {
+          "tag": "p",
+          "text": "Ship confidently and cheetah-fast with more label, partner, and carrier options.",
+          "size": 44,
+          "family": "HWCigars",
+          "color": "rgb(247, 247, 238)",
+          "weight": "400"
+        },
+        {
+          "tag": "h3",
+          "text": "FedEx return labels",
+          "size": 14,
+          "family": "NeueMontreal",
+          "color": "rgb(0, 0, 0)",
+          "weight": "700"
+        },
+        {
+          "tag": "p",
+          "text": "Create, send, and track FedEx return labels in the Shopify admin with discounted pay‑on‑scan rates. US only.",
+          "size": 14,
+          "family": "NeueMontreal",
+          "color": "rgb(92, 92, 78)",
+          "weight": "700"
+        },
+        {
+          "tag": "h3",
+          "text": "Default package per variant",
+          "size": 14,
+          "family": "NeueMontreal",
+          "color": "rgb(0, 0, 0)",
+          "weight": "700"
+        },
+        {
+          "tag": "p",
+          "text": "Set a default package for each variant to get more accurate shipping rates at checkout and buy labels faster for single‑item orders.",
+          "size": 14,
+          "family": "NeueMontreal",
+          "color": "rgb(92, 92, 78)",
+          "weight": "700"
+        },
+        {
+          "tag": "h3",
+          "text": "Custom sender name on labels",
+          "size": 14,
+          "family": "NeueMontreal",
+          "color": "rgb(0, 0, 0)",
+          "weight": "700"
+        },
+        {
+          "tag": "p",
+          "text": "Choose the sender name that appears on your shipping labels to protect privacy, satisfy legal requirements, and keep gifts discreet.",
+          "size": 14,
+          "family": "NeueMontreal",
+          "color": "rgb(144, 144, 131)",
+          "weight": "700"
+        },
+        {
+          "tag": "h3",
+          "text": "More logistics partners",
+          "size": 14,
+          "family": "NeueMontreal",
+          "color": "rgb(0, 0, 0)",
+          "weight": "700"
+        },
+        {
+          "tag": "p",
+          "text": "Choose from more third‑party fulfillment partners, including Amazon, Bigblue, DHL, GoBolt, and Mayple, and track performance in the Shopify Fulfillment Network .",
+          "size": 14,
+          "family": "NeueMontreal",
+          "color": "rgb(144, 144, 131)",
+          "weight": "700"
+        },
+        {
+          "tag": "h3",
+          "text": "Expanded US and Canada cross-border labels",
+          "size": 14,
+          "family": "NeueMontreal",
+          "color": "rgb(0, 0, 0)",
+          "weight": "700"
+        },
+        {
+          "tag": "p",
+          "text": "Buy DHL Express Delivered Duty Paid (DDP) or Delivered Duty Unpaid (DDU) and Canada Post DDP labels in Canada, and buy DHL eCommerce DDU labels in the US—directly in the admin.",
+          "size": 14,
+          "family": "NeueMontreal",
+          "color": "rgb(144, 144, 131)",
+          "weight": "700"
+        },
+        {
+          "tag": "h3",
+          "text": "More global shipping carriers",
+          "size": 14,
+          "family": "NeueMontreal",
+          "color": "rgb(0, 0, 0)",
+          "weight": "700"
+        },
+        {
+          "tag": "p",
+          "text": "Buy shipping labels directly in the admin for Royal Mail in the UK, Australia Post in Australia, and DHL Express in Canada.",
+          "size": 14,
+          "family": "NeueMontreal",
+          "color": "rgb(144, 144, 131)",
+          "weight": "700"
+        },
+        {
+          "tag": "h3",
+          "text": "In-progress fulfillment status",
+          "size": 14,
+          "family": "NeueMontreal",
+          "color": "rgb(0, 0, 0)",
+          "weight": "700"
+        },
+        {
+          "tag": "p",
+          "text": "Mark orders as in progress, add timeline notes, run bulk actions, and manage statuses in a redesigned fulfillment card.",
+          "size": 14,
+          "family": "NeueMontreal",
+          "color": "rgb(144, 144, 131)",
+          "weight": "700"
+        }
+      ]
+    },
+    {
+      "id": "developer",
+      "h2": {
+        "text": "Developer",
+        "size": "193.684px",
+        "family": "NeueMontreal, Helvetica, Arial, sans-serif",
+        "weight": "700",
+        "color": "rgb(41, 41, 25)",
+        "tracking": "-5.81052px"
+      },
+      "items": [
+        {
+          "tag": "h2",
+          "text": "Developer",
+          "size": 194,
+          "family": "NeueMontreal",
+          "color": "rgb(41, 41, 25)",
+          "weight": "700"
+        },
+        {
+          "tag": "p",
+          "text": "A completely new way to build for commerce with the power of AI.",
+          "size": 44,
+          "family": "HWCigars",
+          "color": "rgb(41, 41, 25)",
+          "weight": "400"
+        },
+        {
+          "tag": "h3",
+          "text": "Agentic Commerce",
+          "size": 32,
+          "family": "NeueMontreal",
+          "color": "rgb(0, 0, 0)",
+          "weight": "700"
+        },
+        {
+          "tag": "h4",
+          "text": "Build commerce agents",
+          "size": 32,
+          "family": "NeueMontreal",
+          "color": "rgb(41, 41, 25)",
+          "weight": "700"
+        },
+        {
+          "tag": "p",
+          "text": "Bring native shopping into AI conversations with access to the Shopify Catalog API and Checkout MCP, all from the new Dev Dash.",
+          "size": 20,
+          "family": "HWCigars",
+          "color": "rgb(41, 41, 25)",
+          "weight": "400"
+        },
+        {
+          "tag": "h3",
+          "text": "Shopify Catalog for all",
+          "size": 14,
+          "family": "NeueMontreal",
+          "color": "rgb(0, 0, 0)",
+          "weight": "700"
+        },
+        {
+          "tag": "p",
+          "text": "Search billions of products across Shopify merchants using MCP tools or REST—and soon, select partners can access a direct catalog feed.",
+          "size": 14,
+          "family": "NeueMontreal",
+          "color": "rgb(92, 92, 78)",
+          "weight": "700"
+        },
+        {
+          "tag": "h3",
+          "text": "Checkout Kit for web",
+          "size": 14,
+          "family": "NeueMontreal",
+          "color": "rgb(0, 0, 0)",
+          "weight": "700"
+        },
+        {
+          "tag": "p",
+          "text": "Bring a merchant’s checkout to any agentic flow in a browser with a JS library that renders in a pop-up or a new tab—also available in Swift, Android, and React Native.",
+          "size": 14,
+          "family": "NeueMontreal",
+          "color": "rgb(92, 92, 78)",
+          "weight": "700"
+        }
+      ]
+    }
+  ]
+}

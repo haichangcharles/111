@@ -1,0 +1,90 @@
+{
+  "url": "http://127.0.0.1:8765/",
+  "nodes": {
+    "count": {
+      "selector": "#count",
+      "tag": "span",
+      "rect": {
+        "x": 741.421875,
+        "y": 338.171875,
+        "width": 28.359375,
+        "height": 20
+      },
+      "style": {
+        "display": "inline",
+        "position": "static",
+        "color": "rgb(246, 243, 236)",
+        "font-size": "17px",
+        "background-color": "rgba(0, 0, 0, 0)"
+      }
+    },
+    "wave": {
+      "selector": "h2.wave",
+      "tag": "h2",
+      "rect": {
+        "x": 220,
+        "y": 1189.28125,
+        "width": 1104.8125,
+        "height": 160.984375
+      },
+      "style": {
+        "display": "block",
+        "position": "static",
+        "color": "rgb(246, 243, 236)",
+        "font-size": "187.2px",
+        "background-color": "rgba(0, 0, 0, 0)"
+      }
+    },
+    "blur": {
+      "selector": ".script",
+      "tag": "p",
+      "rect": {
+        "x": 220,
+        "y": 1378.265625,
+        "width": 560.59375,
+        "height": 132.453125
+      },
+      "style": {
+        "display": "block",
+        "position": "static",
+        "color": "rgb(246, 243, 236)",
+        "font-size": "36px",
+        "background-color": "rgba(0, 0, 0, 0)"
+      }
+    },
+    "morph": {
+      "selector": ".t-morph",
+      "tag": "div",
+      "rect": {
+        "x": 237.8125,
+        "y": 14,
+        "width": 118,
+        "height": 36
+      },
+      "style": {
+        "display": "block",
+        "position": "relative",
+        "color": "rgb(246, 243, 236)",
+        "font-size": "16px",
+        "background-color": "rgba(0, 0, 0, 0)"
+      }
+    },
+    "lines": {
+      "selector": "#davinci",
+      "tag": "svg",
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "width": 1440,
+        "height": 900
+      },
+      "style": {
+        "display": "block",
+        "position": "fixed",
+        "color": "rgb(246, 243, 236)",
+        "font-size": "16px",
+        "background-color": "rgba(0, 0, 0, 0)"
+      }
+    }
+  }
+}

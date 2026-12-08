@@ -1,0 +1,2502 @@
+import * as THREE from "three";
+
+const ORDER = [
+  "hero", "sidekick", "agentic", "online", "retail", "marketing",
+  "checkout", "operations", "shop-app", "b2b", "finance", "shipping", "developer"
+];
+const EARLY = new Set([
+  "online", "retail", "marketing", "checkout", "operations",
+  "shop-app", "b2b", "finance", "shipping", "developer"
+]);
+
+const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
+const mix = (a, b, t) => a + (b - a) * t;
+const smooth = (e0, e1, x) => {
+  const t = clamp((x - e0) / (e1 - e0), 0, 1);
+  return t * t * (3 - 2 * t);
+};
+const easeOutCubic = t => 1 - Math.pow(1 - clamp(t, 0, 1), 3);
+
+function progressOf(scrollY, top, height, vh, early) {
+  const windowStart = top - vh - early * vh;
+  const span = height + vh + early * vh;
+  const progress = clamp((scrollY - windowStart) / Math.max(span, 1), 0, 1);
+  const Q = (height + vh) / vh;
+  return { progress, Q, position: Math.max(0, progress * Q) };
+}
+
+// Seamless tileable procedural mud/torn-paper normal & noise textures (matching tMudNormal & tNoise in Background.js)
+function makeSeamlessNoiseTexture(size = 256, octaves = 4, fibrous = false) {
+  const c = document.createElement("canvas");
+  c.width = size; c.height = size;
+  const ctx = c.getContext("2d");
+  const img = ctx.createImageData(size, size);
+  const data = img.data;
+
+  // Deterministic tileable value noise grid
+  function gridVal(gx, gy, period, seed) {
+    const x = ((gx % period) + period) % period;
+    const y = ((gy % period) + period) % period;
+    const n = Math.sin(x * 127.1 + y * 311.7 + seed * 74.7) * 43758.5453;
+    return n - Math.floor(n);
+  }
+  function sampleTile(u, v, period, seed) {
+    const fx = u * period, fy = v * period;
+    const x0 = Math.floor(fx), y0 = Math.floor(fy);
+    const tx = fx - x0, ty = fy - y0;
+    const sx = tx * tx * (3 - 2 * tx);
+    const sy = ty * ty * (3 - 2 * ty);
+    const a = gridVal(x0, y0, period, seed);
+    const b = gridVal(x0 + 1, y0, period, seed);
+    const c0 = gridVal(x0, y0 + 1, period, seed);
+    const d = gridVal(x0 + 1, y0 + 1, period, seed);
+    return mix(mix(a, b, sx), mix(c0, d, sx), sy);
+  }
+
+  for (let y = 0; y < size; y++) {
+    for (let x = 0; x < size; x++) {
+      const u = x / size, v = y / size;
+      let val = 0, amp = 0.5, norm = 0;
+      let period = fibrous ? 12 : 6;
+      for (let o = 0; o < octaves; o++) {
+        val += sampleTile(u, fibrous ? v * 1.4 : v, period, o * 17.3 + (fibrous ? 9.1 : 1.0)) * amp;
+        norm += amp;
+        amp *= 0.5;
+        period *= 2;
+      }
+      val /= norm;
+      if (fibrous) {
+        // High-frequency paper fiber tear grain
+        const fine = sampleTile(u, v, 64, 91.7) * 0.3 + sampleTile(u, v, 128, 33.4) * 0.2;
+        val = clamp(val * 0.65 + fine * 0.7, 0, 1);
+      }
+      const byte = Math.round(clamp(val, 0, 1) * 255);
+      const idx = (y * size + x) * 4;
+      data[idx] = byte;
+      data[idx + 1] = byte;
+      data[idx + 2] = 255;
+      data[idx + 3] = 255;
+    }
+  }
+  ctx.putImageData(img, 0, 0);
+  const tex = new THREE.CanvasTexture(c);
+  tex.wrapS = tex.wrapT = THREE.RepeatWrapping;
+  tex.minFilter = THREE.LinearMipmapLinearFilter;
+  tex.magFilter = THREE.LinearFilter;
+  return tex;
+}
+
+function makeParchmentTexture() {
+  const w = 1024, h = 576;
+  const c = document.createElement("canvas");
+  c.width = w; c.height = h;
+  const g = c.getContext("2d");
+  const grad = g.createRadialGradient(w * 0.5, h * 0.45, 80, w * 0.5, h * 0.5, w * 0.72);
+  grad.addColorStop(0, "#f1f0e7");
+  grad.addColorStop(0.68, "#e9e8de");
+  grad.addColorStop(1, "#dcdbd0");
+  g.fillStyle = grad;
+  g.fillRect(0, 0, w, h);
+  for (let i = 0; i < 2400; i++) {
+    const x = Math.random() * w;
+    const y = Math.random() * h;
+    const r = Math.random() * 1.5 + 0.3;
+    g.fillStyle = `rgba(65,58,42,${(Math.random() * 0.065 + 0.01).toFixed(3)})`;
+    g.fillRect(x, y, r, r);
+  }
+  const tex = new THREE.CanvasTexture(c);
+  tex.colorSpace = THREE.SRGBColorSpace;
+  return tex;
+}
+
+// Clean, sleek beveled maple-edge charcoal grip tape top deck (matches skateboard aspect ratio without protruding wheels)
+function makeSkateDeckTopTexture() {
+  const w = 640, h = 256;
+  const c = document.createElement("canvas");
+  c.width = w; c.height = h;
+  const g = c.getContext("2d");
+  g.clearRect(0, 0, w, h);
+
+  const x = 36, y = 44, bw = 568, bh = 168, r = 84;
+  g.save();
+  g.beginPath();
+  g.moveTo(x + r, y);
+  g.lineTo(x + bw - r, y);
+  g.arcTo(x + bw, y, x + bw, y + r, r);
+  g.lineTo(x + bw, y + bh - r);
+  g.arcTo(x + bw, y + bh, x + bw - r, y + bh, r);
+  g.lineTo(x + r, y + bh);
+  g.arcTo(x, y + bh, x, y + bh - r, r);
+  g.lineTo(x, y + r);
+  g.arcTo(x, y, x + r, y, r);
+  g.closePath();
+
+  // Warm maple ply rim
+  g.fillStyle = "#c89b6e";
+  g.fill();
+  g.clip();
+
+  // Inner matte charcoal grip tape slightly inset so maple rim shows
+  g.fillStyle = "#19191b";
+  g.beginPath();
+  g.roundRect(x + 5, y + 5, bw - 10, bh - 10, r - 5);
+  g.fill();
+
+  // Subtle grip-tape grain & mounting bolts
+  for (let i = 0; i < 3800; i++) {
+    const px = x + 6 + Math.random() * (bw - 12);
+    const py = y + 6 + Math.random() * (bh - 12);
+    g.fillStyle = `rgba(255,255,255,${(Math.random() * 0.08).toFixed(3)})`;
+    g.fillRect(px, py, 1.3, 1.3);
+  }
+  g.fillStyle = "rgba(210,205,195,0.45)";
+  for (const bx of [168, 188, 452, 472]) {
+    for (const by of [112, 144]) {
+      g.beginPath();
+      g.arc(bx, by, 2.4, 0, Math.PI * 2);
+      g.fill();
+    }
+  }
+  g.restore();
+
+  const tex = new THREE.CanvasTexture(c);
+  tex.colorSpace = THREE.SRGBColorSpace;
+  return tex;
+}
+
+// Floating minimalist product card texture for Agentic book
+function makeProductCardTexture(accentHex, shape) {
+  const w = 192, h = 256;
+  const c = document.createElement("canvas");
+  c.width = w; c.height = h;
+  const g = c.getContext("2d");
+  g.fillStyle = "#f2f1e8";
+  g.beginPath();
+  g.roundRect(4, 4, w - 8, h - 8, 16);
+  g.fill();
+  g.strokeStyle = "rgba(41,41,25,0.14)";
+  g.lineWidth = 2;
+  g.stroke();
+
+  g.fillStyle = accentHex;
+  if (shape === "shirt") {
+    g.beginPath();
+    g.moveTo(56, 52); g.lineTo(136, 52); g.lineTo(162, 92); g.lineTo(140, 108);
+    g.lineTo(130, 88); g.lineTo(130, 184); g.lineTo(62, 184); g.lineTo(62, 88);
+    g.lineTo(52, 108); g.lineTo(30, 92); g.closePath(); g.fill();
+  } else if (shape === "shoe") {
+    g.beginPath();
+    g.roundRect(38, 112, 116, 48, 22);
+    g.fill();
+    g.fillStyle = "#f7f7ee";
+    g.fillRect(42, 148, 108, 10);
+  } else if (shape === "vase") {
+    g.beginPath();
+    g.ellipse(96, 130, 38, 52, 0, 0, Math.PI * 2);
+    g.fill();
+    g.fillRect(78, 58, 36, 30);
+  } else {
+    g.beginPath();
+    g.roundRect(54, 62, 84, 114, 18);
+    g.fill();
+  }
+  g.fillStyle = "rgba(41,41,25,0.28)";
+  g.fillRect(36, 206, 76, 6);
+  g.fillStyle = "rgba(41,41,25,0.15)";
+  g.fillRect(36, 220, 48, 5);
+  const tex = new THREE.CanvasTexture(c);
+  tex.colorSpace = THREE.SRGBColorSpace;
+  return tex;
+}
+
+// Da Vinci sepia mechanical sketch blueprint texture for Developer chapter
+function makeDaVinciSketchTexture() {
+  const w = 512, h = 512;
+  const c = document.createElement("canvas");
+  c.width = w; c.height = h;
+  const g = c.getContext("2d");
+  g.clearRect(0, 0, w, h);
+  g.strokeStyle = "rgba(92, 74, 56, 0.52)";
+  g.lineWidth = 1.4;
+
+  // Concentric Vitruvian gears & drafting arcs
+  for (const [cx, cy, r] of [[240, 240, 140], [240, 240, 96], [240, 240, 52], [355, 165, 64], [140, 340, 72]]) {
+    g.beginPath();
+    g.arc(cx, cy, r, 0, Math.PI * 2);
+    g.stroke();
+  }
+  // Gear teeth & radiating construction lines
+  for (let i = 0; i < 24; i++) {
+    const a = (i / 24) * Math.PI * 2;
+    g.beginPath();
+    g.moveTo(240 + Math.cos(a) * 90, 240 + Math.sin(a) * 90);
+    g.lineTo(240 + Math.cos(a) * 148, 240 + Math.sin(a) * 148);
+    g.stroke();
+  }
+  // Golden ratio rectangles & wing struts
+  g.strokeStyle = "rgba(92, 74, 56, 0.38)";
+  g.strokeRect(100, 100, 280, 173);
+  g.strokeRect(273, 100, 107, 173);
+  g.beginPath();
+  g.moveTo(70, 390); g.quadraticCurveTo(220, 290, 440, 210);
+  g.moveTo(90, 415); g.quadraticCurveTo(240, 320, 420, 260);
+  g.stroke();
+
+  const tex = new THREE.CanvasTexture(c);
+  tex.colorSpace = THREE.SRGBColorSpace;
+  return tex;
+}
+
+// Iridescent Morpho butterfly wing texture (right wing; mirrored for left)
+function makeButterflyWingTexture() {
+  const w = 256, h = 256;
+  const c = document.createElement("canvas");
+  c.width = w; c.height = h;
+  const g = c.getContext("2d");
+  g.clearRect(0, 0, w, h);
+
+  g.save();
+  g.beginPath();
+  g.moveTo(10, 128);
+  g.bezierCurveTo(32, 46, 152, 16, 232, 40);
+  g.bezierCurveTo(248, 56, 238, 108, 196, 134);
+  g.bezierCurveTo(156, 152, 72, 146, 10, 132);
+  g.closePath();
+
+  g.moveTo(10, 132);
+  g.bezierCurveTo(64, 132, 162, 140, 186, 174);
+  g.bezierCurveTo(194, 206, 146, 236, 90, 232);
+  g.bezierCurveTo(42, 224, 16, 184, 10, 132);
+  g.closePath();
+
+  const grad = g.createRadialGradient(54, 126, 8, 130, 126, 165);
+  grad.addColorStop(0.0, "#102854");
+  grad.addColorStop(0.18, "#2d8cff");
+  grad.addColorStop(0.55, "#59c6ff");
+  grad.addColorStop(0.78, "#1e63d6");
+  grad.addColorStop(0.92, "#111b2e");
+  grad.addColorStop(1.0, "#0a0e18");
+  g.fillStyle = grad;
+  g.fill();
+
+  g.strokeStyle = "rgba(10, 16, 28, 0.9)";
+  g.lineWidth = 6;
+  g.stroke();
+
+  g.strokeStyle = "rgba(12, 24, 48, 0.55)";
+  g.lineWidth = 2;
+  for (const [ex, ey] of [[190, 52], [220, 82], [198, 112], [160, 166], [136, 206], [84, 214]]) {
+    g.beginPath();
+    g.moveTo(16, 130);
+    g.quadraticCurveTo((16 + ex) * 0.5, (130 + ey) * 0.48, ex, ey);
+    g.stroke();
+  }
+
+  g.fillStyle = "rgba(235, 246, 255, 0.85)";
+  for (const [sx, sy] of [[224, 52], [228, 72], [218, 96], [174, 180], [150, 206], [116, 222]]) {
+    g.beginPath();
+    g.arc(sx, sy, 2.6, 0, Math.PI * 2);
+    g.fill();
+  }
+  g.restore();
+
+  const tex = new THREE.CanvasTexture(c);
+  tex.colorSpace = THREE.SRGBColorSpace;
+  return tex;
+}
+
+// Soft radial atmospheric glow for Operations 3D antique globe
+function makeRadialGlowTexture() {
+  const size = 256;
+  const c = document.createElement("canvas");
+  c.width = size; c.height = size;
+  const g = c.getContext("2d");
+  const grad = g.createRadialGradient(128, 128, 56, 128, 128, 128);
+  grad.addColorStop(0.0, "rgba(255, 226, 158, 0.0)");
+  grad.addColorStop(0.56, "rgba(255, 222, 148, 0.30)");
+  grad.addColorStop(0.76, "rgba(255, 210, 128, 0.12)");
+  grad.addColorStop(1.0, "rgba(255, 205, 115, 0.0)");
+  g.fillStyle = grad;
+  g.fillRect(0, 0, size, size);
+  const tex = new THREE.CanvasTexture(c);
+  tex.colorSpace = THREE.SRGBColorSpace;
+  return tex;
+}
+
+// Embossed Renaissance gold florin coin face texture for Finance 3D coins
+function makeGoldCoinTexture() {
+  const size = 256;
+  const c = document.createElement("canvas");
+  c.width = size; c.height = size;
+  const g = c.getContext("2d");
+
+  const grad = g.createRadialGradient(96, 86, 12, 128, 128, 128);
+  grad.addColorStop(0.0, "#fff4c2");
+  grad.addColorStop(0.35, "#f0c85a");
+  grad.addColorStop(0.75, "#c9942a");
+  grad.addColorStop(1.0, "#8a5f14");
+  g.fillStyle = grad;
+  g.fillRect(0, 0, size, size);
+
+  g.strokeStyle = "rgba(110, 72, 12, 0.72)";
+  g.lineWidth = 5;
+  g.beginPath();
+  g.arc(128, 128, 108, 0, Math.PI * 2);
+  g.stroke();
+
+  g.strokeStyle = "rgba(255, 245, 195, 0.78)";
+  g.lineWidth = 2.5;
+  g.beginPath();
+  g.arc(128, 128, 102, 0, Math.PI * 2);
+  g.stroke();
+
+  g.fillStyle = "rgba(255, 242, 185, 0.85)";
+  for (let i = 0; i < 32; i++) {
+    const a = (i / 32) * Math.PI * 2;
+    g.beginPath();
+    g.arc(128 + Math.cos(a) * 92, 128 + Math.sin(a) * 92, 2.8, 0, Math.PI * 2);
+    g.fill();
+  }
+
+  g.save();
+  g.translate(128, 128);
+  g.fillStyle = "rgba(255, 240, 175, 0.75)";
+  g.strokeStyle = "rgba(122, 80, 14, 0.7)";
+  g.lineWidth = 3;
+  g.beginPath();
+  for (let i = 0; i < 16; i++) {
+    const a = (i / 16) * Math.PI * 2;
+    const r = i % 2 === 0 ? 54 : 22;
+    if (i === 0) g.moveTo(Math.cos(a) * r, Math.sin(a) * r);
+    else g.lineTo(Math.cos(a) * r, Math.sin(a) * r);
+  }
+  g.closePath();
+  g.fill();
+  g.stroke();
+  g.restore();
+
+  const tex = new THREE.CanvasTexture(c);
+  tex.colorSpace = THREE.SRGBColorSpace;
+  return tex;
+}
+
+// Brushed anodized aluminum faceplate with Ethernet/USB-A/USB-C/Power ports for Retail POS Hub
+function makePosHubPortsTexture() {
+  const w = 512, h = 128;
+  const c = document.createElement("canvas");
+  c.width = w; c.height = h;
+  const g = c.getContext("2d");
+
+  const grad = g.createLinearGradient(0, 0, w, h);
+  grad.addColorStop(0.0, "#eef0f2");
+  grad.addColorStop(0.5, "#cfd4da");
+  grad.addColorStop(1.0, "#b0b6be");
+  g.fillStyle = grad;
+  g.fillRect(0, 0, w, h);
+
+  g.strokeStyle = "rgba(255,255,255,0.22)";
+  for (let y = 0; y < h; y += 3) {
+    g.beginPath();
+    g.moveTo(0, y);
+    g.lineTo(w, y);
+    g.stroke();
+  }
+
+  g.strokeStyle = "rgba(40,46,54,0.35)";
+  g.lineWidth = 4;
+  g.strokeRect(10, 10, w - 20, h - 20);
+
+  // RJ45 Ethernet port
+  g.fillStyle = "#181b20";
+  g.fillRect(46, 36, 56, 54);
+  g.fillStyle = "#3b424d";
+  g.fillRect(54, 44, 40, 32);
+
+  // Power barrel jack
+  g.fillStyle = "#15181d";
+  g.beginPath();
+  g.arc(146, 64, 18, 0, Math.PI * 2);
+  g.fill();
+  g.fillStyle = "#8a929e";
+  g.beginPath();
+  g.arc(146, 64, 6, 0, Math.PI * 2);
+  g.fill();
+
+  // 3 vertical USB-A ports
+  for (const x of [198, 250, 302]) {
+    g.fillStyle = "#171a1f";
+    g.fillRect(x, 34, 24, 60);
+    g.fillStyle = "#2b6cb0";
+    g.fillRect(x + 6, 40, 6, 48);
+  }
+
+  // 2 USB-C oval ports
+  for (const x of [366, 422]) {
+    g.fillStyle = "#16191e";
+    g.beginPath();
+    g.roundRect(x, 52, 34, 22, 11);
+    g.fill();
+  }
+
+  g.fillStyle = "#7cf29c";
+  g.beginPath();
+  g.arc(478, 64, 4.5, 0, Math.PI * 2);
+  g.fill();
+
+  const tex = new THREE.CanvasTexture(c);
+  tex.colorSpace = THREE.SRGBColorSpace;
+  return tex;
+}
+
+function makeCodeBackdropTexture() {
+  const c = document.createElement("canvas");
+  c.width = 1024;
+  c.height = 576;
+  const g = c.getContext("2d");
+  const bg = g.createLinearGradient(0, 0, 1024, 576);
+  bg.addColorStop(0, "#0b0d11");
+  bg.addColorStop(0.55, "#101319");
+  bg.addColorStop(1, "#08090c");
+  g.fillStyle = bg;
+  g.fillRect(0, 0, 1024, 576);
+
+  // Subtle geometric blueprint grid
+  g.strokeStyle = "rgba(220, 218, 205, 0.05)";
+  g.lineWidth = 1;
+  for (let x = 0; x < 1024; x += 64) {
+    g.beginPath(); g.moveTo(x, 0); g.lineTo(x, 576); g.stroke();
+  }
+  for (let y = 0; y < 576; y += 64) {
+    g.beginPath(); g.moveTo(0, y); g.lineTo(1024, y); g.stroke();
+  }
+
+  // Luminous Liquid / Storefront code lines matching OnlineScene.json `code` texture
+  const snippets = [
+    "{% assign storefront = shop.renaissance.horizon %}",
+    "export async function renderVariant(section, { abTest }) {",
+    "  const metrics = await sidekick.simulate({ shoppers: 2400 });",
+    "  return hydrateBlocks(section.schema, { theme: 'winter-26' });",
+    "}",
+    "{% for product in collection.products limit: 12 %}",
+    "  <storefront-card sku=\"{{ product.handle }}\" live-preview />",
+    "{% endfor %}",
+    "const rollout = createExperiment({ split: 0.5, goal: 'conversion' });",
+    "await rollout.publish({ zeroDowntime: true, edgeCache: 'global' });",
+    "{% schema %} { \"name\": \"Renaissance Canvas\", \"presets\": [...] } {% endschema %}",
+    "function compileLiquidAST(nodes) { return nodes.map(emitGPU); }"
+  ];
+  g.font = "13px ui-monospace, SFMono-Regular, Menlo, monospace";
+  for (let col = 0; col < 2; col++) {
+    for (let row = 0; row < 24; row++) {
+      const line = snippets[(row + col * 5) % snippets.length];
+      const alpha = 0.14 + ((row * 37 + col * 19) % 10) * 0.032;
+      g.fillStyle = row % 4 === 0
+        ? `rgba(245, 232, 185, ${alpha.toFixed(2)})`
+        : `rgba(218, 224, 232, ${(alpha * 0.85).toFixed(2)})`;
+      g.fillText(line, 36 + col * 510 + (row % 3) * 14, 34 + row * 23);
+    }
+  }
+
+  const tex = new THREE.CanvasTexture(c);
+  tex.colorSpace = THREE.SRGBColorSpace;
+  return tex;
+}
+
+// Compute 1:1 DOM-locked torn parchment wipe position (-1 tucked below -> 0 full cover -> +1 torn off top)
+function computeParchmentOverlay(boardEl, tearStart = 0.82, tearEnd = -0.14) {
+  if (!boardEl) return -1.0;
+  const r = boardEl.getBoundingClientRect();
+  const vh = window.innerHeight || 900;
+  const topFrac = r.top / vh;
+  const botFrac = r.bottom / vh;
+  if (topFrac >= 1.05) return -1.0;
+  if (topFrac > 0.02) {
+    return clamp(-(topFrac - 0.02) / 1.03, -1.0, 0.0);
+  }
+  if (botFrac >= tearStart) return 0.0;
+  if (botFrac > tearEnd) {
+    return clamp((tearStart - botFrac) / Math.max(tearStart - tearEnd, 0.01), 0.0, 1.0);
+  }
+  return 1.0;
+}
+
+const NOISE_3D_GLSL = `
+vec3 hash3(vec3 p) {
+  p = vec3(dot(p, vec3(127.1, 311.7, 74.7)),
+           dot(p, vec3(269.5, 183.3, 246.1)),
+           dot(p, vec3(113.5, 271.9, 124.6)));
+  return -1.0 + 2.0 * fract(sin(p) * 43758.5453123);
+}
+float noise3(vec3 p) {
+  vec3 i = floor(p);
+  vec3 f = fract(p);
+  vec3 u = f * f * (3.0 - 2.0 * f);
+  return mix(
+    mix(
+      mix(dot(hash3(i + vec3(0,0,0)), f - vec3(0,0,0)),
+          dot(hash3(i + vec3(1,0,0)), f - vec3(1,0,0)), u.x),
+      mix(dot(hash3(i + vec3(0,1,0)), f - vec3(0,1,0)),
+          dot(hash3(i + vec3(1,1,0)), f - vec3(1,1,0)), u.x), u.y),
+    mix(
+      mix(dot(hash3(i + vec3(0,0,1)), f - vec3(0,0,1)),
+          dot(hash3(i + vec3(1,0,1)), f - vec3(1,0,1)), u.x),
+      mix(dot(hash3(i + vec3(0,1,1)), f - vec3(0,1,1)),
+          dot(hash3(i + vec3(1,1,1)), f - vec3(1,1,1)), u.x), u.y), u.z);
+}
+float fbm3(vec3 p) {
+  mat3 m = mat3(0.00, 0.80, 0.60,
+               -0.80, 0.36, -0.48,
+               -0.60, -0.48, 0.64);
+  float f = 0.0;
+  vec3 q = 3.2 * p;
+  f += 0.5000 * noise3(q); q = m * q * 2.01;
+  f += 0.2500 * noise3(q); q = m * q * 2.02;
+  f += 0.1250 * noise3(q); q = m * q * 2.03;
+  f += 0.0625 * noise3(q);
+  return f;
+}
+`;
+
+// Exact O(W*H) 2D Euclidean Distance Transform (Felzenszwalb & Huttenlocher) for true silhouette SDFs
+function edt1d(f, n, out) {
+  const v = new Int32Array(n);
+  const z = new Float32Array(n + 1);
+  let k = 0;
+  v[0] = 0;
+  z[0] = -1e20;
+  z[1] = 1e20;
+  for (let q = 1; q < n; q++) {
+    let s = ((f[q] + q * q) - (f[v[k]] + v[k] * v[k])) / (2 * q - 2 * v[k]);
+    while (s <= z[k]) {
+      k--;
+      s = ((f[q] + q * q) - (f[v[k]] + v[k] * v[k])) / (2 * q - 2 * v[k]);
+    }
+    k++;
+    v[k] = q;
+    z[k] = s;
+    z[k + 1] = 1e20;
+  }
+  k = 0;
+  for (let q = 0; q < n; q++) {
+    while (z[k + 1] < q) k++;
+    const dq = q - v[k];
+    out[q] = dq * dq + f[v[k]];
+  }
+}
+
+function edt2d(binaryMask, w, h, wantZeroDistForTrue) {
+  const INF = 1e12;
+  const grid = new Float32Array(w * h);
+  for (let i = 0; i < w * h; i++) {
+    const isSeed = wantZeroDistForTrue ? binaryMask[i] : !binaryMask[i];
+    grid[i] = isSeed ? 0 : INF;
+  }
+  const colIn = new Float32Array(h);
+  const colOut = new Float32Array(h);
+  for (let x = 0; x < w; x++) {
+    for (let y = 0; y < h; y++) colIn[y] = grid[y * w + x];
+    edt1d(colIn, h, colOut);
+    for (let y = 0; y < h; y++) grid[y * w + x] = colOut[y];
+  }
+  const rowIn = new Float32Array(w);
+  const rowOut = new Float32Array(w);
+  for (let y = 0; y < h; y++) {
+    const off = y * w;
+    for (let x = 0; x < w; x++) rowIn[x] = grid[off + x];
+    edt1d(rowIn, w, rowOut);
+    for (let x = 0; x < w; x++) grid[off + x] = Math.sqrt(rowOut[x]);
+  }
+  return grid;
+}
+
+const NEUTRAL_SDF_TEX = (() => {
+  const d = new Uint8Array([255, 255, 255, 255]);
+  const t = new THREE.DataTexture(d, 1, 1, THREE.RGBAFormat);
+  t.needsUpdate = true;
+  return t;
+})();
+
+function buildAlphaSdfTexture(image) {
+  const N = 160;
+  const c = document.createElement("canvas");
+  c.width = N;
+  c.height = N;
+  const ctx = c.getContext("2d", { willReadFrequently: true });
+  ctx.clearRect(0, 0, N, N);
+  ctx.drawImage(image, 0, 0, N, N);
+  const rgba = ctx.getImageData(0, 0, N, N).data;
+  const inside = new Uint8Array(N * N);
+  let insideCount = 0;
+  for (let i = 0; i < N * N; i++) {
+    if (rgba[i * 4 + 3] > 42) {
+      inside[i] = 1;
+      insideCount++;
+    }
+  }
+  if (insideCount === 0 || insideCount === N * N) return null;
+
+  const dIn = edt2d(inside, N, N, false);
+  const dOut = edt2d(inside, N, N, true);
+  let maxIn = 1;
+  for (let i = 0; i < N * N; i++) if (dIn[i] > maxIn) maxIn = dIn[i];
+
+  const spread = N * 0.20;
+  const haloSpread = N * 0.26;
+  const out = new Uint8Array(N * N * 4);
+  for (let y = 0; y < N; y++) {
+    // Flip Y to match Three.js TextureLoader (flipY=true) UV orientation (v=0 bottom, v=1 top)
+    const dstY = N - 1 - y;
+    for (let x = 0; x < N; x++) {
+      const si = y * N + x;
+      const di = (dstY * N + x) * 4;
+      const signed = inside[si] ? (dIn[si] / spread) : -(dOut[si] / spread);
+      const rVal = clamp(0.5 + signed * 0.5, 0, 1);
+      const gVal = inside[si] ? clamp(dIn[si] / Math.max(maxIn * 0.72, 1), 0, 1) : 0;
+      const bVal = inside[si] ? 1.0 : clamp(1.0 - dOut[si] / haloSpread, 0, 1);
+      out[di] = Math.round(rVal * 255);
+      out[di + 1] = Math.round(gVal * 255);
+      out[di + 2] = Math.round(bVal * 255);
+      out[di + 3] = 255;
+    }
+  }
+  const tex = new THREE.DataTexture(out, N, N, THREE.RGBAFormat);
+  tex.minFilter = THREE.LinearFilter;
+  tex.magFilter = THREE.LinearFilter;
+  tex.wrapS = THREE.ClampToEdgeWrapping;
+  tex.wrapT = THREE.ClampToEdgeWrapping;
+  tex.needsUpdate = true;
+  return tex;
+}
+
+/**
+ * Authentic Shopify Winter '26 per-layer ShaderMaterial with true silhouette SDF tracking:
+ * - Independent `uVisibility` (0..1): erodes/crystallizes along the sprite's REAL alpha silhouette (`uSdf`)
+ *   with painterly stippled white chalk & star particles hugging curls, mask, jaw, ruff collar, hands!
+ * - Independent `uContour` (0..1): renders stippled chalk/star aura directly around the silhouette even at full visibility
+ * - Independent `uSketch` (0..1): per-layer silverpoint chalk outline conversion (only affects that layer!)
+ * - Independent `uMaskMode` (0/1): renders expanded silhouette field to `targetMask` for silhouette-hugging CrossFade!
+ */
+function createLayerMaterial(texture, mudNormalTex, { transparent = true, doubleSided = false, isBg = false, isLight = false, additive = false } = {}) {
+  const mat = new THREE.ShaderMaterial({
+    transparent,
+    depthWrite: !transparent,
+    side: doubleSided ? THREE.DoubleSide : THREE.FrontSide,
+    blending: additive ? THREE.AdditiveBlending : THREE.NormalBlending,
+    uniforms: {
+      uMap: { value: texture },
+      uSdf: { value: (texture && texture.userData && texture.userData.sdf) ? texture.userData.sdf : NEUTRAL_SDF_TEX },
+      uHasSdf: { value: (!isBg && texture && texture.userData && texture.userData.sdf) ? 1.0 : 0.0 },
+      uMudNormal: { value: mudNormalTex },
+      uTime: { value: 0 },
+      uVisibility: { value: 1.0 },
+      uContour: { value: 0.0 },
+      uSketch: { value: 0.0 },
+      uOpacity: { value: 1.0 },
+      uTint: { value: new THREE.Color("#ffffff") },
+      uIsBg: { value: isBg ? 1.0 : 0.0 },
+      uIsLight: { value: isLight ? 1.0 : 0.0 },
+      uMaskMode: { value: 0.0 }
+    },
+    vertexShader: `
+      varying vec2 vUv;
+      varying vec3 vWorldPosition;
+      void main() {
+        vUv = uv;
+        vec4 wp = modelMatrix * vec4(position, 1.0);
+        vWorldPosition = wp.xyz;
+        gl_Position = projectionMatrix * viewMatrix * wp;
+      }
+    `,
+    fragmentShader: `
+      varying vec2 vUv;
+      varying vec3 vWorldPosition;
+      uniform sampler2D uMap;
+      uniform sampler2D uSdf;
+      uniform float uHasSdf;
+      uniform sampler2D uMudNormal;
+      uniform float uTime;
+      uniform float uVisibility;
+      uniform float uContour;
+      uniform float uSketch;
+      uniform float uOpacity;
+      uniform vec3 uTint;
+      uniform float uIsBg;
+      uniform float uIsLight;
+      uniform float uMaskMode;
+      ${NOISE_3D_GLSL}
+
+      float hash21(vec2 p) {
+        p = fract(p * vec2(123.34, 456.21));
+        p += dot(p, p + 45.32);
+        return fract(p.x * p.y);
+      }
+
+      float luma(vec3 c) { return dot(c, vec3(0.299, 0.587, 0.114)); }
+
+      void main() {
+        vec4 tex = texture2D(uMap, vUv);
+        vec4 sdfSample = texture2D(uSdf, vUv);
+
+        // Mask render pass: output expanded silhouette field (R = soft silhouette aura, G = core depth, B = solid silhouette)
+        if (uMaskMode > 0.5) {
+          float aura = uHasSdf > 0.5 ? sdfSample.b : tex.a;
+          float core = uHasSdf > 0.5 ? sdfSample.g : tex.a;
+          float solid = step(0.05, tex.a);
+          if (aura < 0.005) discard;
+          gl_FragColor = vec4(aura, core, solid, 1.0);
+          return;
+        }
+
+        float vis = clamp(uVisibility, 0.0, 1.0);
+        float signedDist = (sdfSample.r - 0.5) * 2.0; // 0 right on silhouette, >0 inside, <0 outside
+        float coreDepth = sdfSample.g;                // 0 right on silhouette, 1 at deepest core
+
+        // Stippled painterly chalk & star particle halo extending JUST OUTSIDE the silhouette contour!
+        // Only active while the outer silhouette itself is still intact (vis > 0.78) so no ghost ring floats when eroded!
+        float exitHalo = smoothstep(0.78, 0.94, vis) * smoothstep(0.995, 0.88, vis);
+        float activeHalo = max(uContour, exitHalo);
+        if (tex.a < 0.04) {
+          if (uHasSdf > 0.5 && activeHalo > 0.01 && signedDist <= 0.02) {
+            float distOut = max(-signedDist, 0.0);
+            vec2 mudUv = vWorldPosition.xy * 0.52;
+            float mud = (texture2D(uMudNormal, mudUv).r - 0.5) * 0.18;
+            float n = fbm3(vWorldPosition * 0.28 + vec3(0.0, 0.0, uTime * 0.018)) * 0.12;
+            float band = clamp(0.22 + mud + n, 0.06, 0.36);
+            float falloff = smoothstep(band, 0.0, distOut);
+            if (falloff <= 0.01) discard;
+
+            // Fine painterly horizontal chalk flecks + delicate starlight stipple matching sidekick-dissolve-ref.jpg!
+            vec2 fleckCell = floor(vec2(gl_FragCoord.x * 0.45, gl_FragCoord.y * 0.90));
+            float f1 = hash21(fleckCell);
+            float f2 = hash21(floor(gl_FragCoord.xy * 0.85));
+            float star = hash21(floor(gl_FragCoord.xy * 0.42) + 19.7);
+            float d = falloff * falloff * activeHalo;
+            float stip = step(1.0 - d * 0.95, f1) * 0.80 + step(1.0 - d * 0.55, f2) * 0.55;
+            float starPt = step(1.0 - d * 0.16, star);
+            float aOut = clamp(stip * falloff * 0.85 + starPt, 0.0, 1.0) * activeHalo * uOpacity;
+            if (aOut < 0.03) discard;
+
+            vec3 chalkCol = mix(vec3(0.97, 0.96, 0.91), vec3(0.22, 0.20, 0.15), uIsLight);
+            gl_FragColor = vec4(chalkCol * (1.0 + starPt * 0.65), aOut);
+            return;
+          }
+          discard;
+        }
+
+        vec3 col = tex.rgb * uTint;
+
+        // Silhouette-tracking organic chalk/star dissolve on entry & exit!
+        if (vis < 0.999) {
+          vec2 mudUv = vWorldPosition.xy * 0.46;
+          float mudOffset = (texture2D(uMudNormal, mudUv).r - 0.5) * 0.30;
+          float n = fbm3(vWorldPosition * 0.24 + vec3(0.0, 0.0, uTime * 0.015 + vis * 0.10));
+          float nNorm = smoothstep(-0.55, 0.55, n);
+
+          float transition;
+          if (uHasSdf > 0.5) {
+            // Contour hugs the real silhouette: erodes inward from curls/mask/jaw/collar toward core!
+            float organicContour = coreDepth * 0.78 + 0.06 + (nNorm - 0.5) * 0.24 + mudOffset * 0.50;
+            transition = clamp(organicContour, 0.0, 1.0);
+          } else {
+            float radial = smoothstep(vis, vis - 0.12, length(vWorldPosition.xy) * 0.055);
+            transition = mix(radial, nNorm + mudOffset * 0.6, mix(0.35, 0.85, vis));
+            transition = mix(transition, 1.0, smoothstep(0.65, 1.0, vis));
+          }
+
+          float threshold = 1.0 - vis;
+          float edgeDist = transition - threshold;
+          if (edgeDist < -0.055) discard;
+
+          // Fine stippled chalk & star particles right along the moving silhouette contour!
+          vec2 fleckCell = floor(vec2(gl_FragCoord.x * 0.45, gl_FragCoord.y * 0.90));
+          float f1 = hash21(fleckCell);
+          float f2 = hash21(floor(gl_FragCoord.xy * 0.85));
+          float star = hash21(floor(gl_FragCoord.xy * 0.42) + 19.7);
+
+          if (edgeDist < 0.0) {
+            float fringe = smoothstep(-0.055, 0.0, edgeDist);
+            float dotMask = step(1.0 - fringe * 0.95, f1) * 0.85 + step(1.0 - fringe * 0.55, f2) * 0.55;
+            if (dotMask < 0.1) discard;
+            vec3 chalkCol = mix(vec3(0.97, 0.96, 0.91), vec3(0.22, 0.20, 0.15), uIsLight);
+            gl_FragColor = vec4(chalkCol, clamp(dotMask * fringe * uOpacity, 0.0, 1.0));
+            return;
+          }
+
+          float rimBand = smoothstep(0.12, 0.0, edgeDist) * smoothstep(1.0, 0.88, vis);
+          float stip = clamp(step(1.0 - rimBand * 0.95, f1) * 0.85 + step(1.0 - rimBand * 0.55, f2) * 0.55, 0.0, 1.0);
+          float starPt = step(1.0 - rimBand * 0.18, star);
+          vec3 chalkCol = mix(vec3(0.98, 0.97, 0.92), vec3(0.22, 0.20, 0.14), uIsLight);
+          col = mix(col, chalkCol * (1.0 + starPt * 0.65), clamp(stip * rimBand * 0.92 + starPt * rimBand, 0.0, 1.0));
+        } else if (uHasSdf > 0.5 && uContour > 0.01) {
+          // Subtle inner stippled chalk rim hugging the exact silhouette during transition entry!
+          float innerRim = smoothstep(0.12, 0.0, coreDepth) * uContour;
+          if (innerRim > 0.01) {
+            vec2 fleckCell = floor(vec2(gl_FragCoord.x * 0.45, gl_FragCoord.y * 0.90));
+            float f1 = hash21(fleckCell);
+            float f2 = hash21(floor(gl_FragCoord.xy * 0.85));
+            float stip = clamp(step(1.0 - innerRim * 0.85, f1) * 0.75 + step(1.0 - innerRim * 0.45, f2) * 0.45, 0.0, 1.0);
+            vec3 chalkCol = mix(vec3(0.98, 0.97, 0.92), vec3(0.22, 0.20, 0.14), uIsLight);
+            col = mix(col, chalkCol, stip * innerRim * 0.72);
+          }
+        }
+
+        // Per-layer silverpoint chalk outline mode (activates independently per layer when exiting!)
+        if (uSketch > 0.005) {
+          vec2 px = vec2(0.0022, 0.0022);
+          vec4 tL = texture2D(uMap, clamp(vUv - vec2(px.x, 0.0), 0.0, 1.0));
+          vec4 tR = texture2D(uMap, clamp(vUv + vec2(px.x, 0.0), 0.0, 1.0));
+          vec4 tD = texture2D(uMap, clamp(vUv - vec2(0.0, px.y), 0.0, 1.0));
+          vec4 tU = texture2D(uMap, clamp(vUv + vec2(0.0, px.y), 0.0, 1.0));
+          float gx = abs(luma(tR.rgb) * tR.a - luma(tL.rgb) * tL.a);
+          float gy = abs(luma(tU.rgb) * tU.a - luma(tD.rgb) * tD.a);
+          float sobel = clamp((gx + gy) * 7.2, 0.0, 1.0);
+          float deriv = clamp(fwidth(luma(col)) * 7.5, 0.0, 1.0);
+          float edgeLine = clamp(max(sobel, deriv), 0.0, 1.0);
+
+          vec3 chalkCol = mix(vec3(0.96, 0.95, 0.91), vec3(0.18, 0.17, 0.12), uIsLight);
+          vec3 ghostBody = mix(col, vec3(luma(col) * 0.35), uSketch * 0.75);
+          col = mix(ghostBody, chalkCol, clamp(edgeLine * uSketch * 1.35, 0.0, 1.0));
+        }
+
+        if (uIsBg > 0.5 && uIsLight < 0.5) {
+          float d = length(vUv - 0.5);
+          col *= 1.0 - smoothstep(0.4, 0.95, d) * 0.2;
+        }
+
+        float alpha = tex.a * uOpacity;
+        if (uIsBg < 0.5 && uSketch > 0.005) {
+          float derivA = clamp(fwidth(luma(tex.rgb)) * 8.0, 0.0, 1.0);
+          alpha *= mix(1.0, 0.28 + derivA * 0.72, uSketch);
+        }
+        if (alpha < 0.02) discard;
+
+        gl_FragColor = vec4(col, alpha);
+      }
+    `
+  });
+
+  // Auto-bind SDF once the underlying cutout image finishes loading
+  if (!isBg && texture && texture.userData) {
+    if (!texture.userData.sdfListeners) texture.userData.sdfListeners = [];
+    if (texture.userData.sdf) {
+      mat.uniforms.uSdf.value = texture.userData.sdf;
+      mat.uniforms.uHasSdf.value = 1.0;
+    } else {
+      texture.userData.sdfListeners.push(sdfTex => {
+        mat.uniforms.uSdf.value = sdfTex;
+        mat.uniforms.uHasSdf.value = 1.0;
+      });
+    }
+  }
+  return mat;
+}
+
+function createCurvedBackdrop(texture, mudTex, { width = 18.0, height = 10.125, z = -5.6, isLight = false } = {}) {
+  const geo = new THREE.PlaneGeometry(width, height, 64, 36);
+  const pos = geo.attributes.position;
+  for (let i = 0; i < pos.count; i++) {
+    const x = pos.getX(i), y = pos.getY(i);
+    const nx = x / (width * 0.5), ny = y / (height * 0.5);
+    pos.setZ(i, (nx * nx * 0.65 + ny * ny * 0.22) * 0.85);
+  }
+  geo.computeVertexNormals();
+  const mat = createLayerMaterial(texture, mudTex, { transparent: false, isBg: true, isLight });
+  const mesh = new THREE.Mesh(geo, mat);
+  mesh.position.z = z;
+  return { mesh, mat };
+}
+
+function createCutoutPlane(texture, mudTex, width, height, opts = {}) {
+  const geo = new THREE.PlaneGeometry(width, height, 10, 10);
+  const mat = createLayerMaterial(texture, mudTex, { transparent: true, isBg: false, ...opts });
+  const mesh = new THREE.Mesh(geo, mat);
+  return { mesh, mat };
+}
+
+function createOrbitalRings(colorHex, opacity, scale = 1) {
+  const group = new THREE.Group();
+  const specs = [
+    { r: 2.35 * scale, x: 0.35, y: 0.0, z: 0.15, rx: 0.14, ry: -0.18 },
+    { r: 3.45 * scale, x: -0.25, y: 0.1, z: -0.4, rx: -0.08, ry: 0.15 },
+    { r: 1.55 * scale, x: -1.7, y: -0.75, z: 0.45, rx: 0.22, ry: 0.24 }
+  ];
+  for (const s of specs) {
+    const pts = [];
+    for (let i = 0; i <= 96; i++) {
+      const a = (i / 96) * Math.PI * 2;
+      pts.push(new THREE.Vector3(Math.cos(a) * s.r, Math.sin(a) * s.r, 0));
+    }
+    const geo = new THREE.BufferGeometry().setFromPoints(pts);
+    const mat = new THREE.LineBasicMaterial({ color: colorHex, transparent: true, opacity });
+    const loop = new THREE.LineLoop(geo, mat);
+    loop.position.set(s.x, s.y, s.z);
+    loop.rotation.set(s.rx, s.ry, 0);
+    group.add(loop);
+  }
+  return group;
+}
+
+function createBokehParticles() {
+  const count = 480;
+  const positions = new Float32Array(count * 3);
+  const scales = new Float32Array(count);
+  const phases = new Float32Array(count);
+  for (let i = 0; i < count; i++) {
+    positions[i * 3] = (Math.random() - 0.5) * 16.0;
+    positions[i * 3 + 1] = (Math.random() - 0.5) * 9.5;
+    positions[i * 3 + 2] = (Math.random() - 0.5) * 7.0 - 1.2;
+    scales[i] = Math.random() * 1.35 + 0.4;
+    phases[i] = Math.random() * Math.PI * 2;
+  }
+  const geo = new THREE.BufferGeometry();
+  geo.setAttribute("position", new THREE.BufferAttribute(positions, 3));
+  geo.setAttribute("aScale", new THREE.BufferAttribute(scales, 1));
+  geo.setAttribute("aPhase", new THREE.BufferAttribute(phases, 1));
+  const mat = new THREE.ShaderMaterial({
+    transparent: true,
+    depthWrite: false,
+    blending: THREE.AdditiveBlending,
+    uniforms: {
+      uTime: { value: 0 },
+      uColor: { value: new THREE.Color("#ffe28c") },
+      uOpacity: { value: 0.58 },
+      uPixelRatio: { value: Math.min(window.devicePixelRatio || 1, 2) }
+    },
+    vertexShader: `
+      attribute float aScale;
+      attribute float aPhase;
+      varying float vAlpha;
+      uniform float uTime;
+      uniform float uPixelRatio;
+      void main() {
+        vec3 p = position;
+        p.y += sin(uTime * 0.25 + aPhase) * 0.2;
+        p.x += cos(uTime * 0.2 + aPhase * 1.3) * 0.16;
+        vec4 mv = modelViewMatrix * vec4(p, 1.0);
+        gl_Position = projectionMatrix * mv;
+        gl_PointSize = aScale * 15.0 * uPixelRatio / max(-mv.z, 1.2);
+        vAlpha = 0.4 + 0.6 * sin(uTime * 0.85 + aPhase * 2.0);
+      }
+    `,
+    fragmentShader: `
+      varying float vAlpha;
+      uniform vec3 uColor;
+      uniform float uOpacity;
+      void main() {
+        float d = length(gl_PointCoord - 0.5);
+        float disc = smoothstep(0.5, 0.05, d);
+        gl_FragColor = vec4(uColor, disc * vAlpha * uOpacity);
+      }
+    `
+  });
+  return new THREE.Points(geo, mat);
+}
+
+export function startStage(root) {
+  const canvas = root.querySelector("canvas");
+  let renderer;
+  try {
+    renderer = new THREE.WebGLRenderer({
+      canvas,
+      alpha: false,
+      antialias: true,
+      powerPreference: "high-performance",
+      stencil: false,
+      depth: true
+    });
+  } catch {
+    root.classList.add("is-fallback");
+    return null;
+  }
+
+  canvas.dataset.ctx = renderer.capabilities.isWebGL2 ? "webgl2" : "webgl";
+  canvas.dataset.persist = "true";
+  canvas.dataset.stageId = "m1";
+  renderer.outputColorSpace = THREE.SRGBColorSpace;
+  renderer.toneMapping = THREE.NoToneMapping;
+
+  const scene = new THREE.Scene();
+  const camera = new THREE.PerspectiveCamera(35, 1, 0.1, 100);
+  camera.position.set(0, 0, 6.2);
+
+  // Subtle lighting for real 3D props (globe, gold coins, POS hub)
+  const hemiLight = new THREE.HemisphereLight("#fff7e8", "#2d3545", 1.15);
+  const keyLight = new THREE.DirectionalLight("#fff1d6", 1.45);
+  keyLight.position.set(-3, 4, 5);
+  const rimLight = new THREE.DirectionalLight("#a8c8ff", 0.55);
+  rimLight.position.set(4, -1, 2);
+  scene.add(hemiLight, keyLight, rimLight);
+
+  const loader = new THREE.TextureLoader();
+  const texCache = new Map();
+  const mudNormalTex = makeSeamlessNoiseTexture(256, 4, true);
+  const noiseTex = makeSeamlessNoiseTexture(256, 4, false);
+  const parchment = makeParchmentTexture();
+  const skateDeckTop = makeSkateDeckTopTexture();
+  const daVinciSketchTex = makeDaVinciSketchTexture();
+
+  function loadTex(src) {
+    if (!src) return parchment;
+    if (texCache.has(src)) return texCache.get(src);
+    const wantsSdf = src.endsWith(".png");
+    const t = loader.load(src, loaded => {
+      loaded.needsUpdate = true;
+      if (wantsSdf && loaded.image) {
+        const sdf = buildAlphaSdfTexture(loaded.image);
+        if (sdf) {
+          loaded.userData.sdf = sdf;
+          const listeners = loaded.userData.sdfListeners;
+          if (listeners) {
+            for (const fn of listeners) fn(sdf);
+            listeners.length = 0;
+          }
+        }
+      }
+    });
+    t.userData = { sdf: null, sdfListeners: [] };
+    t.colorSpace = THREE.SRGBColorSpace;
+    t.minFilter = THREE.LinearMipmapLinearFilter;
+    t.magFilter = THREE.LinearFilter;
+    t.anisotropy = Math.min(8, renderer.capabilities.getMaxAnisotropy());
+    texCache.set(src, t);
+    return t;
+  }
+
+  const chapters = new Map();
+
+  // =========================================================================
+  // 0. HERO (4 INDEPENDENT LAYERS: Tuscan landscape + Left figure + Right figure + 3D Kickflip Skateboard)
+  // Authentic Theatre camera Z: 6.5 -> pulls back to 7.5 (figures part) -> pushes THROUGH center to 3.8
+  // so foreground figures sweep past camera edges & etch to silverpoint while skateboard drops off FIRST!
+  // =========================================================================
+  {
+    const g = new THREE.Group();
+    const bg = createCurvedBackdrop(loadTex("assets/layers/hero-bg.jpg"), mudNormalTex, { width: 18.4, height: 10.35, z: -5.6 });
+    const leftFig = createCutoutPlane(loadTex("assets/layers/hero-left.png"), mudNormalTex, 5.45, 4.1);
+    const rightFig = createCutoutPlane(loadTex("assets/layers/hero-right.png"), mudNormalTex, 5.45, 4.1);
+
+    // Real double-sided 3D Skateboard (ornate pink underside + clean beveled maple/charcoal grip tape top deck)
+    const skateGroup = new THREE.Group();
+    const skateBottom = createCutoutPlane(loadTex("assets/layers/hero-skate.png"), mudNormalTex, 2.75, 1.55);
+    const skateTop = createCutoutPlane(skateDeckTop, mudNormalTex, 2.65, 1.06);
+    skateTop.mesh.rotation.y = Math.PI;
+    skateTop.mesh.position.z = -0.015;
+    skateGroup.add(skateBottom.mesh, skateTop.mesh);
+
+    const rings = createOrbitalRings("#f7f7ee", 0.15, 1.0);
+    g.add(bg.mesh, leftFig.mesh, rightFig.mesh, skateGroup, rings);
+    g.visible = false;
+    scene.add(g);
+
+    chapters.set("hero", {
+      group: g,
+      theme: "dark",
+      update(p, time, mouse, intro) {
+        // Authentic Hero camera path: intro dolly in -> gentle pull-back at p~0.35 -> push THROUGH center gap!
+        const pullBack = Math.sin(clamp(p / 0.65, 0, 1) * Math.PI) * 0.95;
+        const flyThrough = smooth(0.58, 1.0, p);
+        const camZ = 6.55 + pullBack - flyThrough * 2.55 + (1 - intro) * 1.5;
+        camera.fov = mix(35, 25, flyThrough);
+        camera.position.set(Math.sin((mouse.x - 0.5) * 0.1) * 0.52, (mouse.y - 0.5) * 0.24 + p * 0.12, camZ);
+        camera.lookAt(0, p * 0.04, -2.2);
+        camera.updateProjectionMatrix();
+
+        // Layer 0: Far landscape dims to deep velvety charcoal etching so corner silverpoint hands pop (sidekick-dissolve-ref.jpg)!
+        const bgDim = smooth(0.54, 0.95, p);
+        bg.mat.uniforms.uTime.value = time;
+        bg.mat.uniforms.uVisibility.value = 1.0;
+        bg.mat.uniforms.uSketch.value = bgDim * 0.55;
+        bg.mat.uniforms.uTint.value.setScalar(mix(1.0, 0.28, bgDim));
+
+        // Layer 1: Left pointing hand rises into upper-left corner as separate crisp white silverpoint sketch layer!
+        const partOut = Math.sin(clamp(p / 0.58, 0, 1) * Math.PI) * 0.42;
+        const leftExit = smooth(0.55, 0.96, p);
+        leftFig.mesh.position.set(
+          -2.42 - partOut - leftExit * 0.95 + (mouse.x - 0.5) * 0.18,
+          0.30 + Math.sin(time * 0.9) * 0.04 + partOut * 0.18 + leftExit * 0.98,
+          -1.2 + leftExit * 0.65
+        );
+        leftFig.mesh.rotation.z = -0.04 + partOut * 0.07 + leftExit * 0.05;
+        leftFig.mat.uniforms.uTime.value = time;
+        leftFig.mat.uniforms.uSketch.value = smooth(0.56, 0.86, p);
+        leftFig.mat.uniforms.uVisibility.value = 1.0;
+
+        // Layer 2: Right pointing hand rises into upper-right corner as separate crisp white silverpoint sketch layer!
+        const rightExit = smooth(0.58, 0.96, p);
+        rightFig.mesh.position.set(
+          2.44 + partOut * 1.1 + rightExit * 0.82 + (mouse.x - 0.5) * 0.24,
+          -0.18 + Math.cos(time * 0.85) * 0.04 - partOut * 0.10 + rightExit * 1.48,
+          -0.92 + rightExit * 0.60
+        );
+        rightFig.mesh.rotation.z = 0.04 - partOut * 0.06 - rightExit * 0.05;
+        rightFig.mat.uniforms.uTime.value = time;
+        rightFig.mat.uniforms.uSketch.value = smooth(0.58, 0.88, p);
+        rightFig.mat.uniforms.uVisibility.value = 1.0;
+
+        // Layer 3: 3D Skateboard executes clean kickflip tilt and EXITS FIRST downward off bottom!
+        const flipPhase = smooth(0.08, 0.55, p);
+        const skateExit = smooth(0.56, 0.82, p);
+        const riseArc = Math.sin(clamp(p / 0.58, 0, 1) * Math.PI);
+        skateGroup.position.set(
+          mix(-1.48, -0.72, flipPhase) - skateExit * 0.55 + (mouse.x - 0.5) * 0.34,
+          -1.56 + riseArc * 0.58 - skateExit * 2.05,
+          0.35 + riseArc * 0.25 + skateExit * 0.65
+        );
+        // Controlled stylish 3D kickflip (tilt + spin showing clean grip-tape edge, never flat giant black box!)
+        skateGroup.rotation.set(
+          mix(0.20, Math.PI - 0.42, flipPhase),
+          mix(0.18, -0.35, flipPhase),
+          mix(0.24, -0.18, flipPhase) - Math.sin(flipPhase * Math.PI) * 0.65 - skateExit * 0.45
+        );
+        const skVis = 1.0 - smooth(0.62, 0.84, p);
+        const skSketch = smooth(0.54, 0.78, p);
+        for (const s of [skateBottom, skateTop]) {
+          s.mat.uniforms.uTime.value = time;
+          s.mat.uniforms.uVisibility.value = skVis;
+          s.mat.uniforms.uSketch.value = skSketch;
+        }
+
+        rings.rotation.z = p * 0.5 + time * 0.02;
+        rings.rotation.y = (mouse.x - 0.5) * 0.18;
+        return { overlayPos: -1.0, darken: 0.0 };
+      }
+    });
+  }
+
+  // =========================================================================
+  // 1. SIDEKICK (4 LAYERS + TORN CREAM PARCHMENT OVERLAY `hI`!)
+  // Starry cosmos stays behind while laptop drops first -> armillary dissolves -> masked portrait
+  // dissolves via world-space uVisibility as torn cream parchment (#dcdcd0) rises from bottom!
+  // =========================================================================
+  {
+    const g = new THREE.Group();
+    const bg = createCurvedBackdrop(loadTex("assets/layers/sidekick-bg.jpg"), mudNormalTex, { width: 18.2, height: 10.24, z: -5.6 });
+    const person = createCutoutPlane(loadTex("assets/layers/sidekick-person.png"), mudNormalTex, 5.85, 4.38);
+    const armillary = createCutoutPlane(loadTex("assets/layers/sidekick-armillary.png"), mudNormalTex, 2.45, 3.2);
+    const laptop = createCutoutPlane(loadTex("assets/layers/sidekick-laptop.png"), mudNormalTex, 3.6, 3.1);
+    const rings = createOrbitalRings("#ffe28c", 0.2, 1.15);
+    g.add(bg.mesh, person.mesh, armillary.mesh, laptop.mesh, rings);
+    g.visible = false;
+    scene.add(g);
+
+    chapters.set("sidekick", {
+      group: g,
+      theme: "dark",
+      subjects: [person],
+      update(p, time, mouse) {
+        // Gentle pull-back revealing portrait -> armillary & laptop
+        const camZ = mix(5.4, 6.45, smooth(0.0, 0.28, p));
+        camera.fov = mix(31, 35, smooth(0.0, 0.25, p));
+        camera.position.set(mix(-0.18, 0.18, p) + Math.sin((mouse.x - 0.5) * 0.1) * 0.45, mix(0.18, -0.06, p) + (mouse.y - 0.5) * 0.2, camZ);
+        camera.lookAt(0.12, -0.05, -2.0);
+        camera.updateProjectionMatrix();
+
+        // Layer 0: Starry cosmos stays at full visibility behind the torn parchment paper!
+        bg.mat.uniforms.uTime.value = time;
+        bg.mat.uniforms.uVisibility.value = 1.0;
+
+        // Layer 1: Masked Renaissance portrait is already framed at p=0 (visible inside Hero portal!), dissolves via uVisibility as parchment rises!
+        const pOut = smooth(0.16, 0.34, p);
+        person.mesh.position.set(
+          1.55 + pOut * 1.15 + (mouse.x - 0.5) * 0.18,
+          -0.08 - pOut * 0.48,
+          -1.5 + pOut * 0.5
+        );
+        person.mat.uniforms.uTime.value = time;
+        person.mat.uniforms.uVisibility.value = 1.0 - pOut;
+        person.mat.uniforms.uSketch.value = smooth(0.18, 0.34, p) * 0.6;
+
+        // Layer 2: Brass armillary sphere rises bottom-left, exits & dissolves BEFORE portrait!
+        const aIn = easeOutCubic(smooth(0.0, 0.08, p));
+        const aOut = smooth(0.13, 0.25, p);
+        armillary.mesh.position.set(
+          -2.42 - aOut * 0.8 + (mouse.x - 0.5) * 0.32,
+          mix(-1.65, -0.86, aIn) - aOut * 1.65,
+          -0.25 + aOut * 0.6
+        );
+        armillary.mesh.rotation.z = mix(-0.08, 0.03, aIn) - aOut * 0.18;
+        armillary.mat.uniforms.uTime.value = time;
+        armillary.mat.uniforms.uVisibility.value = (0.65 + 0.35 * aIn) * (1.0 - aOut);
+
+        // Layer 3: Silver laptop rises closest foreground, drops downward FIRST!
+        const lIn = easeOutCubic(smooth(0.0, 0.07, p));
+        const lOut = smooth(0.11, 0.22, p);
+        laptop.mesh.position.set(
+          -0.42 + (mouse.x - 0.5) * 0.4,
+          mix(-1.85, -0.86, lIn) - lOut * 1.9,
+          0.35 + lOut * 0.7
+        );
+        laptop.mesh.rotation.x = mix(0.14, 0.0, lIn);
+        laptop.mat.uniforms.uTime.value = time;
+        laptop.mat.uniforms.uVisibility.value = (0.65 + 0.35 * lIn) * (1.0 - lOut);
+
+        rings.rotation.z = -p * 0.9 + time * 0.03;
+        return { overlayPos: -1.0, darken: 0.0 };
+      }
+    });
+  }
+
+  // =========================================================================
+  // 2. AGENTIC (4 INDEPENDENT LAYERS matching 03-agentic-entry & 04-agentic-mid!)
+  // Dark arched study room + cat BG | Renaissance woman left | Open 3D product book | Floating product cards rising!
+  // =========================================================================
+  {
+    const g = new THREE.Group();
+    const bg = createCurvedBackdrop(loadTex("assets/layers/agentic-bg.jpg"), mudNormalTex, { width: 18.2, height: 10.24, z: -5.6 });
+    const woman = createCutoutPlane(loadTex("assets/layers/agentic-woman.png"), mudNormalTex, 3.7, 4.9);
+    const book = createCutoutPlane(loadTex("assets/layers/agentic-book.png"), mudNormalTex, 3.4, 2.55);
+
+    // 4 independent 3D floating product cards rising out of the open book!
+    const cardSpecs = [
+      { color: "#681d4a", shape: "shirt", x: -0.15, y0: -0.6, y1: 2.8, z: 0.25, rx: -0.1, ry: 0.22, rz: -0.08, s: 0.85 },
+      { color: "#4e6d5a", shape: "shoe",  x: 1.55,  y0: -0.9, y1: 2.3, z: 0.45, rx: 0.08, ry: -0.25, rz: 0.12, s: 0.62 },
+      { color: "#8c4a2f", shape: "vase",  x: 0.82,  y0: -1.1, y1: 1.9, z: 0.35, rx: -0.06, ry: 0.18, rz: -0.04, s: 0.56 },
+      { color: "#2d3b55", shape: "bag",   x: 0.25,  y0: -0.4, y1: 3.3, z: 0.12, rx: 0.12, ry: -0.15, rz: 0.07, s: 0.72 }
+    ];
+    const cards = cardSpecs.map(cs => {
+      const card = createCutoutPlane(makeProductCardTexture(cs.color, cs.shape), mudNormalTex, 0.9 * cs.s, 1.2 * cs.s, { doubleSided: true });
+      g.add(card.mesh);
+      return { ...card, spec: cs };
+    });
+
+    const rings = createOrbitalRings("#ffe28c", 0.14, 0.95);
+    g.add(bg.mesh, woman.mesh, book.mesh, rings);
+    g.visible = false;
+    scene.add(g);
+
+    chapters.set("agentic", {
+      group: g,
+      theme: "dark",
+      subjects: [woman, book],
+      update(p, time, mouse) {
+        camera.fov = mix(27, 34, smooth(0.0, 0.55, p));
+        camera.position.set(mix(0.1, -0.05, p) + (mouse.x - 0.5) * 0.42, mix(0.28, -0.08, p) + (mouse.y - 0.5) * 0.2, mix(5.3, 6.65, p));
+        camera.lookAt(0.15, 0.05, -2.0);
+        camera.updateProjectionMatrix();
+
+        bg.mat.uniforms.uTime.value = time;
+        bg.mat.uniforms.uVisibility.value = 1.0;
+        bg.mat.uniforms.uSketch.value = smooth(0.74, 0.98, p) * 0.48;
+
+        // Layer 1: Woman portrait frames left margin crisp on entry, exits outward-left via uVisibility BEFORE room!
+        const wOut = smooth(0.50, 0.80, p);
+        woman.mesh.position.set(
+          -2.25 - wOut * 1.95 + (mouse.x - 0.5) * 0.22,
+          -0.52 - wOut * 0.45,
+          -1.15 + wOut * 0.8
+        );
+        woman.mat.uniforms.uTime.value = time;
+        woman.mat.uniforms.uVisibility.value = 1.0 - wOut;
+        woman.mat.uniforms.uSketch.value = smooth(0.48, 0.78, p) * 0.85;
+
+        // Layer 2: Open 3D catalog book sits center-right immediately on entry, tilts & dissolves downward earlier!
+        const bOut = smooth(0.44, 0.70, p);
+        book.mesh.position.set(
+          0.62 + (mouse.x - 0.5) * 0.34,
+          -0.82 - bOut * 1.85,
+          -0.32 + bOut * 0.65
+        );
+        book.mesh.rotation.z = -0.03 + Math.sin(time * 0.9) * 0.02 - bOut * 0.22;
+        book.mat.uniforms.uTime.value = time;
+        book.mat.uniforms.uVisibility.value = 1.0 - bOut;
+
+        // Layer 3: Floating product cards spring continuously UPWARD out of the open book across the archway!
+        const cFlow = smooth(0.0, 0.68, p);
+        for (let i = 0; i < cards.length; i++) {
+          const { mesh, mat, spec } = cards[i];
+          const localP = clamp(0.18 + cFlow * 1.08 - i * 0.07, 0, 1);
+          mesh.position.set(
+            spec.x + Math.sin(time * 0.8 + i) * 0.08 + (mouse.x - 0.5) * 0.42,
+            mix(spec.y0, spec.y1, localP),
+            spec.z + localP * 0.45
+          );
+          mesh.rotation.set(spec.rx + localP * 0.4, spec.ry + Math.sin(time * 0.7 + i) * 0.2, spec.rz + localP * 0.25);
+          mat.uniforms.uTime.value = time;
+          mat.uniforms.uVisibility.value = smooth(0.0, 0.12, localP) * (1.0 - smooth(0.72, 0.96, localP));
+        }
+
+        rings.rotation.z = p * 0.4 + time * 0.02;
+        // Authentic Agentic darken (`effects.darken.intensity`: rises behind cards then lifts before transition)
+        const darken = smooth(0.42, 0.62, p) * (1.0 - smooth(0.78, 0.94, p)) * 0.60;
+        return { overlayPos: -1.0, darken };
+      }
+    });
+  }
+
+  // =========================================================================
+  // 3. ONLINE (5 INDEPENDENT LAYERS matching 06-online-entry -> exit-online-1 -> online-to-retail-650!)
+  // Cerulean sky & clouds BG | Crimson velvet canopy top | Painter & easel & code monitor foreground |
+  // Dark luminous Liquid/Storefront code layer revealed after parchment tears off before Retail!
+  // =========================================================================
+  {
+    const g = new THREE.Group();
+    const bg = createCurvedBackdrop(loadTex("assets/layers/online-bg.jpg"), mudNormalTex, { width: 18.2, height: 10.24, z: -5.6 });
+    const codeBg = createCurvedBackdrop(makeCodeBackdropTexture(), mudNormalTex, { width: 18.0, height: 10.12, z: -5.3 });
+    codeBg.mat.transparent = true;
+    const painter = createCutoutPlane(loadTex("assets/layers/online-painter.png"), mudNormalTex, 9.6, 5.4);
+    const curtain = createCutoutPlane(loadTex("assets/layers/online-curtain.png"), mudNormalTex, 11.4, 6.4);
+    const rings = createOrbitalRings("#f7f7ee", 0.14, 1.0);
+    g.add(bg.mesh, codeBg.mesh, painter.mesh, curtain.mesh, rings);
+    g.visible = false;
+    scene.add(g);
+
+    chapters.set("online", {
+      group: g,
+      theme: "dark",
+      subjects: [painter],
+      update(p, time, mouse) {
+        camera.fov = mix(28, 34, smooth(0.0, 0.35, p));
+        camera.position.set(mix(-0.35, 0.1, p) + (mouse.x - 0.5) * 0.45, mix(0.25, -0.25, smooth(0.0, 0.4, p)) + (mouse.y - 0.5) * 0.2, mix(5.2, 6.45, smooth(0.0, 0.35, p)));
+        camera.lookAt(0, -0.05, -2.0);
+        camera.updateProjectionMatrix();
+
+        // Layer 0: Cerulean sky & billowing clouds stay behind the rising cream parchment!
+        bg.mat.uniforms.uTime.value = time;
+        bg.mat.uniforms.uVisibility.value = 1.0;
+
+        // Layer 0b: Dark glowing code backdrop dissolves IN behind parchment (revealed as parchment tears off before Retail!)
+        const codeIn = smooth(0.42, 0.62, p);
+        codeBg.mesh.visible = codeIn > 0.005;
+        codeBg.mat.uniforms.uTime.value = time;
+        codeBg.mat.uniforms.uVisibility.value = codeIn;
+        codeBg.mat.uniforms.uOpacity.value = codeIn;
+
+        // Layer 1: Painter + monitor + storefront easel ALREADY FRAMED at p=0 (so they dissolve in during Agentic->Online!), then exit downward!
+        const pExit = smooth(0.11, 0.25, p);
+        painter.mesh.position.set(
+          0.1 + (mouse.x - 0.5) * 0.26,
+          -0.58 - pExit * 3.15,
+          -1.05 + pExit * 0.75
+        );
+        painter.mat.uniforms.uTime.value = time;
+        painter.mat.uniforms.uVisibility.value = 1.0 - smooth(0.14, 0.26, p);
+        painter.mat.uniforms.uSketch.value = smooth(0.12, 0.24, p) * 0.65;
+
+        // Layer 2: Crimson velvet canopy stays draped across TOP after painter exits, then lifts & dissolves before code backdrop!
+        const cLift = smooth(0.28, 0.52, p);
+        curtain.mesh.position.set(
+          (mouse.x - 0.5) * 0.38,
+          1.38 + cLift * 1.15,
+          -0.52
+        );
+        curtain.mat.uniforms.uTime.value = time;
+        curtain.mat.uniforms.uVisibility.value = 1.0 - smooth(0.36, 0.56, p);
+
+        rings.rotation.z = p * 0.45 + time * 0.02;
+        return { overlayPos: -1.0, darken: 0.0 };
+      }
+    });
+  }
+
+  // =========================================================================
+  // 4. RETAIL (4 INDEPENDENT LAYERS matching 08-retail-entry & 09-retail-mid!)
+  // Arched sandstone loggia & skate wall BG | Marble POS counter | Closest fluted stone column | Rotating 3D POS Hub!
+  // =========================================================================
+  {
+    const g = new THREE.Group();
+    const bg = createCurvedBackdrop(loadTex("assets/layers/retail-bg.jpg"), mudNormalTex, { width: 19.2, height: 10.8, z: -5.6 });
+    const counter = createCutoutPlane(loadTex("assets/layers/retail-counter.png"), mudNormalTex, 9.6, 5.4);
+    const column = createCutoutPlane(loadTex("assets/layers/retail-column.png"), mudNormalTex, 3.6, 5.6);
+
+    // Real 3D brushed-aluminum Shopify POS Hub hardware rotating beneath the marble counter (`09-retail-mid.png`)
+    const hubGroup = new THREE.Group();
+    const hubAlumMat = new THREE.MeshStandardMaterial({
+      color: "#e6eaef",
+      metalness: 0.28,
+      roughness: 0.26,
+      emissive: "#8b929b",
+      emissiveIntensity: 0.34,
+      transparent: true,
+      opacity: 1.0
+    });
+    const hubPortMat = new THREE.MeshBasicMaterial({ map: makePosHubPortsTexture(), transparent: true, opacity: 1.0 });
+    const hubBody = new THREE.Mesh(new THREE.BoxGeometry(1.22, 0.34, 0.74), hubAlumMat);
+    const portPanel = new THREE.Mesh(
+      new THREE.PlaneGeometry(1.16, 0.30),
+      hubPortMat
+    );
+    portPanel.position.z = 0.375;
+    hubGroup.add(hubBody, portPanel);
+
+    const rings = createOrbitalRings("#ffe28c", 0.16, 1.05);
+    g.add(bg.mesh, counter.mesh, column.mesh, hubGroup, rings);
+    g.visible = false;
+    scene.add(g);
+
+    chapters.set("retail", {
+      group: g,
+      theme: "dark",
+      update(p, time, mouse) {
+        // Camera pans across gallery (right skate wall -> left arched Tuscan loggia, matching 08 -> 09!)
+        const panX = mix(1.15, -1.05, smooth(0.0, 0.85, p));
+        camera.fov = mix(28, 36, smooth(0.0, 0.45, p));
+        camera.position.set(panX + (mouse.x - 0.5) * 0.45, mix(0.1, -0.15, p) + (mouse.y - 0.5) * 0.2, mix(5.8, 6.6, p));
+        camera.lookAt(panX * 0.45, -0.08, -2.0);
+        camera.updateProjectionMatrix();
+
+        bg.mat.uniforms.uTime.value = time;
+        bg.mat.uniforms.uVisibility.value = 1.0;
+        bg.mat.uniforms.uSketch.value = smooth(0.80, 1.0, p) * 0.42;
+
+        // Layer 1: Closest foreground fluted stone column sweeps across camera with dramatic 3D parallax & dissolves!
+        const colExit = smooth(0.58, 0.84, p);
+        column.mesh.position.set(
+          mix(-1.85, 2.35, smooth(0.0, 0.80, p)) + colExit * 1.45 + (mouse.x - 0.5) * 0.45,
+          0.1,
+          0.42
+        );
+        column.mat.uniforms.uTime.value = time;
+        column.mat.uniforms.uVisibility.value = 1.0 - colExit;
+        column.mat.uniforms.uSketch.value = smooth(0.54, 0.80, p) * 0.7;
+
+        // Layer 2: Travertine marble counter slides horizontally & drops down independently on exit
+        const ctrOut = smooth(0.64, 0.90, p);
+        counter.mesh.position.set(
+          mix(1.3, -0.6, smooth(0.0, 0.74, p)) + (mouse.x - 0.5) * 0.28,
+          -1.45 - ctrOut * 1.95,
+          -0.78 + ctrOut * 0.6
+        );
+        counter.mat.uniforms.uTime.value = time;
+        counter.mat.uniforms.uVisibility.value = 1.0 - smooth(0.68, 0.92, p);
+        counter.mat.uniforms.uSketch.value = smooth(0.66, 0.88, p) * 0.6;
+
+        // Layer 3: Real 3D aluminum POS Hub emerges, spins in 3D, and fades smoothly out beneath counter
+        const hubIn = easeOutCubic(smooth(0.14, 0.32, p));
+        const hubOut = smooth(0.60, 0.82, p);
+        const hubAlpha = hubIn * (1.0 - hubOut);
+        hubGroup.visible = hubAlpha > 0.01;
+        hubGroup.position.set(
+          mix(0.4, -0.35, smooth(0.15, 0.72, p)) + (mouse.x - 0.5) * 0.35,
+          mix(-2.4, -1.22, hubIn) - hubOut * 1.35,
+          mix(0.6, 0.15, hubIn) - hubOut * 1.15
+        );
+        hubGroup.rotation.set(0.25 + p * 1.2, -1.1 + p * 7.2 + time * 0.25, -0.15 * Math.sin(p * Math.PI));
+        hubGroup.scale.setScalar(0.75 + 0.25 * hubIn);
+        hubAlumMat.opacity = hubAlpha;
+        hubPortMat.opacity = hubAlpha;
+
+        rings.rotation.z = p * 0.45 + time * 0.02;
+        return { overlayPos: -1.0, darken: 0.0 };
+      }
+    });
+  }
+
+  // =========================================================================
+  // 5. MARKETING (3+ INDEPENDENT LAYERS matching 10-marketing-entry!)
+  // Pastoral valley & lake BG | Tall roadside skate billboard right | Dark foreground hills + shepherd & sheep bottom!
+  // =========================================================================
+  {
+    const g = new THREE.Group();
+    const bg = createCurvedBackdrop(loadTex("assets/layers/marketing-bg.jpg"), mudNormalTex, { width: 18.4, height: 10.35, z: -5.6 });
+    const billboard = createCutoutPlane(loadTex("assets/layers/marketing-billboard.png"), mudNormalTex, 3.6, 4.8);
+    const fgHills = createCutoutPlane(loadTex("assets/layers/marketing-fg.png"), mudNormalTex, 10.6, 5.96);
+    const rings = createOrbitalRings("#f7f7ee", 0.15, 1.0);
+    g.add(bg.mesh, billboard.mesh, fgHills.mesh, rings);
+    g.visible = false;
+    scene.add(g);
+
+    chapters.set("marketing", {
+      group: g,
+      theme: "dark",
+      update(p, time, mouse) {
+        camera.fov = mix(30, 35, p);
+        camera.position.set(mix(0.15, -0.15, p) + (mouse.x - 0.5) * 0.45, mix(0.28, -0.35, p) + (mouse.y - 0.5) * 0.2, mix(5.4, 6.75, p));
+        camera.lookAt(0, -0.05, -2.0);
+        camera.updateProjectionMatrix();
+
+        bg.mat.uniforms.uTime.value = time;
+        bg.mat.uniforms.uVisibility.value = 1.0;
+        bg.mat.uniforms.uSketch.value = smooth(0.76, 1.0, p) * 0.45;
+
+        // Layer 1: Roadside skate billboard stands on right, shifts & dissolves via uVisibility mid-chapter!
+        const bbOut = smooth(0.44, 0.74, p);
+        billboard.mesh.position.set(
+          1.95 + bbOut * 1.15 + (mouse.x - 0.5) * 0.3,
+          -0.28 - bbOut * 0.65,
+          -0.65 + bbOut * 0.7
+        );
+        billboard.mat.uniforms.uTime.value = time;
+        billboard.mat.uniforms.uVisibility.value = 1.0 - bbOut;
+        billboard.mat.uniforms.uSketch.value = smooth(0.42, 0.70, p) * 0.8;
+
+        // Layer 2: Closest foreground silhouette hills + shepherd & sheep DROP DOWNWARD FIRST!
+        const fgOut = smooth(0.24, 0.54, p);
+        fgHills.mesh.position.set(
+          (mouse.x - 0.5) * 0.44,
+          -1.08 - fgOut * 2.5,
+          0.36
+        );
+        fgHills.mat.uniforms.uTime.value = time;
+        fgHills.mat.uniforms.uVisibility.value = 1.0 - smooth(0.34, 0.58, p);
+
+        rings.rotation.z = p * 0.5 + time * 0.02;
+        const darken = smooth(0.38, 0.6, p) * (1.0 - smooth(0.80, 0.94, p)) * 0.52;
+        return { overlayPos: -1.0, darken };
+      }
+    });
+  }
+
+  // =========================================================================
+  // 6. CHECKOUT (4 INDEPENDENT LAYERS matching 11-checkout-entry -> exit-checkout-1 -> exit-checkout-2!)
+  // Misty blue mountains BG | Woman in hot-pink beanie & card (EXITS DOWNWARD FIRST!) | Left botanical foliage | Blue butterflies!
+  // =========================================================================
+  {
+    const g = new THREE.Group();
+    const bg = createCurvedBackdrop(loadTex("assets/layers/checkout-bg.jpg"), mudNormalTex, { width: 18.2, height: 10.24, z: -5.6 });
+    const woman = createCutoutPlane(loadTex("assets/layers/checkout-woman.png"), mudNormalTex, 6.2, 4.65);
+    const foliage = createCutoutPlane(loadTex("assets/layers/checkout-foliage.png"), mudNormalTex, 3.8, 5.1);
+
+    // 3 fluttering iridescent Morpho blue butterflies with painted veined wings
+    const wingTex = makeButterflyWingTexture();
+    const butterflies = [];
+    for (let i = 0; i < 3; i++) {
+      const bf = new THREE.Group();
+      const wMat = new THREE.MeshBasicMaterial({
+        map: wingTex,
+        transparent: true,
+        opacity: 1.0,
+        alphaTest: 0.03,
+        side: THREE.DoubleSide,
+        depthWrite: false
+      });
+      const rGeo = new THREE.PlaneGeometry(0.18, 0.18);
+      rGeo.translate(0.09, 0, 0);
+      const lGeo = new THREE.PlaneGeometry(0.18, 0.18);
+      lGeo.scale(-1, 1, 1);
+      lGeo.translate(-0.09, 0, 0);
+      const lW = new THREE.Mesh(lGeo, wMat);
+      const rW = new THREE.Mesh(rGeo, wMat);
+      const bodyMat = new THREE.MeshBasicMaterial({ color: "#121826", transparent: true, opacity: 1.0 });
+      const body = new THREE.Mesh(
+        new THREE.CapsuleGeometry(0.008, 0.06, 4, 8),
+        bodyMat
+      );
+      bf.add(lW, rW, body);
+      bf.rotation.x = -0.35;
+      g.add(bf);
+      butterflies.push({ group: bf, lW, rW, wMat, bodyMat, phase: i * 2.1 });
+    }
+
+    const rings = createOrbitalRings("#f7f7ee", 0.14, 1.0);
+    g.add(bg.mesh, woman.mesh, foliage.mesh, rings);
+    g.visible = false;
+    scene.add(g);
+
+    chapters.set("checkout", {
+      group: g,
+      theme: "dark",
+      subjects: [woman],
+      update(p, time, mouse) {
+        camera.fov = mix(30, 35, p);
+        camera.position.set(mix(-0.2, 0.1, p) + (mouse.x - 0.5) * 0.45, mix(0.2, -0.05, p) + (mouse.y - 0.5) * 0.2, mix(5.5, 6.6, p));
+        camera.lookAt(0, 0.05, -2.0);
+        camera.updateProjectionMatrix();
+
+        // Layer 0: Misty blue mountain landscape stays calm & visible behind cards (`exit-checkout-1`)!
+        bg.mat.uniforms.uTime.value = time;
+        bg.mat.uniforms.uVisibility.value = 1.0;
+        bg.mat.uniforms.uSketch.value = smooth(0.76, 1.0, p) * 0.42;
+
+        // Layer 1: Woman in pink beanie DROPS COMPLETELY DOWNWARD OUT OF FRAME when cards enter (`exit-checkout-1`)!
+        const wExit = smooth(0.24, 0.54, p);
+        woman.mesh.position.set(
+          0.18 + (mouse.x - 0.5) * 0.24,
+          -0.38 - wExit * 3.85,
+          -1.0 + wExit * 0.5
+        );
+        woman.mat.uniforms.uTime.value = time;
+        woman.mat.uniforms.uVisibility.value = 1.0 - smooth(0.38, 0.58, p);
+
+        // Layer 2: Left botanical foliage stays framing the left edge LONGER and etches into silverpoint (`exit-checkout-2`)!
+        const fOut = smooth(0.64, 0.92, p);
+        foliage.mesh.position.set(
+          -3.15 - fOut * 0.95 + (mouse.x - 0.5) * 0.42,
+          0.42 - fOut * 0.35,
+          0.35
+        );
+        foliage.mat.uniforms.uTime.value = time;
+        foliage.mat.uniforms.uSketch.value = smooth(0.60, 0.88, p);
+        foliage.mat.uniforms.uVisibility.value = 1.0 - smooth(0.76, 0.94, p);
+
+        // Layer 3: Butterflies flutter across the open mountain sky & dissolve upward cleanly before Operations!
+        const bfOut = smooth(0.52, 0.80, p);
+        const bfOffsets = [
+          { x0: -2.05, x1: 1.85, y: 0.72 },
+          { x0: -0.95, x1: 2.35, y: -0.18 },
+          { x0: 1.55, x1: -1.45, y: 0.88 }
+        ];
+        for (let i = 0; i < butterflies.length; i++) {
+          const b = butterflies[i];
+          const o = bfOffsets[i];
+          const flap = Math.sin(time * 14 + b.phase) * 0.75;
+          b.lW.rotation.y = flap;
+          b.rW.rotation.y = -flap;
+          b.group.visible = bfOut < 0.99;
+          b.wMat.opacity = 1.0 - bfOut;
+          b.bodyMat.opacity = 1.0 - bfOut;
+          b.group.scale.setScalar(1.0 - bfOut * 0.35);
+          b.group.position.set(
+            mix(o.x0, o.x1, p) + Math.sin(time * 1.1 + b.phase) * 0.22,
+            o.y + bfOut * 1.4 + Math.cos(time * 1.6 + b.phase) * 0.14,
+            -0.35 + i * 0.2
+          );
+        }
+
+        rings.rotation.z = p * 0.45 + time * 0.02;
+        return { overlayPos: -1.0, darken: 0.0 };
+      }
+    });
+  }
+
+  // =========================================================================
+  // 7. OPERATIONS (3 INDEPENDENT LAYERS matching 12-operations-entry!)
+  // Dark starry tapestry backdrop | 5 Renaissance merchants council | Real rotating 3D Antique Renaissance Globe!
+  // =========================================================================
+  {
+    const g = new THREE.Group();
+    const bg = createCurvedBackdrop(loadTex("assets/layers/sidekick-bg.jpg"), mudNormalTex, { width: 18.2, height: 10.24, z: -5.6 });
+    bg.mat.uniforms.uTint.value.set("#b6c9cc");
+    const council = createCutoutPlane(loadTex("assets/layers/operations-people.png"), mudNormalTex, 9.8, 5.5);
+
+    // Real 3D rotating Antique Renaissance Globe with soft atmospheric glow!
+    const globeTex = loadTex("assets/layers/operations-globe-tex.jpg");
+    const globeMat = createLayerMaterial(globeTex, mudNormalTex, { transparent: false, isBg: false });
+    const globeMesh = new THREE.Mesh(new THREE.SphereGeometry(1.08, 48, 36), globeMat);
+    const haloGeo = new THREE.PlaneGeometry(3.15, 3.15);
+    const haloMat = new THREE.MeshBasicMaterial({
+      map: makeRadialGlowTexture(),
+      transparent: true,
+      opacity: 0.72,
+      blending: THREE.AdditiveBlending,
+      depthWrite: false
+    });
+    const globeHalo = new THREE.Mesh(haloGeo, haloMat);
+    globeHalo.position.z = -0.18;
+    const globeGroup = new THREE.Group();
+    globeGroup.add(globeMesh, globeHalo);
+
+    const rings = createOrbitalRings("#ffe28c", 0.2, 1.05);
+    g.add(bg.mesh, council.mesh, globeGroup, rings);
+    g.visible = false;
+    scene.add(g);
+
+    chapters.set("operations", {
+      group: g,
+      theme: "dark",
+      subjects: [council, { mesh: globeMesh, mat: globeMat }],
+      update(p, time, mouse) {
+        camera.fov = mix(27, 34, p);
+        camera.position.set(mix(0.15, -0.05, p) + (mouse.x - 0.5) * 0.42, mix(0.28, -0.18, p) + (mouse.y - 0.5) * 0.2, mix(5.3, 6.75, p));
+        camera.lookAt(0, -0.04, -2.0);
+        camera.updateProjectionMatrix();
+
+        bg.mat.uniforms.uTime.value = time;
+        bg.mat.uniforms.uVisibility.value = 1.0;
+
+        // Layer 1: Council of 5 Renaissance merchants recedes & drops downward independently
+        const cOut = smooth(0.44, 0.76, p);
+        council.mesh.position.set(
+          (mouse.x - 0.5) * 0.22,
+          -0.22 - cOut * 1.65,
+          -1.25 - cOut * 0.8
+        );
+        council.mat.uniforms.uTime.value = time;
+        council.mat.uniforms.uVisibility.value = 1.0 - smooth(0.52, 0.80, p);
+        council.mat.uniforms.uSketch.value = smooth(0.48, 0.76, p) * 0.75;
+
+        // Layer 2: Real 3D rotating Antique Globe ALREADY centered at p=0 (zero pop!), lifts & dissolves LATER than council!
+        const gOut = smooth(0.62, 0.88, p);
+        globeGroup.position.set(
+          (mouse.x - 0.5) * 0.36,
+          -0.18 + gOut * 1.45,
+          0.18 + gOut * 0.85
+        );
+        globeMesh.rotation.y = time * 0.26 + p * 3.8;
+        globeMesh.rotation.x = 0.22;
+        globeMat.uniforms.uTime.value = time;
+        globeMat.uniforms.uVisibility.value = 1.0 - gOut;
+        haloMat.opacity = 0.72 * (1.0 - gOut);
+
+        rings.rotation.z = p * 0.55 + time * 0.025;
+        return { overlayPos: -1.0, darken: 0.0 };
+      }
+    });
+  }
+
+  // =========================================================================
+  // 8. SHOP APP (3 INDEPENDENT LAYERS matching 13-shopapp-entry!)
+  // Nocturnal starry mountain BG | Rider in violet cap & smartphone | White Renaissance horse head closest-right!
+  // =========================================================================
+  {
+    const g = new THREE.Group();
+    const bg = createCurvedBackdrop(loadTex("assets/scenes/scene-night-peak.jpg"), mudNormalTex, { width: 18.2, height: 10.24, z: -5.6 });
+    const rider = createCutoutPlane(loadTex("assets/layers/shopapp-rider.png"), mudNormalTex, 4.1, 5.4);
+    const horse = createCutoutPlane(loadTex("assets/layers/shopapp-horse.png"), mudNormalTex, 4.5, 3.4);
+    const rings = createOrbitalRings("#c9b6ff", 0.16, 1.0);
+    g.add(bg.mesh, rider.mesh, horse.mesh, rings);
+    g.visible = false;
+    scene.add(g);
+
+    chapters.set("shop-app", {
+      group: g,
+      theme: "dark",
+      subjects: [rider, horse],
+      update(p, time, mouse) {
+        camera.fov = mix(29, 35, p);
+        camera.position.set((mouse.x - 0.5) * 0.45, mix(0.24, -0.1, p) + (mouse.y - 0.5) * 0.2, mix(5.5, 6.7, p));
+        camera.lookAt(0, 0, -2.0);
+        camera.updateProjectionMatrix();
+
+        bg.mat.uniforms.uTime.value = time;
+        bg.mat.uniforms.uVisibility.value = 1.0;
+        bg.mat.uniforms.uSketch.value = smooth(0.76, 1.0, p) * 0.42;
+
+        // Layer 1: White horse head at closest right foreground sweeps outward-right & EXITS FIRST!
+        const hOut = smooth(0.30, 0.62, p);
+        horse.mesh.position.set(
+          2.18 + hOut * 2.6 + (mouse.x - 0.5) * 0.4,
+          -0.95 - hOut * 1.15,
+          0.25 + hOut * 0.65
+        );
+        horse.mesh.rotation.z = -0.04 - hOut * 0.14;
+        horse.mat.uniforms.uTime.value = time;
+        horse.mat.uniforms.uVisibility.value = 1.0 - smooth(0.42, 0.66, p);
+
+        // Layer 2: Rider in violet cap glides downward-left & dissolves AFTER the horse!
+        const rOut = smooth(0.48, 0.80, p);
+        rider.mesh.position.set(
+          -0.38 - rOut * 1.35 + (mouse.x - 0.5) * 0.24,
+          -0.42 - rOut * 2.1,
+          -1.0 + rOut * 0.45
+        );
+        rider.mat.uniforms.uTime.value = time;
+        rider.mat.uniforms.uVisibility.value = 1.0 - smooth(0.56, 0.84, p);
+        rider.mat.uniforms.uSketch.value = smooth(0.52, 0.78, p) * 0.85;
+
+        rings.rotation.z = -p * 0.45 + time * 0.02;
+        return { overlayPos: -1.0, darken: 0.0 };
+      }
+    });
+  }
+
+  // =========================================================================
+  // 9. B2B (3 INDEPENDENT LAYERS matching 14-b2b-entry -> exit-b2b-1 -> exit-b2b-2!)
+  // Moonlit teal Renaissance arched colonnade BG | Seated couple with laptop on balustrade (DROPS DOWNWARD revealing empty courtyard!)
+  // =========================================================================
+  {
+    const g = new THREE.Group();
+    const bg = createCurvedBackdrop(loadTex("assets/scenes/scene-colonnade.jpg"), mudNormalTex, { width: 18.2, height: 10.24, z: -5.6 });
+    const couple = createCutoutPlane(loadTex("assets/layers/shipping-couple.png"), mudNormalTex, 8.2, 4.6);
+    const rings = createOrbitalRings("#f7f7ee", 0.15, 1.0);
+    g.add(bg.mesh, couple.mesh, rings);
+    g.visible = false;
+    scene.add(g);
+
+    chapters.set("b2b", {
+      group: g,
+      theme: "dark",
+      subjects: [couple],
+      update(p, time, mouse) {
+        camera.fov = mix(30, 35, p);
+        camera.position.set(mix(-0.25, 0.05, p) + (mouse.x - 0.5) * 0.45, mix(0.28, -0.15, p) + (mouse.y - 0.5) * 0.2, mix(5.5, 6.75, p));
+        camera.lookAt(0, -0.05, -2.0);
+        camera.updateProjectionMatrix();
+
+        // Layer 0: Moonlit arched courtyard stays clean behind B2B cards, then etches into white architectural blueprint silverpoint!
+        bg.mat.uniforms.uTime.value = time;
+        bg.mat.uniforms.uVisibility.value = 1.0;
+        bg.mat.uniforms.uSketch.value = smooth(0.68, 0.96, p) * 0.55;
+
+        // Layer 1: Seated Renaissance couple ALREADY framed at p=0 (zero pop!), drops downward & shifts left (`exit-b2b-1` -> `exit-b2b-2`)!
+        const cOut = smooth(0.28, 0.64, p);
+        couple.mesh.position.set(
+          mix(0.0, -1.65, cOut) + (mouse.x - 0.5) * 0.28,
+          -0.46 - cOut * 2.55,
+          -0.95 + cOut * 0.65
+        );
+        couple.mat.uniforms.uTime.value = time;
+        couple.mat.uniforms.uVisibility.value = 1.0 - smooth(0.50, 0.78, p);
+        couple.mat.uniforms.uSketch.value = smooth(0.46, 0.74, p) * 0.7;
+
+        rings.rotation.z = p * 0.4 + time * 0.02;
+        return { overlayPos: -1.0, darken: 0.0 };
+      }
+    });
+  }
+
+  // =========================================================================
+  // 10. FINANCE (4 INDEPENDENT LAYERS matching 15-finance-entry -> exit-finance-1!)
+  // Dark moonlit storm sky BG | Rose-gold gown woman raising smartphone (SINKS DOWNWARD!) |
+  // Left & Right silhouetted laurel trees (STAY FRAMING!) | 3D tumbling gold coins arc!
+  // =========================================================================
+  {
+    const g = new THREE.Group();
+    const bg = createCurvedBackdrop(loadTex("assets/layers/finance-bg.jpg"), mudNormalTex, { width: 18.2, height: 10.24, z: -5.6 });
+    const woman = createCutoutPlane(loadTex("assets/layers/finance-woman.png"), mudNormalTex, 6.4, 4.8);
+    const trees = createCutoutPlane(loadTex("assets/layers/finance-trees.png"), mudNormalTex, 10.6, 5.96);
+    trees.mat.uniforms.uTint.value.set("#e6d8b4");
+
+    // 9 real 3D metallic gold coins tumbling in a celestial arc (`15-finance-entry` & `exit-finance-1`)!
+    const coinTex = makeGoldCoinTexture();
+    const coinGeo = new THREE.CylinderGeometry(0.19, 0.19, 0.036, 32);
+    const coinRimMat = new THREE.MeshStandardMaterial({
+      color: "#f4cf6a",
+      metalness: 0.35,
+      roughness: 0.25,
+      emissive: "#a8761c",
+      emissiveIntensity: 0.45,
+      transparent: true,
+      opacity: 1.0
+    });
+    const coinFaceMat = new THREE.MeshStandardMaterial({
+      map: coinTex,
+      metalness: 0.28,
+      roughness: 0.28,
+      emissive: "#b58424",
+      emissiveMap: coinTex,
+      emissiveIntensity: 0.48,
+      transparent: true,
+      opacity: 1.0
+    });
+    const coinMaterials = [coinRimMat, coinFaceMat, coinFaceMat];
+    const coins = [];
+    for (let i = 0; i < 9; i++) {
+      const m = new THREE.Mesh(coinGeo, coinMaterials);
+      g.add(m);
+      coins.push({ mesh: m, idx: i });
+    }
+
+    const rings = createOrbitalRings("#ffe28c", 0.16, 1.0);
+    g.add(bg.mesh, woman.mesh, trees.mesh, rings);
+    g.visible = false;
+    scene.add(g);
+
+    chapters.set("finance", {
+      group: g,
+      theme: "dark",
+      subjects: [woman],
+      update(p, time, mouse) {
+        camera.fov = mix(30, 35, p);
+        camera.position.set(mix(-0.1, 0.05, p) + (mouse.x - 0.5) * 0.45, mix(0.28, -0.1, p) + (mouse.y - 0.5) * 0.2, mix(5.4, 6.75, p));
+        camera.lookAt(0, 0.05, -2.0);
+        camera.updateProjectionMatrix();
+
+        bg.mat.uniforms.uTime.value = time;
+        bg.mat.uniforms.uVisibility.value = 1.0;
+
+        // Layer 1: Woman in rose-gold gown SINKS DOWNWARD leaving only her raised hand & coins (`exit-finance-1`)!
+        const wExit = smooth(0.24, 0.58, p);
+        woman.mesh.position.set(
+          (mouse.x - 0.5) * 0.22,
+          -0.68 - wExit * 2.85,
+          -1.1 + wExit * 0.4
+        );
+        woman.mat.uniforms.uTime.value = time;
+        woman.mat.uniforms.uVisibility.value = 1.0 - smooth(0.50, 0.76, p);
+
+        // Layer 2: Flanking laurel trees STAY at left & right margins at closest depth (+0.32), parting & dissolving on exit!
+        const tOut = smooth(0.64, 0.92, p);
+        trees.mesh.position.set(
+          (mouse.x - 0.5) * 0.42,
+          -0.15 - tOut * 0.5,
+          0.32
+        );
+        trees.mesh.scale.set(1 + tOut * 0.35, 1 + tOut * 0.1, 1);
+        trees.mat.uniforms.uTime.value = time;
+        trees.mat.uniforms.uVisibility.value = 1.0 - smooth(0.72, 0.94, p);
+        trees.mat.uniforms.uSketch.value = smooth(0.68, 0.92, p) * 0.65;
+
+        // Layer 3: Tumbling 3D gold coins arc across upper sky, float upward & fade smoothly out!
+        const coinOut = smooth(0.58, 0.84, p);
+        coinRimMat.opacity = 1.0 - coinOut;
+        coinFaceMat.opacity = 1.0 - coinOut;
+        for (const c of coins) {
+          const t = (c.idx / 8) - 0.5;
+          const arcX = t * 3.1 + Math.sin(time * 0.8 + c.idx) * 0.08;
+          const arcY = 1.15 - t * t * 1.45 + p * 0.95 + coinOut * 0.9 + Math.cos(time * 1.1 + c.idx) * 0.1;
+          c.mesh.visible = coinOut < 0.99;
+          c.mesh.position.set(arcX + (mouse.x - 0.5) * 0.3, arcY, -0.25 + (c.idx % 3) * 0.18);
+          c.mesh.rotation.set(time * 1.3 + c.idx, time * 1.9 + c.idx * 0.7, c.idx * 0.5);
+          c.mesh.scale.setScalar(1.0 - coinOut * 0.45);
+        }
+
+        rings.rotation.z = p * 0.5 + time * 0.025;
+        return { overlayPos: -1.0, darken: 0.0 };
+      }
+    });
+  }
+
+  // =========================================================================
+  // 11. SHIPPING (3+ INDEPENDENT LAYERS matching 16-shipping-entry -> exit-shipping-1!)
+  // Twilight sky & Renaissance cupola tower BG | Striding cheetah in crimson velvet with orange parcel |
+  // Glowing golden skeleton key floating & rotating in upper-right sky!
+  // =========================================================================
+  {
+    const g = new THREE.Group();
+    const bg = createCurvedBackdrop(loadTex("assets/layers/shipping-bg.jpg"), mudNormalTex, { width: 18.2, height: 10.24, z: -5.6 });
+    const cheetah = createCutoutPlane(loadTex("assets/layers/shipping-cheetah.png"), mudNormalTex, 8.8, 4.95);
+    const goldKey = createCutoutPlane(loadTex("assets/layers/shipping-key.png"), mudNormalTex, 1.55, 2.05, { additive: true });
+    const rings = createOrbitalRings("#ffe28c", 0.16, 1.0);
+    g.add(bg.mesh, cheetah.mesh, goldKey.mesh, rings);
+    g.visible = false;
+    scene.add(g);
+
+    chapters.set("shipping", {
+      group: g,
+      theme: "dark",
+      subjects: [cheetah, goldKey],
+      update(p, time, mouse) {
+        camera.fov = mix(30, 35, p);
+        camera.position.set(mix(-0.28, 0.08, p) + (mouse.x - 0.5) * 0.45, mix(0.24, -0.18, p) + (mouse.y - 0.5) * 0.2, mix(5.4, 6.75, p));
+        camera.lookAt(0, -0.05, -2.0);
+        camera.updateProjectionMatrix();
+
+        // Layer 0: Twilight cupola etches into crisp silverpoint lines before Shipping -> Developer!
+        bg.mat.uniforms.uTime.value = time;
+        bg.mat.uniforms.uVisibility.value = 1.0;
+        bg.mat.uniforms.uSketch.value = smooth(0.72, 0.98, p) * 0.55;
+
+        // Layer 1: Striding cheetah ALREADY framed at p=0 (zero pop!), glides left & dissolves via uVisibility!
+        const chOut = smooth(0.56, 0.86, p);
+        cheetah.mesh.position.set(
+          -0.1 - chOut * 1.55 + (mouse.x - 0.5) * 0.26,
+          -0.52 - chOut * 1.1,
+          -0.95 + chOut * 0.55
+        );
+        cheetah.mat.uniforms.uTime.value = time;
+        cheetah.mat.uniforms.uVisibility.value = 1.0 - chOut;
+        cheetah.mat.uniforms.uSketch.value = smooth(0.54, 0.82, p) * 0.8;
+
+        // Layer 2: Glowing golden skeleton key orbits & floats upward-right independently (`ShippingScene.key`)!
+        const kOut = smooth(0.48, 0.76, p);
+        goldKey.mesh.position.set(
+          1.92 + kOut * 1.35 + (mouse.x - 0.5) * 0.4,
+          0.68 + Math.sin(time * 1.4) * 0.14 + kOut * 1.55,
+          0.25 + kOut * 0.6
+        );
+        goldKey.mesh.rotation.z = -0.22 + Math.sin(time * 1.1) * 0.12 - p * 0.5;
+        goldKey.mesh.rotation.y = Math.sin(time * 0.9) * 0.35 + p * 1.2;
+        goldKey.mat.uniforms.uTime.value = time;
+        goldKey.mat.uniforms.uVisibility.value = 1.0 - kOut;
+
+        rings.rotation.z = p * 0.45 + time * 0.02;
+        return { overlayPos: -1.0, darken: 0.0 };
+      }
+    });
+  }
+
+  // =========================================================================
+  // 12. DEVELOPER (3 INDEPENDENT LAYERS, LIGHT THEME matching 17-developer-entry -> exit-dev-1!)
+  // Warm Da Vinci cream parchment BG | Sepia silverpoint portrait with headphones | Floating sepia blueprint schematics!
+  // Portrait glides downward & dissolves gently leaving clean cream parchment for the catalog!
+  // =========================================================================
+  {
+    const g = new THREE.Group();
+    const bg = createCurvedBackdrop(parchment, mudNormalTex, { width: 18.2, height: 10.24, z: -5.6, isLight: true });
+    const portrait = createCutoutPlane(loadTex("assets/layers/developer-portrait.png"), mudNormalTex, 7.6, 5.7, { isLight: true });
+    const sketches = createCutoutPlane(daVinciSketchTex, mudNormalTex, 3.6, 3.6, { isLight: true });
+    const rings = createOrbitalRings("#292919", 0.13, 1.05);
+    g.add(bg.mesh, portrait.mesh, sketches.mesh, rings);
+    g.visible = false;
+    scene.add(g);
+
+    chapters.set("developer", {
+      group: g,
+      theme: "light",
+      subjects: [portrait],
+      update(p, time, mouse) {
+        camera.fov = mix(30, 34, p);
+        camera.position.set((mouse.x - 0.5) * 0.36, mix(0.18, -0.12, p) + (mouse.y - 0.5) * 0.16, mix(5.8, 6.8, p));
+        camera.lookAt(0, 0, -2.0);
+        camera.updateProjectionMatrix();
+
+        bg.mat.uniforms.uTime.value = time;
+        bg.mat.uniforms.uVisibility.value = 1.0;
+
+        // Layer 1: Sepia developer portrait ALREADY framed at p=0, then glides downward & dissolves off-stage (`exit-dev-1`)!
+        const pOut = smooth(0.16, 0.38, p);
+        portrait.mesh.position.set(
+          0.95 + pOut * 1.1 + (mouse.x - 0.5) * 0.2,
+          -0.22 - pOut * 2.8,
+          -1.05
+        );
+        portrait.mat.uniforms.uTime.value = time;
+        portrait.mat.uniforms.uVisibility.value = 1.0 - pOut;
+
+        // Layer 2: Floating Da Vinci sepia blueprint schematics visible above pointing finger, dissolve before catalog!
+        const sOut = smooth(0.14, 0.34, p);
+        sketches.mesh.position.set(
+          -1.05 + (mouse.x - 0.5) * 0.34,
+          0.92 + p * 1.1 + Math.sin(time * 0.7) * 0.08,
+          0.25
+        );
+        sketches.mesh.rotation.z = time * 0.04 + p * 0.35;
+        sketches.mat.uniforms.uTime.value = time;
+        sketches.mat.uniforms.uVisibility.value = 1.0 - sOut;
+
+        // Gently fade orbital rings behind the long Developer catalog so parchment reads cleanly
+        const ringAlpha = 0.13 * (1.0 - smooth(0.22, 0.42, p));
+        rings.rotation.z = p * 0.4 + time * 0.015;
+        for (const child of rings.children) child.material.opacity = ringAlpha;
+        return { overlayPos: -1.0, darken: 0.0 };
+      }
+    });
+  }
+
+  const particles = createBokehParticles();
+  scene.add(particles);
+
+  const rtOpts = { depthBuffer: true, minFilter: THREE.LinearFilter, magFilter: THREE.LinearFilter };
+  const targetA = new THREE.WebGLRenderTarget(2, 2, rtOpts);
+  const targetB = new THREE.WebGLRenderTarget(2, 2, rtOpts);
+  const targetMask = new THREE.WebGLRenderTarget(2, 2, { depthBuffer: false, minFilter: THREE.LinearFilter, magFilter: THREE.LinearFilter });
+  const quadScene = new THREE.Scene();
+  const quadCam = new THREE.OrthographicCamera(-1, 1, 1, -1, 0, 1);
+
+  // =========================================================================
+  // AUTHENTIC SHOPIFY WINTER '26 POST-COMPOSITE PASS:
+  // Silhouette-tracking chalk/star CrossFade (driven by `tMask` subject SDFs!) + `Overlay` + `uDarken`!
+  // =========================================================================
+  const composite = new THREE.ShaderMaterial({
+    uniforms: {
+      tCurrent: { value: targetA.texture },
+      tNext: { value: targetB.texture },
+      tMask: { value: targetMask.texture },
+      tMudNormal: { value: mudNormalTex },
+      tNoise: { value: noiseTex },
+      uProgress: { value: 0 },
+      uAspect: { value: 1.6 },
+      uTime: { value: 0 },
+      uMouse: { value: new THREE.Vector2(0.5, 0.5) },
+      uIsHero: { value: 1.0 },
+      uHasMask: { value: 0.0 },
+      uNextIsLight: { value: 0.0 },
+      uDarken: { value: 0.0 },
+      uOverlayPos: { value: -1.0 },
+      uOverlayColor: { value: new THREE.Color("#dcdcd0") },
+      uIntro: { value: 1.0 }
+    },
+    vertexShader: `varying vec2 vUv; void main(){ vUv = uv; gl_Position = vec4(position.xy, 0.0, 1.0); }`,
+    fragmentShader: `
+      varying vec2 vUv;
+      uniform sampler2D tCurrent;
+      uniform sampler2D tNext;
+      uniform sampler2D tMask;
+      uniform sampler2D tMudNormal;
+      uniform sampler2D tNoise;
+      uniform float uProgress;
+      uniform float uAspect;
+      uniform float uTime;
+      uniform vec2 uMouse;
+      uniform float uIsHero;
+      uniform float uHasMask;
+      uniform float uNextIsLight;
+      uniform float uDarken;
+      uniform float uOverlayPos;
+      uniform vec3 uOverlayColor;
+      uniform float uIntro;
+
+      float hash21(vec2 p) {
+        p = fract(p * vec2(123.34, 456.21));
+        p += dot(p, p + 45.32);
+        return fract(p.x * p.y);
+      }
+
+      float sampleNoise(vec2 uv) {
+        return texture2D(tNoise, uv).r * 2.0 - 1.0;
+      }
+
+      float luma(vec3 c) {
+        return dot(c, vec3(0.299, 0.587, 0.114));
+      }
+
+      float sampleMaskRing(vec2 uv, float r) {
+        vec2 rx = vec2(r / max(uAspect, 1.0), r);
+        float s = 0.0;
+        s += texture2D(tMask, clamp(uv + vec2( rx.x,  0.0),  0.0, 1.0)).r;
+        s += texture2D(tMask, clamp(uv + vec2(-rx.x,  0.0),  0.0, 1.0)).r;
+        s += texture2D(tMask, clamp(uv + vec2( 0.0,  rx.y),  0.0, 1.0)).r;
+        s += texture2D(tMask, clamp(uv + vec2( 0.0, -rx.y),  0.0, 1.0)).r;
+        s += texture2D(tMask, clamp(uv + vec2( rx.x,  rx.y) * 0.707, 0.0, 1.0)).r;
+        s += texture2D(tMask, clamp(uv + vec2(-rx.x,  rx.y) * 0.707, 0.0, 1.0)).r;
+        s += texture2D(tMask, clamp(uv + vec2( rx.x, -rx.y) * 0.707, 0.0, 1.0)).r;
+        s += texture2D(tMask, clamp(uv + vec2(-rx.x, -rx.y) * 0.707, 0.0, 1.0)).r;
+        return s * 0.125;
+      }
+
+      void main() {
+        vec2 uv = vUv;
+        bool isHero = uIsHero > 0.5;
+        bool hasMask = uHasMask > 0.5;
+        float progress = uProgress;
+
+        vec2 sceneCenter = vec2(0.5, 0.49);
+        vec2 currentUV = uv;
+        vec2 nextUV = uv;
+        if (isHero && uProgress > 0.001) {
+          currentUV = (uv - sceneCenter) * (1.0 - smoothstep(0.15, 1.0, uProgress) * 0.06) + sceneCenter;
+        }
+
+        vec4 current = texture2D(tCurrent, clamp(currentUV, 0.0, 1.0));
+        vec4 next = texture2D(tNext, clamp(nextUV, 0.0, 1.0));
+
+        // Authentic fwidth hardware-derivative silverpoint edge detection (from Background.js uI)
+        vec3 currentEdges = vec3(0.0);
+        vec3 nextEdges = vec3(0.0);
+        if ((uProgress > 0.01 && uProgress < 0.99) || uDarken > 0.001) {
+          float curLuma = luma(current.rgb);
+          currentEdges = vec3(clamp(fwidth(curLuma) * mix(5.0, 11.0, progress), 0.0, 1.0));
+          float nxtLuma = luma(next.rgb);
+          nextEdges = vec3(clamp(fwidth(nxtLuma) * mix(5.0, 11.0, 1.0 - progress), 0.0, 1.0));
+        }
+
+        vec3 mudNormal = texture2D(tMudNormal, uv * 2.0).rgb;
+        float mudOffset = (mudNormal.r - 0.5) * 0.22;
+
+        vec2 aspectUv = vec2(uv.x * uAspect, uv.y) + vec2(0.0, uTime * 0.018);
+        float currentNoise = sampleNoise(aspectUv * 0.30 - uTime * 0.005);
+
+        vec4 outCol = current;
+
+        if (uProgress > 0.001) {
+          float threshold;
+          float pEff = smoothstep(0.0, 0.98, progress) * 1.08 - 0.04;
+
+          if (hasMask) {
+            // TRUE SILHOUETTE-TRACKING DISSOLVE CONTOUR:
+            // Follows the exact curls, mask, jaw, ruff collar, hands, or figure silhouette in tMask!
+            vec4 m0 = texture2D(tMask, uv);
+            float r1 = sampleMaskRing(uv, 0.042);
+            float r2 = sampleMaskRing(uv, 0.115);
+            float r3 = sampleMaskRing(uv, 0.235);
+            float silField = clamp(m0.r * 0.42 + m0.g * 0.14 + r1 * 0.22 + r2 * 0.13 + r3 * 0.09, 0.0, 1.0);
+
+            if (isHero) {
+              // Sidekick entry (matching sidekick-dissolve-ref.jpg): ONE unified organic aperture
+              // hugging portrait curls/mask/jaw/ruff collar on the right and curving seamlessly around the left starry cosmos!
+              vec2 nebD = (uv - vec2(0.46, 0.48)) * vec2(1.18, 0.98);
+              float nebLobe = exp(-dot(nebD, nebD) * 3.1) * 0.82;
+              silField = clamp(max(silField, nebLobe * 0.92) + silField * nebLobe * 0.28, 0.0, 1.0);
+            }
+
+            float organicJitter = currentNoise * 0.065 + mudOffset * 0.28;
+            threshold = clamp((1.0 - silField) * 0.90 + 0.04 + organicJitter, 0.01, 0.97);
+          } else {
+            // Non-figure architectural/landscape chapters (Retail -> Marketing) use soft organic wave
+            float ease = mix(progress * progress * (3.0 - 2.0 * progress), progress, 0.25);
+            threshold = clamp(mix(uv.y, 1.0 - uv.x, 0.35) * 0.86 + 0.07 + currentNoise * 0.16 + mudOffset * 0.55, 0.01, 0.97);
+            pEff = ease * 1.08 - 0.04;
+          }
+
+          float edge = pEff - threshold;
+          float aa = max(fwidth(edge) * 6.0, 0.022);
+          float blendFactor = smoothstep(-aa, aa, edge);
+
+          // Outgoing scene turns into deep velvety dark-ground charcoal sketch (preserving bright white corner hands!)
+          vec3 darkSketch = current.rgb * (isHero ? 0.65 : 0.14) + currentEdges * (isHero ? 0.55 : 0.72);
+          vec4 curMixed = mix(current, vec4(darkSketch, 1.0), smoothstep(0.0, 0.42, progress));
+          vec4 nxtMixed = mix(next, vec4(nextEdges * 0.55 + next.rgb * 0.55, 1.0), smoothstep(0.42, 0.94, 1.0 - progress));
+          outCol = mix(curMixed, nxtMixed, blendFactor);
+
+          // Fine painterly dappled horizontal chalk flecks + star-particle mist hugging the silhouette (sidekick-dissolve-ref.jpg!)
+          float fadeActive = smoothstep(0.0, 0.06, uProgress) * smoothstep(1.0, 0.88, uProgress);
+          float bandWidth = hasMask ? 0.14 : 0.085;
+          float band = smoothstep(bandWidth, 0.0, abs(edge)) * fadeActive;
+          if (band > 0.005) {
+            vec2 fleckCell = floor(vec2(gl_FragCoord.x * 0.42, gl_FragCoord.y * 0.88));
+            float f1 = hash21(fleckCell);
+            float f2 = hash21(floor(gl_FragCoord.xy * 0.82));
+            float f3 = hash21(floor(vec2(gl_FragCoord.x * 0.26, gl_FragCoord.y * 0.65)) + 7.1);
+            float star = hash21(floor(gl_FragCoord.xy * 0.40) + 31.7);
+
+            float d = band * band;
+            float chalkStipple = clamp(
+              step(1.0 - d * 1.08, f1) * 0.78 +
+              step(1.0 - d * 0.65, f2) * 0.52 +
+              step(1.0 - d * 0.42, f3) * 0.48,
+              0.0, 1.0
+            );
+            float starPin = step(1.0 - d * 0.18, star);
+
+            // Warm chalk white on dark scenes; charcoal/cream blend on Shipping -> Developer (light)
+            vec3 lightChalk = mix(vec3(0.97, 0.96, 0.91), vec3(0.22, 0.20, 0.15), uNextIsLight * blendFactor * 0.78);
+            outCol.rgb = mix(outCol.rgb, lightChalk, clamp(chalkStipple * band * 0.92, 0.0, 0.92));
+            outCol.rgb += vec3(1.0, 0.99, 0.94) * starPin * band * (uNextIsLight > 0.5 ? 0.55 : 1.25);
+          }
+        }
+
+        // Authentic uDarken charcoal silverpoint etching during dark card sections
+        if (uDarken > 0.001) {
+          outCol = mix(outCol, vec4(vec3(0.025 * uDarken) + currentEdges * 0.14, 1.0), uDarken);
+        }
+
+        // Authentic Shopify Torn Cream Parchment Overlay (hI from Background.js - Sidekick & Online!)
+        if (abs(uOverlayPos) < 0.999) {
+          float oMud = (texture2D(tMudNormal, uv * 2.0).r - 0.5) * mix(0.3, 0.55, 0.5 + 0.5 * sin(uTime - uv.x * 10.0)) * 0.12;
+          float oNoise = sampleNoise(aspectUv * 0.38 - uTime * 0.006);
+          // Wavy horizontal torn-paper horizon rising from bottom (uv.y=0) to top (uv.y=1)
+          float oThresh = mix(uv.y, uv.x, smoothstep(0.6, -0.4, abs(uv.x - 0.4)) * 0.18);
+          oThresh = (oThresh * 2.0 - 1.0) / 1.15 + oNoise * 0.12 + oMud;
+          oThresh = oThresh * 0.5 + 0.5;
+
+          float oProg;
+          float oThreshFinal = oThresh;
+          if (uOverlayPos <= 0.0) {
+            oProg = uOverlayPos + 1.0; // -1..0 -> wipe IN from bottom
+          } else {
+            oProg = 1.0 - uOverlayPos; // 0..1 -> tear OUT upward
+            oThreshFinal = 1.0 - oThresh;
+          }
+
+          float oEdge = oProg - oThreshFinal;
+          float oAA = max(fwidth(oEdge) * 6.0, 0.005);
+          float oAlpha = smoothstep(-oAA, oAA, oEdge);
+          float oRim = smoothstep(0.018, 0.0, abs(oEdge)) * smoothstep(0.0, 0.05, oProg) * smoothstep(1.0, 0.95, oProg);
+
+          // Crisp deckled white paper edge + subtle fiber shading along the tear
+          vec3 paperCol = uOverlayColor + vec3(0.012) * oNoise;
+          paperCol = mix(paperCol, vec3(0.99, 0.99, 0.97), oRim * 0.92);
+          outCol.rgb = mix(outCol.rgb, paperCol, oAlpha);
+          outCol.rgb += vec3(0.95, 0.94, 0.90) * oRim * 0.25;
+        }
+
+        // Cold-load radial ink reveal
+        if (uIntro < 0.999) {
+          float dist = length((uv - vec2(0.5)) * vec2(uAspect, 1.0)) * 0.72;
+          float introMask = 1.0 - smoothstep(uIntro * 1.32 - 0.1, uIntro * 1.32 + 0.08, dist + currentNoise * 0.18);
+          outCol.rgb = mix(vec3(0.02, 0.02, 0.02), outCol.rgb, clamp(introMask, 0.0, 1.0));
+        }
+
+        gl_FragColor = vec4(outCol.rgb, 1.0);
+      }
+    `
+  });
+  quadScene.add(new THREE.Mesh(new THREE.PlaneGeometry(2, 2), composite));
+
+  const sections = ORDER.map(id => document.getElementById(id === "hero" ? "top" : id)).filter(Boolean);
+  sections.forEach(el => { el.dataset.sectionId = el.id === "top" ? "hero" : el.id; });
+
+  const mouse = new THREE.Vector2(0.5, 0.5);
+  const mouseTarget = new THREE.Vector2(0.5, 0.5);
+  const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const introStart = performance.now() + 80;
+  let introProgress = reduce || window.scrollY > 100 ? 1 : 0;
+
+  const state = { chapter: "hero", nextChapter: null, crossfade: 0, overlayPos: -1, position: 0, ctx: canvas.dataset.ctx, theme: "dark", chaptersLayered: 13 };
+  window.__stage = state;
+
+  function resize() {
+    const w = root.clientWidth || innerWidth;
+    const h = root.clientHeight || innerHeight;
+    const dpr = Math.max(1, Math.min(devicePixelRatio || 1, 2));
+    renderer.setPixelRatio(dpr);
+    renderer.setSize(w, h, false);
+    targetA.setSize(Math.round(w * dpr), Math.round(h * dpr));
+    targetB.setSize(Math.round(w * dpr), Math.round(h * dpr));
+    targetMask.setSize(Math.max(2, Math.round(w * 0.35)), Math.max(2, Math.round(h * 0.35)));
+    camera.aspect = w / Math.max(h, 1);
+    camera.updateProjectionMatrix();
+    composite.uniforms.uAspect.value = w / Math.max(h, 1);
+    particles.material.uniforms.uPixelRatio.value = dpr;
+  }
+  resize();
+  addEventListener("resize", resize);
+  addEventListener("pointermove", event => {
+    mouseTarget.set(event.clientX / innerWidth, 1 - event.clientY / innerHeight);
+  });
+
+  function measure() {
+    const vh = innerHeight;
+    const scrollY = window.scrollY;
+    return sections.map(el => {
+      const id = el.dataset.sectionId;
+      const top = el.getBoundingClientRect().top + scrollY;
+      const height = el.getBoundingClientRect().height;
+      const early = EARLY.has(id) ? 0.2 : 0;
+      return { id, el, top, height, early, ...progressOf(scrollY, top, height, vh, early) };
+    });
+  }
+
+  const CLEAR_DARK = new THREE.Color("#07080a");
+  const CLEAR_LIGHT = new THREE.Color("#eae9df");
+  const CLEAR_BLACK = new THREE.Color("#000000");
+  const GOLD = new THREE.Color("#ffe28c");
+  const SEPIA = new THREE.Color("#5c5240");
+
+  function renderChapter(id, p, time, target, entryContour = 0.0) {
+    for (const [key, ch] of chapters) ch.group.visible = key === id;
+    const ch = chapters.get(id);
+    const isLight = ch.theme === "light";
+    particles.visible = true;
+    particles.material.uniforms.uTime.value = reduce ? 0 : time;
+    particles.material.uniforms.uColor.value.copy(isLight ? SEPIA : GOLD);
+    particles.material.uniforms.uOpacity.value = isLight ? 0.22 : 0.52;
+    particles.material.blending = isLight ? THREE.NormalBlending : THREE.AdditiveBlending;
+
+    const fx = ch.update(p, time, mouse, introProgress) || { overlayPos: -1.0, darken: 0.0 };
+    if (ch.subjects) {
+      for (const s of ch.subjects) {
+        if (s.mat && s.mat.uniforms && s.mat.uniforms.uContour) {
+          s.mat.uniforms.uContour.value = entryContour;
+          s.mat.uniforms.uMaskMode.value = 0.0;
+        }
+      }
+    }
+    renderer.setRenderTarget(target);
+    renderer.setClearColor(isLight ? CLEAR_LIGHT : CLEAR_DARK, 1);
+    renderer.render(scene, camera);
+    return fx;
+  }
+
+  // Renders ONLY the chapter's subject silhouette SDFs into `targetMask` so CrossFade hugs the exact person!
+  function renderChapterMask(id, target) {
+    const ch = chapters.get(id);
+    if (!ch || !ch.subjects || ch.subjects.length === 0) return false;
+    const subjectMeshes = new Set(ch.subjects.map(s => s.mesh));
+    const savedVis = [];
+    const savedBlend = [];
+    particles.visible = false;
+    ch.group.traverse(obj => {
+      if (obj.isMesh || obj.isLineLoop || obj.isLine || obj.isPoints) {
+        savedVis.push([obj, obj.visible]);
+        obj.visible = subjectMeshes.has(obj);
+      }
+    });
+    for (const s of ch.subjects) {
+      if (s.mat && s.mat.uniforms && s.mat.uniforms.uMaskMode) {
+        savedBlend.push([s.mat, s.mat.blending, s.mat.blendEquation, s.mat.blendSrc, s.mat.blendDst, s.mat.depthWrite]);
+        s.mat.uniforms.uMaskMode.value = 1.0;
+        s.mat.blending = THREE.CustomBlending;
+        s.mat.blendEquation = THREE.MaxEquation;
+        s.mat.blendSrc = THREE.OneFactor;
+        s.mat.blendDst = THREE.OneFactor;
+        s.mat.depthWrite = false;
+      }
+    }
+    renderer.setRenderTarget(target);
+    renderer.setClearColor(CLEAR_BLACK, 0);
+    renderer.render(scene, camera);
+
+    for (const [mat, b, eq, src, dst, dw] of savedBlend) {
+      mat.uniforms.uMaskMode.value = 0.0;
+      mat.blending = b;
+      mat.blendEquation = eq;
+      mat.blendSrc = src;
+      mat.blendDst = dst;
+      mat.depthWrite = dw;
+    }
+    for (const [obj, v] of savedVis) obj.visible = v;
+    particles.visible = true;
+    return true;
+  }
+
+  root.classList.add("is-on");
+  const clock = new THREE.Clock();
+
+  function frame() {
+    requestAnimationFrame(frame);
+    const time = clock.elapsedTime;
+    if (!reduce && window.scrollY <= 100 && introProgress < 1) {
+      const t = clamp((performance.now() - introStart) / 2000, 0, 1);
+      introProgress = easeOutCubic(t);
+    } else {
+      introProgress = 1;
+    }
+
+    mouse.lerp(mouseTarget, 0.15);
+    const rows = measure();
+    const vh = innerHeight;
+
+    // Seamless switch boundary matching crossfade = 1.0 -> ZERO pop across all 12 chapter transitions!
+    const switchOffset = vh * 0.10;
+    const switchY = window.scrollY + switchOffset;
+    let activeIdx = 0;
+    for (let i = 0; i < rows.length; i++) {
+      if (rows[i].top <= switchY) activeIdx = i;
+    }
+    const current = rows[activeIdx];
+    const next = rows[activeIdx + 1] || null;
+
+    // CrossFade window between chapters
+    let crossfade = 0;
+    if (next) {
+      const distToNext = next.top - window.scrollY;
+      if (current.id === "hero") {
+        crossfade = 1 - smooth(switchOffset, vh * 0.72, distToNext);
+      } else if (current.id === "sidekick") {
+        // Sidekick -> Agentic swaps cleanly behind Sidekick's full cream parchment before it tears upward!
+        crossfade = 1 - smooth(vh * 0.82, vh * 1.18, distToNext);
+      } else {
+        // Wide unobstructed silhouette-tracking dissolve on all other transitions!
+        crossfade = 1 - smooth(switchOffset, vh * 0.88, distToNext);
+      }
+    }
+
+    // Continuous local progress starting at EXACTLY 0.000 at switchY so targetB(nextP=0) === targetA(curP=0)!
+    const curOrigin = current.id === "hero" ? 0 : current.top - switchOffset;
+    const curEnd = next ? (next.top - switchOffset) : (current.top + current.height);
+    const curSpan = Math.max(curEnd - curOrigin, 1);
+    const curP = clamp((window.scrollY - curOrigin) / curSpan, 0, 1);
+
+    const fxA = renderChapter(current.id, curP, time, targetA, 0.0);
+    let hasMask = false;
+    if (next && crossfade > 0.001) {
+      // Subtle silhouette sparkle pulses cleanly from 0 -> 0.18 -> 0 across crossfade (zero pop at 1.0!)
+      const entryContour = Math.sin(crossfade * Math.PI) * 0.18;
+      renderChapter(next.id, 0.0, time, targetB, entryContour);
+      hasMask = renderChapterMask(next.id, targetMask);
+    } else {
+      renderer.setRenderTarget(targetB);
+      renderer.render(scene, camera);
+    }
+
+    // Global DOM-locked torn cream parchment overlays (never snap off at chapter boundaries!)
+    const sidekickBoard = document.querySelector("#sidekick .feature-board");
+    const onlineBoard = document.querySelector("#online .feature-board");
+    const skOverlay = computeParchmentOverlay(sidekickBoard, 0.85, -0.14);
+    const onOverlay = computeParchmentOverlay(onlineBoard, 0.88, 0.14);
+    let finalOverlay = -1.0;
+    if (Math.abs(skOverlay) < 0.999) finalOverlay = skOverlay;
+    else if (Math.abs(onOverlay) < 0.999) finalOverlay = onOverlay;
+
+    const curTheme = chapters.get(current.id).theme;
+    const nxtTheme = next ? chapters.get(next.id).theme : curTheme;
+    // Bottom-left rail & top-left header switch smoothly as the silhouette reveal reaches the margins
+    const railBaseTheme = (crossfade > 0.55 && next) ? nxtTheme : curTheme;
+    const headerBaseTheme = (crossfade > 0.78 && next) ? nxtTheme : curTheme;
+    // Independently switch top header & bottom-left rail ink as the torn cream parchment sweeps across each zone!
+    const railTheme = (railBaseTheme === "light" || (finalOverlay > -0.78 && finalOverlay < 0.20)) ? "light" : "dark";
+    const headerTheme = (headerBaseTheme === "light" || (finalOverlay > -0.14 && finalOverlay < 0.72)) ? "light" : "dark";
+    const theme = headerTheme;
+    if (document.documentElement.dataset.theme !== theme) {
+      document.documentElement.dataset.theme = theme;
+    }
+    if (document.documentElement.dataset.railTheme !== railTheme) {
+      document.documentElement.dataset.railTheme = railTheme;
+    }
+    document.body.dataset.atHero = window.scrollY < vh * 0.22 ? "true" : "false";
+
+    composite.uniforms.uTime.value = time;
+    composite.uniforms.uMouse.value.copy(mouse);
+    composite.uniforms.uProgress.value = crossfade;
+    composite.uniforms.uIsHero.value = current.id === "hero" ? 1.0 : 0.0;
+    composite.uniforms.uHasMask.value = hasMask ? 1.0 : 0.0;
+    composite.uniforms.uNextIsLight.value = (next && nxtTheme === "light") ? 1.0 : 0.0;
+    composite.uniforms.uDarken.value = fxA.darken * (1.0 - crossfade);
+    composite.uniforms.uOverlayPos.value = finalOverlay;
+    composite.uniforms.uIntro.value = introProgress;
+
+    renderer.setRenderTarget(null);
+    renderer.render(quadScene, quadCam);
+
+    state.chapter = current.id;
+    state.nextChapter = next ? next.id : null;
+    state.crossfade = Number(crossfade.toFixed(3));
+    state.overlayPos = Number(finalOverlay.toFixed(3));
+    state.position = Number(current.position.toFixed(3));
+    state.theme = theme;
+  }
+
+  requestAnimationFrame(frame);
+  return state;
+}

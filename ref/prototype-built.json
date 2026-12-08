@@ -1,0 +1,74 @@
+{
+  "probes": [
+    {
+      "id": "circles",
+      "role": "scene",
+      "width": 1440,
+      "sequence": "circle-draw",
+      "samples": [
+        "lines"
+      ],
+      "locator": "#davinci",
+      "resource": "index.html",
+      "implementation": "styles.css",
+      "driver": "time",
+      "mapping": "timed",
+      "range": {
+        "value": 1800,
+        "unit": "ms"
+      },
+      "target": "construction-circles",
+      "layer": "overlay",
+      "property": "r",
+      "frames": [
+        {
+          "state": "circle-a",
+          "at": 0,
+          "value": "425",
+          "result": "first-circle"
+        },
+        {
+          "state": "circle-b",
+          "at": 0.5,
+          "value": "550",
+          "result": "second-circle"
+        },
+        {
+          "state": "circle-c",
+          "at": 1,
+          "value": "805",
+          "result": "third-circle"
+        }
+      ]
+    },
+    {
+      "id": "title",
+      "role": "heading",
+      "width": 1440,
+      "sequence": null,
+      "samples": [
+        "ink"
+      ],
+      "locator": "#top",
+      "resource": "index.html",
+      "implementation": "styles.css",
+      "driver": "none",
+      "mapping": "static",
+      "target": "edition-title",
+      "layer": "glyphs",
+      "property": "visibility",
+      "frames": [
+        {
+          "state": "hero-1440",
+          "at": 0,
+          "value": "visible",
+          "result": "whole-title"
+        }
+      ]
+    }
+  ],
+  "measured_files": {
+    "index.html": "543b9b9174e7653576e611df4d35ef77acf22655b4646f6293e0eec2d0cecee0",
+    "styles.css": "d2f00ec58163852256c967d2fa53e1684c00ed72bf52968cbf2e6952039849c2"
+  }
+}

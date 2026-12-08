@@ -1,0 +1,3293 @@
+{
+  "version": 1,
+  "topology": "ref/scout/topology.json",
+  "coverage": [
+    {
+      "entries": [
+        "page-f9586e3cef78"
+      ],
+      "disposition": "included",
+      "section": "section-4cab2bb0ee73",
+      "reason": ""
+    },
+    {
+      "entries": [
+        "anchor-6a0d2a35b168"
+      ],
+      "disposition": "included",
+      "section": "section-4cab2bb0ee73",
+      "reason": ""
+    },
+    {
+      "entries": [
+        "page-48a90aa74c79"
+      ],
+      "disposition": "out-of-scope",
+      "section": "",
+      "reason": "本次只复刻 winter2026 这一页，站外链接和未展开控件不纳入"
+    },
+    {
+      "entries": [
+        "page-eefd161e81c7"
+      ],
+      "disposition": "out-of-scope",
+      "section": "",
+      "reason": "本次只复刻 winter2026 这一页，站外链接和未展开控件不纳入"
+    },
+    {
+      "entries": [
+        "page-4b9f5245175d"
+      ],
+      "disposition": "out-of-scope",
+      "section": "",
+      "reason": "本次只复刻 winter2026 这一页，站外链接和未展开控件不纳入"
+    },
+    {
+      "entries": [
+        "page-87f2d52a9365"
+      ],
+      "disposition": "out-of-scope",
+      "section": "",
+      "reason": "本次只复刻 winter2026 这一页，站外链接和未展开控件不纳入"
+    },
+    {
+      "entries": [
+        "page-54d10741fca5"
+      ],
+      "disposition": "out-of-scope",
+      "section": "",
+      "reason": "本次只复刻 winter2026 这一页，站外链接和未展开控件不纳入"
+    },
+    {
+      "entries": [
+        "anchor-a622720a0b86"
+      ],
+      "disposition": "included",
+      "section": "section-2ec4f5a3b711",
+      "reason": "",
+      "witness": {
+        "file": "ref/activation.json",
+        "pointer": "/sidekick"
+      }
+    },
+    {
+      "entries": [
+        "anchor-61710274c40d"
+      ],
+      "disposition": "included",
+      "section": "section-2a03c201e14d",
+      "reason": "",
+      "witness": {
+        "file": "ref/activation.json",
+        "pointer": "/agentic"
+      }
+    },
+    {
+      "entries": [
+        "anchor-e34d9775549c"
+      ],
+      "disposition": "included",
+      "section": "section-f68ee7a8ca60",
+      "reason": "",
+      "witness": {
+        "file": "ref/activation.json",
+        "pointer": "/online"
+      }
+    },
+    {
+      "entries": [
+        "anchor-fc45dc71f8bf"
+      ],
+      "disposition": "included",
+      "section": "section-8ccdb0fc4690",
+      "reason": "",
+      "witness": {
+        "file": "ref/activation.json",
+        "pointer": "/retail"
+      }
+    },
+    {
+      "entries": [
+        "anchor-2a1b95488804"
+      ],
+      "disposition": "included",
+      "section": "section-37c431dba4d9",
+      "reason": "",
+      "witness": {
+        "file": "ref/activation.json",
+        "pointer": "/marketing"
+      }
+    },
+    {
+      "entries": [
+        "anchor-2318b5ef5a48"
+      ],
+      "disposition": "included",
+      "section": "section-e88cc271aebe",
+      "reason": "",
+      "witness": {
+        "file": "ref/activation.json",
+        "pointer": "/checkout"
+      }
+    },
+    {
+      "entries": [
+        "anchor-608e2ed2a8d8"
+      ],
+      "disposition": "included",
+      "section": "section-2ea95487a240",
+      "reason": "",
+      "witness": {
+        "file": "ref/activation.json",
+        "pointer": "/operations"
+      }
+    },
+    {
+      "entries": [
+        "anchor-4f9753450dc6"
+      ],
+      "disposition": "included",
+      "section": "section-cf71b43d509f",
+      "reason": "",
+      "witness": {
+        "file": "ref/activation.json",
+        "pointer": "/shop-app"
+      }
+    },
+    {
+      "entries": [
+        "anchor-d9185cc1eb1b"
+      ],
+      "disposition": "included",
+      "section": "section-e3212e71815c",
+      "reason": "",
+      "witness": {
+        "file": "ref/activation.json",
+        "pointer": "/b2b"
+      }
+    },
+    {
+      "entries": [
+        "anchor-2c26619227fa"
+      ],
+      "disposition": "included",
+      "section": "section-b378af20b7d3",
+      "reason": "",
+      "witness": {
+        "file": "ref/activation.json",
+        "pointer": "/finance"
+      }
+    },
+    {
+      "entries": [
+        "anchor-08d794f7dd21"
+      ],
+      "disposition": "included",
+      "section": "section-d92c5f146814",
+      "reason": "",
+      "witness": {
+        "file": "ref/activation.json",
+        "pointer": "/shipping"
+      }
+    },
+    {
+      "entries": [
+        "anchor-8c61aa98629a"
+      ],
+      "disposition": "included",
+      "section": "section-8da4c81a7f8b",
+      "reason": ""
+    },
+    {
+      "entries": [
+        "page-8de367b42c37"
+      ],
+      "disposition": "out-of-scope",
+      "section": "",
+      "reason": "本次只复刻 winter2026 这一页，站外链接和未展开控件不纳入"
+    },
+    {
+      "entries": [
+        "page-c11be12e9a00"
+      ],
+      "disposition": "out-of-scope",
+      "section": "",
+      "reason": "本次只复刻 winter2026 这一页，站外链接和未展开控件不纳入"
+    },
+    {
+      "entries": [
+        "page-0032edc722bb"
+      ],
+      "disposition": "out-of-scope",
+      "section": "",
+      "reason": "本次只复刻 winter2026 这一页，站外链接和未展开控件不纳入"
+    },
+    {
+      "entries": [
+        "page-603f243f3f1e"
+      ],
+      "disposition": "out-of-scope",
+      "section": "",
+      "reason": "本次只复刻 winter2026 这一页，站外链接和未展开控件不纳入"
+    },
+    {
+      "entries": [
+        "page-3694445b59f1"
+      ],
+      "disposition": "out-of-scope",
+      "section": "",
+      "reason": "本次只复刻 winter2026 这一页，站外链接和未展开控件不纳入"
+    },
+    {
+      "entries": [
+        "page-b5778bac39bb"
+      ],
+      "disposition": "out-of-scope",
+      "section": "",
+      "reason": "本次只复刻 winter2026 这一页，站外链接和未展开控件不纳入"
+    },
+    {
+      "entries": [
+        "page-08dfea83150d"
+      ],
+      "disposition": "out-of-scope",
+      "section": "",
+      "reason": "本次只复刻 winter2026 这一页，站外链接和未展开控件不纳入"
+    },
+    {
+      "entries": [
+        "page-7fa3aa61096d"
+      ],
+      "disposition": "out-of-scope",
+      "section": "",
+      "reason": "本次只复刻 winter2026 这一页，站外链接和未展开控件不纳入"
+    },
+    {
+      "entries": [
+        "page-a097a0b1c724"
+      ],
+      "disposition": "out-of-scope",
+      "section": "",
+      "reason": "本次只复刻 winter2026 这一页，站外链接和未展开控件不纳入"
+    },
+    {
+      "entries": [
+        "page-4bd4659d358a"
+      ],
+      "disposition": "out-of-scope",
+      "section": "",
+      "reason": "本次只复刻 winter2026 这一页，站外链接和未展开控件不纳入"
+    },
+    {
+      "entries": [
+        "page-20b4628b5745"
+      ],
+      "disposition": "out-of-scope",
+      "section": "",
+      "reason": "本次只复刻 winter2026 这一页，站外链接和未展开控件不纳入"
+    },
+    {
+      "entries": [
+        "page-98ad186aee1e"
+      ],
+      "disposition": "out-of-scope",
+      "section": "",
+      "reason": "本次只复刻 winter2026 这一页，站外链接和未展开控件不纳入"
+    },
+    {
+      "entries": [
+        "page-5bb3cf56ec4c"
+      ],
+      "disposition": "out-of-scope",
+      "section": "",
+      "reason": "本次只复刻 winter2026 这一页，站外链接和未展开控件不纳入"
+    },
+    {
+      "entries": [
+        "page-d08c9f5d1516"
+      ],
+      "disposition": "out-of-scope",
+      "section": "",
+      "reason": "本次只复刻 winter2026 这一页，站外链接和未展开控件不纳入"
+    },
+    {
+      "entries": [
+        "page-764446d53dd1"
+      ],
+      "disposition": "out-of-scope",
+      "section": "",
+      "reason": "本次只复刻 winter2026 这一页，站外链接和未展开控件不纳入"
+    },
+    {
+      "entries": [
+        "page-57e5fe4852b3"
+      ],
+      "disposition": "out-of-scope",
+      "section": "",
+      "reason": "本次只复刻 winter2026 这一页，站外链接和未展开控件不纳入"
+    },
+    {
+      "entries": [
+        "page-9803b55b2048"
+      ],
+      "disposition": "out-of-scope",
+      "section": "",
+      "reason": "本次只复刻 winter2026 这一页，站外链接和未展开控件不纳入"
+    },
+    {
+      "entries": [
+        "page-66d3ec94e1c0"
+      ],
+      "disposition": "out-of-scope",
+      "section": "",
+      "reason": "本次只复刻 winter2026 这一页，站外链接和未展开控件不纳入"
+    },
+    {
+      "entries": [
+        "section-6bf6dfeb932f"
+      ],
+      "disposition": "template",
+      "section": "section-4cab2bb0ee73",
+      "reason": "同一主页面里的重复或嵌套结构，由整页画布和十二个章节代表"
+    },
+    {
+      "entries": [
+        "section-ea461ab26b3e"
+      ],
+      "disposition": "template",
+      "section": "section-4cab2bb0ee73",
+      "reason": "同一主页面里的重复或嵌套结构，由整页画布和十二个章节代表"
+    },
+    {
+      "entries": [
+        "section-4cab2bb0ee73"
+      ],
+      "disposition": "included",
+      "section": "section-4cab2bb0ee73",
+      "reason": ""
+    },
+    {
+      "entries": [
+        "section-8c809e5906a2"
+      ],
+      "disposition": "template",
+      "section": "section-4cab2bb0ee73",
+      "reason": "同一主页面里的重复或嵌套结构，由整页画布和十二个章节代表"
+    },
+    {
+      "entries": [
+        "section-752df4f1edab"
+      ],
+      "disposition": "template",
+      "section": "section-4cab2bb0ee73",
+      "reason": "同一主页面里的重复或嵌套结构，由整页画布和十二个章节代表"
+    },
+    {
+      "entries": [
+        "section-01c8c789dee3"
+      ],
+      "disposition": "template",
+      "section": "section-4cab2bb0ee73",
+      "reason": "同一主页面里的重复或嵌套结构，由整页画布和十二个章节代表"
+    },
+    {
+      "entries": [
+        "section-2ec4f5a3b711"
+      ],
+      "disposition": "included",
+      "section": "section-2ec4f5a3b711",
+      "reason": "",
+      "witness": {
+        "file": "ref/activation.json",
+        "pointer": "/sidekick"
+      }
+    },
+    {
+      "entries": [
+        "section-0f774c21c119"
+      ],
+      "disposition": "template",
+      "section": "section-4cab2bb0ee73",
+      "reason": "同一主页面里的重复或嵌套结构，由整页画布和十二个章节代表"
+    },
+    {
+      "entries": [
+        "section-27b5ecf01bc5"
+      ],
+      "disposition": "template",
+      "section": "section-4cab2bb0ee73",
+      "reason": "同一主页面里的重复或嵌套结构，由整页画布和十二个章节代表"
+    },
+    {
+      "entries": [
+        "section-4d06c0481b1f"
+      ],
+      "disposition": "template",
+      "section": "section-4cab2bb0ee73",
+      "reason": "同一主页面里的重复或嵌套结构，由整页画布和十二个章节代表"
+    },
+    {
+      "entries": [
+        "section-4a9243bceb49"
+      ],
+      "disposition": "template",
+      "section": "section-4cab2bb0ee73",
+      "reason": "同一主页面里的重复或嵌套结构，由整页画布和十二个章节代表"
+    },
+    {
+      "entries": [
+        "section-a0311d965c38"
+      ],
+      "disposition": "template",
+      "section": "section-4cab2bb0ee73",
+      "reason": "同一主页面里的重复或嵌套结构，由整页画布和十二个章节代表"
+    },
+    {
+      "entries": [
+        "section-f18f5347d5f2"
+      ],
+      "disposition": "template",
+      "section": "section-4cab2bb0ee73",
+      "reason": "同一主页面里的重复或嵌套结构，由整页画布和十二个章节代表"
+    },
+    {
+      "entries": [
+        "section-621bf9a93350"
+      ],
+      "disposition": "template",
+      "section": "section-4cab2bb0ee73",
+      "reason": "同一主页面里的重复或嵌套结构，由整页画布和十二个章节代表"
+    },
+    {
+      "entries": [
+        "section-57c71c648755"
+      ],
+      "disposition": "template",
+      "section": "section-4cab2bb0ee73",
+      "reason": "同一主页面里的重复或嵌套结构，由整页画布和十二个章节代表"
+    },
+    {
+      "entries": [
+        "section-40707873c333"
+      ],
+      "disposition": "template",
+      "section": "section-4cab2bb0ee73",
+      "reason": "同一主页面里的重复或嵌套结构，由整页画布和十二个章节代表"
+    },
+    {
+      "entries": [
+        "section-9081786f3f4f"
+      ],
+      "disposition": "template",
+      "section": "section-4cab2bb0ee73",
+      "reason": "同一主页面里的重复或嵌套结构，由整页画布和十二个章节代表"
+    },
+    {
+      "entries": [
+        "section-b82ff91c2276"
+      ],
+      "disposition": "template",
+      "section": "section-4cab2bb0ee73",
+      "reason": "同一主页面里的重复或嵌套结构，由整页画布和十二个章节代表"
+    },
+    {
+      "entries": [
+        "section-eb5a28db7b5a"
+      ],
+      "disposition": "template",
+      "section": "section-4cab2bb0ee73",
+      "reason": "同一主页面里的重复或嵌套结构，由整页画布和十二个章节代表"
+    },
+    {
+      "entries": [
+        "section-0be5c9f64414"
+      ],
+      "disposition": "template",
+      "section": "section-4cab2bb0ee73",
+      "reason": "同一主页面里的重复或嵌套结构，由整页画布和十二个章节代表"
+    },
+    {
+      "entries": [
+        "section-346989292fba"
+      ],
+      "disposition": "template",
+      "section": "section-4cab2bb0ee73",
+      "reason": "同一主页面里的重复或嵌套结构，由整页画布和十二个章节代表"
+    },
+    {
+      "entries": [
+        "section-7cd94ace9fe0"
+      ],
+      "disposition": "template",
+      "section": "section-4cab2bb0ee73",
+      "reason": "同一主页面里的重复或嵌套结构，由整页画布和十二个章节代表"
+    },
+    {
+      "entries": [
+        "section-1cde021cfcfc"
+      ],
+      "disposition": "template",
+      "section": "section-4cab2bb0ee73",
+      "reason": "同一主页面里的重复或嵌套结构，由整页画布和十二个章节代表"
+    },
+    {
+      "entries": [
+        "section-94edb9adc2ac"
+      ],
+      "disposition": "template",
+      "section": "section-4cab2bb0ee73",
+      "reason": "同一主页面里的重复或嵌套结构，由整页画布和十二个章节代表"
+    },
+    {
+      "entries": [
+        "section-767f082b4254"
+      ],
+      "disposition": "template",
+      "section": "section-4cab2bb0ee73",
+      "reason": "同一主页面里的重复或嵌套结构，由整页画布和十二个章节代表"
+    },
+    {
+      "entries": [
+        "section-ffdf1d628aaa"
+      ],
+      "disposition": "template",
+      "section": "section-4cab2bb0ee73",
+      "reason": "同一主页面里的重复或嵌套结构，由整页画布和十二个章节代表"
+    },
+    {
+      "entries": [
+        "section-709a9593e2ad"
+      ],
+      "disposition": "template",
+      "section": "section-4cab2bb0ee73",
+      "reason": "同一主页面里的重复或嵌套结构，由整页画布和十二个章节代表"
+    },
+    {
+      "entries": [
+        "section-2a03c201e14d"
+      ],
+      "disposition": "included",
+      "section": "section-2a03c201e14d",
+      "reason": "",
+      "witness": {
+        "file": "ref/activation.json",
+        "pointer": "/agentic"
+      }
+    },
+    {
+      "entries": [
+        "section-118a521ea963"
+      ],
+      "disposition": "template",
+      "section": "section-4cab2bb0ee73",
+      "reason": "同一主页面里的重复或嵌套结构，由整页画布和十二个章节代表"
+    },
+    {
+      "entries": [
+        "section-a6b162d29f33"
+      ],
+      "disposition": "template",
+      "section": "section-4cab2bb0ee73",
+      "reason": "同一主页面里的重复或嵌套结构，由整页画布和十二个章节代表"
+    },
+    {
+      "entries": [
+        "section-f68ee7a8ca60"
+      ],
+      "disposition": "included",
+      "section": "section-f68ee7a8ca60",
+      "reason": "",
+      "witness": {
+        "file": "ref/activation.json",
+        "pointer": "/online"
+      }
+    },
+    {
+      "entries": [
+        "section-091f74a00b2b"
+      ],
+      "disposition": "template",
+      "section": "section-4cab2bb0ee73",
+      "reason": "同一主页面里的重复或嵌套结构，由整页画布和十二个章节代表"
+    },
+    {
+      "entries": [
+        "section-0b54b9b63000"
+      ],
+      "disposition": "template",
+      "section": "section-4cab2bb0ee73",
+      "reason": "同一主页面里的重复或嵌套结构，由整页画布和十二个章节代表"
+    },
+    {
+      "entries": [
+        "section-c2901f5e3768"
+      ],
+      "disposition": "template",
+      "section": "section-4cab2bb0ee73",
+      "reason": "同一主页面里的重复或嵌套结构，由整页画布和十二个章节代表"
+    },
+    {
+      "entries": [
+        "section-f69efd54fc02"
+      ],
+      "disposition": "template",
+      "section": "section-4cab2bb0ee73",
+      "reason": "同一主页面里的重复或嵌套结构，由整页画布和十二个章节代表"
+    },
+    {
+      "entries": [
+        "section-95e9573a8495"
+      ],
+      "disposition": "template",
+      "section": "section-4cab2bb0ee73",
+      "reason": "同一主页面里的重复或嵌套结构，由整页画布和十二个章节代表"
+    },
+    {
+      "entries": [
+        "section-2b47d05b21bb"
+      ],
+      "disposition": "template",
+      "section": "section-4cab2bb0ee73",
+      "reason": "同一主页面里的重复或嵌套结构，由整页画布和十二个章节代表"
+    },
+    {
+      "entries": [
+        "section-5a3fe8866b92"
+      ],
+      "disposition": "template",
+      "section": "section-4cab2bb0ee73",
+      "reason": "同一主页面里的重复或嵌套结构，由整页画布和十二个章节代表"
+    },
+    {
+      "entries": [
+        "section-093cc9e1de15"
+      ],
+      "disposition": "template",
+      "section": "section-4cab2bb0ee73",
+      "reason": "同一主页面里的重复或嵌套结构，由整页画布和十二个章节代表"
+    },
+    {
+      "entries": [
+        "section-c28c9d50774b"
+      ],
+      "disposition": "template",
+      "section": "section-4cab2bb0ee73",
+      "reason": "同一主页面里的重复或嵌套结构，由整页画布和十二个章节代表"
+    },
+    {
+      "entries": [
+        "section-e261386c9aa9"
+      ],
+      "disposition": "template",
+      "section": "section-4cab2bb0ee73",
+      "reason": "同一主页面里的重复或嵌套结构，由整页画布和十二个章节代表"
+    },
+    {
+      "entries": [
+        "section-9348275e9611"
+      ],
+      "disposition": "template",
+      "section": "section-4cab2bb0ee73",
+      "reason": "同一主页面里的重复或嵌套结构，由整页画布和十二个章节代表"
+    },
+    {
+      "entries": [
+        "section-fe26ab6bc80f"
+      ],
+      "disposition": "template",
+      "section": "section-4cab2bb0ee73",
+      "reason": "同一主页面里的重复或嵌套结构，由整页画布和十二个章节代表"
+    },
+    {
+      "entries": [
+        "section-8c9946705521"
+      ],
+      "disposition": "template",
+      "section": "section-4cab2bb0ee73",
+      "reason": "同一主页面里的重复或嵌套结构，由整页画布和十二个章节代表"
+    },
+    {
+      "entries": [
+        "section-858f973a225b"
+      ],
+      "disposition": "template",
+      "section": "section-4cab2bb0ee73",
+      "reason": "同一主页面里的重复或嵌套结构，由整页画布和十二个章节代表"
+    },
+    {
+      "entries": [
+        "section-f0970575b919"
+      ],
+      "disposition": "template",
+      "section": "section-4cab2bb0ee73",
+      "reason": "同一主页面里的重复或嵌套结构，由整页画布和十二个章节代表"
+    },
+    {
+      "entries": [
+        "section-e556ec06bc08"
+      ],
+      "disposition": "template",
+      "section": "section-4cab2bb0ee73",
+      "reason": "同一主页面里的重复或嵌套结构，由整页画布和十二个章节代表"
+    },
+    {
+      "entries": [
+        "section-560d71d0da46"
+      ],
+      "disposition": "template",
+      "section": "section-4cab2bb0ee73",
+      "reason": "同一主页面里的重复或嵌套结构，由整页画布和十二个章节代表"
+    },
+    {
+      "entries": [
+        "section-dc742a900b9b"
+      ],
+      "disposition": "template",
+      "section": "section-4cab2bb0ee73",
+      "reason": "同一主页面里的重复或嵌套结构，由整页画布和十二个章节代表"
+    },
+    {
+      "entries": [
+        "section-6934dad17966"
+      ],
+      "disposition": "template",
+      "section": "section-4cab2bb0ee73",
+      "reason": "同一主页面里的重复或嵌套结构，由整页画布和十二个章节代表"
+    },
+    {
+      "entries": [
+        "section-a8066db6efe8"
+      ],
+      "disposition": "template",
+      "section": "section-4cab2bb0ee73",
+      "reason": "同一主页面里的重复或嵌套结构，由整页画布和十二个章节代表"
+    },
+    {
+      "entries": [
+        "section-ed04075b2045"
+      ],
+      "disposition": "template",
+      "section": "section-4cab2bb0ee73",
+      "reason": "同一主页面里的重复或嵌套结构，由整页画布和十二个章节代表"
+    },
+    {
+      "entries": [
+        "section-b5fbb6abbe48"
+      ],
+      "disposition": "template",
+      "section": "section-4cab2bb0ee73",
+      "reason": "同一主页面里的重复或嵌套结构，由整页画布和十二个章节代表"
+    },
+    {
+      "entries": [
+        "section-09f10c0db0f8"
+      ],
+      "disposition": "template",
+      "section": "section-4cab2bb0ee73",
+      "reason": "同一主页面里的重复或嵌套结构，由整页画布和十二个章节代表"
+    },
+    {
+      "entries": [
+        "section-8ccdb0fc4690"
+      ],
+      "disposition": "included",
+      "section": "section-8ccdb0fc4690",
+      "reason": "",
+      "witness": {
+        "file": "ref/activation.json",
+        "pointer": "/retail"
+      }
+    },
+    {
+      "entries": [
+        "section-fcf4136456be"
+      ],
+      "disposition": "template",
+      "section": "section-4cab2bb0ee73",
+      "reason": "同一主页面里的重复或嵌套结构，由整页画布和十二个章节代表"
+    },
+    {
+      "entries": [
+        "section-a27e3b415fd0"
+      ],
+      "disposition": "template",
+      "section": "section-4cab2bb0ee73",
+      "reason": "同一主页面里的重复或嵌套结构，由整页画布和十二个章节代表"
+    },
+    {
+      "entries": [
+        "section-78b4155337b0"
+      ],
+      "disposition": "template",
+      "section": "section-4cab2bb0ee73",
+      "reason": "同一主页面里的重复或嵌套结构，由整页画布和十二个章节代表"
+    },
+    {
+      "entries": [
+        "section-e09ea583de43"
+      ],
+      "disposition": "template",
+      "section": "section-4cab2bb0ee73",
+      "reason": "同一主页面里的重复或嵌套结构，由整页画布和十二个章节代表"
+    },
+    {
+      "entries": [
+        "section-fd45cae2cae8"
+      ],
+      "disposition": "template",
+      "section": "section-4cab2bb0ee73",
+      "reason": "同一主页面里的重复或嵌套结构，由整页画布和十二个章节代表"
+    },
+    {
+      "entries": [
+        "section-c203e36b1d37"
+      ],
+      "disposition": "template",
+      "section": "section-4cab2bb0ee73",
+      "reason": "同一主页面里的重复或嵌套结构，由整页画布和十二个章节代表"
+    },
+    {
+      "entries": [
+        "section-fefa58bf3a24"
+      ],
+      "disposition": "template",
+      "section": "section-4cab2bb0ee73",
+      "reason": "同一主页面里的重复或嵌套结构，由整页画布和十二个章节代表"
+    },
+    {
+      "entries": [
+        "section-61d052426d99"
+      ],
+      "disposition": "template",
+      "section": "section-4cab2bb0ee73",
+      "reason": "同一主页面里的重复或嵌套结构，由整页画布和十二个章节代表"
+    },
+    {
+      "entries": [
+        "section-1726612b3ea4"
+      ],
+      "disposition": "template",
+      "section": "section-4cab2bb0ee73",
+      "reason": "同一主页面里的重复或嵌套结构，由整页画布和十二个章节代表"
+    },
+    {
+      "entries": [
+        "section-d03a2c9a59e2"
+      ],
+      "disposition": "template",
+      "section": "section-4cab2bb0ee73",
+      "reason": "同一主页面里的重复或嵌套结构，由整页画布和十二个章节代表"
+    },
+    {
+      "entries": [
+        "section-9e6dcfc66766"
+      ],
+      "disposition": "template",
+      "section": "section-4cab2bb0ee73",
+      "reason": "同一主页面里的重复或嵌套结构，由整页画布和十二个章节代表"
+    },
+    {
+      "entries": [
+        "section-9315f5fe9599"
+      ],
+      "disposition": "template",
+      "section": "section-4cab2bb0ee73",
+      "reason": "同一主页面里的重复或嵌套结构，由整页画布和十二个章节代表"
+    },
+    {
+      "entries": [
+        "section-2270cab26630"
+      ],
+      "disposition": "template",
+      "section": "section-4cab2bb0ee73",
+      "reason": "同一主页面里的重复或嵌套结构，由整页画布和十二个章节代表"
+    },
+    {
+      "entries": [
+        "section-9acab05b7917"
+      ],
+      "disposition": "template",
+      "section": "section-4cab2bb0ee73",
+      "reason": "同一主页面里的重复或嵌套结构，由整页画布和十二个章节代表"
+    },
+    {
+      "entries": [
+        "section-ff72b3874d6c"
+      ],
+      "disposition": "template",
+      "section": "section-4cab2bb0ee73",
+      "reason": "同一主页面里的重复或嵌套结构，由整页画布和十二个章节代表"
+    },
+    {
+      "entries": [
+        "section-fc70930de8e7"
+      ],
+      "disposition": "template",
+      "section": "section-4cab2bb0ee73",
+      "reason": "同一主页面里的重复或嵌套结构，由整页画布和十二个章节代表"
+    },
+    {
+      "entries": [
+        "section-cf8345995d56"
+      ],
+      "disposition": "template",
+      "section": "section-4cab2bb0ee73",
+      "reason": "同一主页面里的重复或嵌套结构，由整页画布和十二个章节代表"
+    },
+    {
+      "entries": [
+        "section-37c431dba4d9"
+      ],
+      "disposition": "included",
+      "section": "section-37c431dba4d9",
+      "reason": "",
+      "witness": {
+        "file": "ref/activation.json",
+        "pointer": "/marketing"
+      }
+    },
+    {
+      "entries": [
+        "section-a5c89468123a"
+      ],
+      "disposition": "template",
+      "section": "section-4cab2bb0ee73",
+      "reason": "同一主页面里的重复或嵌套结构，由整页画布和十二个章节代表"
+    },
+    {
+      "entries": [
+        "section-fa466e6bbf72"
+      ],
+      "disposition": "template",
+      "section": "section-4cab2bb0ee73",
+      "reason": "同一主页面里的重复或嵌套结构，由整页画布和十二个章节代表"
+    },
+    {
+      "entries": [
+        "section-99e727ee2c8a"
+      ],
+      "disposition": "template",
+      "section": "section-4cab2bb0ee73",
+      "reason": "同一主页面里的重复或嵌套结构，由整页画布和十二个章节代表"
+    },
+    {
+      "entries": [
+        "section-2b554b51dc81"
+      ],
+      "disposition": "template",
+      "section": "section-4cab2bb0ee73",
+      "reason": "同一主页面里的重复或嵌套结构，由整页画布和十二个章节代表"
+    },
+    {
+      "entries": [
+        "section-ef7aae9b0d66"
+      ],
+      "disposition": "template",
+      "section": "section-4cab2bb0ee73",
+      "reason": "同一主页面里的重复或嵌套结构，由整页画布和十二个章节代表"
+    },
+    {
+      "entries": [
+        "section-89e8af37b71e"
+      ],
+      "disposition": "template",
+      "section": "section-4cab2bb0ee73",
+      "reason": "同一主页面里的重复或嵌套结构，由整页画布和十二个章节代表"
+    },
+    {
+      "entries": [
+        "section-d520e70f1e67"
+      ],
+      "disposition": "template",
+      "section": "section-4cab2bb0ee73",
+      "reason": "同一主页面里的重复或嵌套结构，由整页画布和十二个章节代表"
+    },
+    {
+      "entries": [
+        "section-f74860489bed"
+      ],
+      "disposition": "template",
+      "section": "section-4cab2bb0ee73",
+      "reason": "同一主页面里的重复或嵌套结构，由整页画布和十二个章节代表"
+    },
+    {
+      "entries": [
+        "section-97eb1dffb01c"
+      ],
+      "disposition": "template",
+      "section": "section-4cab2bb0ee73",
+      "reason": "同一主页面里的重复或嵌套结构，由整页画布和十二个章节代表"
+    },
+    {
+      "entries": [
+        "section-d18bdbf10541"
+      ],
+      "disposition": "template",
+      "section": "section-4cab2bb0ee73",
+      "reason": "同一主页面里的重复或嵌套结构，由整页画布和十二个章节代表"
+    },
+    {
+      "entries": [
+        "section-410f7b9fb36b"
+      ],
+      "disposition": "template",
+      "section": "section-4cab2bb0ee73",
+      "reason": "同一主页面里的重复或嵌套结构，由整页画布和十二个章节代表"
+    },
+    {
+      "entries": [
+        "section-a5e4603989b0"
+      ],
+      "disposition": "template",
+      "section": "section-4cab2bb0ee73",
+      "reason": "同一主页面里的重复或嵌套结构，由整页画布和十二个章节代表"
+    },
+    {
+      "entries": [
+        "section-51a6cc53ab4e"
+      ],
+      "disposition": "template",
+      "section": "section-4cab2bb0ee73",
+      "reason": "同一主页面里的重复或嵌套结构，由整页画布和十二个章节代表"
+    },
+    {
+      "entries": [
+        "section-e88cc271aebe"
+      ],
+      "disposition": "included",
+      "section": "section-e88cc271aebe",
+      "reason": "",
+      "witness": {
+        "file": "ref/activation.json",
+        "pointer": "/checkout"
+      }
+    },
+    {
+      "entries": [
+        "section-8457580b3932"
+      ],
+      "disposition": "template",
+      "section": "section-4cab2bb0ee73",
+      "reason": "同一主页面里的重复或嵌套结构，由整页画布和十二个章节代表"
+    },
+    {
+      "entries": [
+        "section-bba5942be09c"
+      ],
+      "disposition": "template",
+      "section": "section-4cab2bb0ee73",
+      "reason": "同一主页面里的重复或嵌套结构，由整页画布和十二个章节代表"
+    },
+    {
+      "entries": [
+        "section-acec3f0ae93d"
+      ],
+      "disposition": "template",
+      "section": "section-4cab2bb0ee73",
+      "reason": "同一主页面里的重复或嵌套结构，由整页画布和十二个章节代表"
+    },
+    {
+      "entries": [
+        "section-45d7528e40ed"
+      ],
+      "disposition": "template",
+      "section": "section-4cab2bb0ee73",
+      "reason": "同一主页面里的重复或嵌套结构，由整页画布和十二个章节代表"
+    },
+    {
+      "entries": [
+        "section-f0c97f6cf0a9"
+      ],
+      "disposition": "template",
+      "section": "section-4cab2bb0ee73",
+      "reason": "同一主页面里的重复或嵌套结构，由整页画布和十二个章节代表"
+    },
+    {
+      "entries": [
+        "section-d3375fb6a9ca"
+      ],
+      "disposition": "template",
+      "section": "section-4cab2bb0ee73",
+      "reason": "同一主页面里的重复或嵌套结构，由整页画布和十二个章节代表"
+    },
+    {
+      "entries": [
+        "section-5b1bc1b62b51"
+      ],
+      "disposition": "template",
+      "section": "section-4cab2bb0ee73",
+      "reason": "同一主页面里的重复或嵌套结构，由整页画布和十二个章节代表"
+    },
+    {
+      "entries": [
+        "section-ca201ac9276b"
+      ],
+      "disposition": "template",
+      "section": "section-4cab2bb0ee73",
+      "reason": "同一主页面里的重复或嵌套结构，由整页画布和十二个章节代表"
+    },
+    {
+      "entries": [
+        "section-33960cd79a19"
+      ],
+      "disposition": "template",
+      "section": "section-4cab2bb0ee73",
+      "reason": "同一主页面里的重复或嵌套结构，由整页画布和十二个章节代表"
+    },
+    {
+      "entries": [
+        "section-baa01931dea4"
+      ],
+      "disposition": "template",
+      "section": "section-4cab2bb0ee73",
+      "reason": "同一主页面里的重复或嵌套结构，由整页画布和十二个章节代表"
+    },
+    {
+      "entries": [
+        "section-2ea95487a240"
+      ],
+      "disposition": "included",
+      "section": "section-2ea95487a240",
+      "reason": "",
+      "witness": {
+        "file": "ref/activation.json",
+        "pointer": "/operations"
+      }
+    },
+    {
+      "entries": [
+        "section-6f6ba0b2d6f5"
+      ],
+      "disposition": "template",
+      "section": "section-4cab2bb0ee73",
+      "reason": "同一主页面里的重复或嵌套结构，由整页画布和十二个章节代表"
+    },
+    {
+      "entries": [
+        "section-a107b1206aa6"
+      ],
+      "disposition": "template",
+      "section": "section-4cab2bb0ee73",
+      "reason": "同一主页面里的重复或嵌套结构，由整页画布和十二个章节代表"
+    },
+    {
+      "entries": [
+        "section-a190253cf027"
+      ],
+      "disposition": "template",
+      "section": "section-4cab2bb0ee73",
+      "reason": "同一主页面里的重复或嵌套结构，由整页画布和十二个章节代表"
+    },
+    {
+      "entries": [
+        "section-22a6f7964a80"
+      ],
+      "disposition": "template",
+      "section": "section-4cab2bb0ee73",
+      "reason": "同一主页面里的重复或嵌套结构，由整页画布和十二个章节代表"
+    },
+    {
+      "entries": [
+        "section-cd90235977c8"
+      ],
+      "disposition": "template",
+      "section": "section-4cab2bb0ee73",
+      "reason": "同一主页面里的重复或嵌套结构，由整页画布和十二个章节代表"
+    },
+    {
+      "entries": [
+        "section-35302e13c82e"
+      ],
+      "disposition": "template",
+      "section": "section-4cab2bb0ee73",
+      "reason": "同一主页面里的重复或嵌套结构，由整页画布和十二个章节代表"
+    },
+    {
+      "entries": [
+        "section-65867804057b"
+      ],
+      "disposition": "template",
+      "section": "section-4cab2bb0ee73",
+      "reason": "同一主页面里的重复或嵌套结构，由整页画布和十二个章节代表"
+    },
+    {
+      "entries": [
+        "section-b71f09e23976"
+      ],
+      "disposition": "template",
+      "section": "section-4cab2bb0ee73",
+      "reason": "同一主页面里的重复或嵌套结构，由整页画布和十二个章节代表"
+    },
+    {
+      "entries": [
+        "section-d042d36f1f76"
+      ],
+      "disposition": "template",
+      "section": "section-4cab2bb0ee73",
+      "reason": "同一主页面里的重复或嵌套结构，由整页画布和十二个章节代表"
+    },
+    {
+      "entries": [
+        "section-8018b750ff06"
+      ],
+      "disposition": "template",
+      "section": "section-4cab2bb0ee73",
+      "reason": "同一主页面里的重复或嵌套结构，由整页画布和十二个章节代表"
+    },
+    {
+      "entries": [
+        "section-380a7573a95f"
+      ],
+      "disposition": "template",
+      "section": "section-4cab2bb0ee73",
+      "reason": "同一主页面里的重复或嵌套结构，由整页画布和十二个章节代表"
+    },
+    {
+      "entries": [
+        "section-debe37ce63e6"
+      ],
+      "disposition": "template",
+      "section": "section-4cab2bb0ee73",
+      "reason": "同一主页面里的重复或嵌套结构，由整页画布和十二个章节代表"
+    },
+    {
+      "entries": [
+        "section-dd8097073187"
+      ],
+      "disposition": "template",
+      "section": "section-4cab2bb0ee73",
+      "reason": "同一主页面里的重复或嵌套结构，由整页画布和十二个章节代表"
+    },
+    {
+      "entries": [
+        "section-86e5f74ef67b"
+      ],
+      "disposition": "template",
+      "section": "section-4cab2bb0ee73",
+      "reason": "同一主页面里的重复或嵌套结构，由整页画布和十二个章节代表"
+    },
+    {
+      "entries": [
+        "section-322c35be73d0"
+      ],
+      "disposition": "template",
+      "section": "section-4cab2bb0ee73",
+      "reason": "同一主页面里的重复或嵌套结构，由整页画布和十二个章节代表"
+    },
+    {
+      "entries": [
+        "section-17c808185224"
+      ],
+      "disposition": "template",
+      "section": "section-4cab2bb0ee73",
+      "reason": "同一主页面里的重复或嵌套结构，由整页画布和十二个章节代表"
+    },
+    {
+      "entries": [
+        "section-cc5d0cd5c977"
+      ],
+      "disposition": "template",
+      "section": "section-4cab2bb0ee73",
+      "reason": "同一主页面里的重复或嵌套结构，由整页画布和十二个章节代表"
+    },
+    {
+      "entries": [
+        "section-fd4b6eea7053"
+      ],
+      "disposition": "template",
+      "section": "section-4cab2bb0ee73",
+      "reason": "同一主页面里的重复或嵌套结构，由整页画布和十二个章节代表"
+    },
+    {
+      "entries": [
+        "section-de2f981104d2"
+      ],
+      "disposition": "template",
+      "section": "section-4cab2bb0ee73",
+      "reason": "同一主页面里的重复或嵌套结构，由整页画布和十二个章节代表"
+    },
+    {
+      "entries": [
+        "section-4591bd625a4a"
+      ],
+      "disposition": "template",
+      "section": "section-4cab2bb0ee73",
+      "reason": "同一主页面里的重复或嵌套结构，由整页画布和十二个章节代表"
+    },
+    {
+      "entries": [
+        "section-07831c339d40"
+      ],
+      "disposition": "template",
+      "section": "section-4cab2bb0ee73",
+      "reason": "同一主页面里的重复或嵌套结构，由整页画布和十二个章节代表"
+    },
+    {
+      "entries": [
+        "section-8fcac4be4a93"
+      ],
+      "disposition": "template",
+      "section": "section-4cab2bb0ee73",
+      "reason": "同一主页面里的重复或嵌套结构，由整页画布和十二个章节代表"
+    },
+    {
+      "entries": [
+        "section-cf71b43d509f"
+      ],
+      "disposition": "included",
+      "section": "section-cf71b43d509f",
+      "reason": "",
+      "witness": {
+        "file": "ref/activation.json",
+        "pointer": "/shop-app"
+      }
+    },
+    {
+      "entries": [
+        "section-9be1d0af6d36"
+      ],
+      "disposition": "template",
+      "section": "section-4cab2bb0ee73",
+      "reason": "同一主页面里的重复或嵌套结构，由整页画布和十二个章节代表"
+    },
+    {
+      "entries": [
+        "section-7e1b1928fffa"
+      ],
+      "disposition": "template",
+      "section": "section-4cab2bb0ee73",
+      "reason": "同一主页面里的重复或嵌套结构，由整页画布和十二个章节代表"
+    },
+    {
+      "entries": [
+        "section-d63f214abfe8"
+      ],
+      "disposition": "template",
+      "section": "section-4cab2bb0ee73",
+      "reason": "同一主页面里的重复或嵌套结构，由整页画布和十二个章节代表"
+    },
+    {
+      "entries": [
+        "section-51bdaebffe6c"
+      ],
+      "disposition": "template",
+      "section": "section-4cab2bb0ee73",
+      "reason": "同一主页面里的重复或嵌套结构，由整页画布和十二个章节代表"
+    },
+    {
+      "entries": [
+        "section-fdabcd89fafe"
+      ],
+      "disposition": "template",
+      "section": "section-4cab2bb0ee73",
+      "reason": "同一主页面里的重复或嵌套结构，由整页画布和十二个章节代表"
+    },
+    {
+      "entries": [
+        "section-c421fc0f4a67"
+      ],
+      "disposition": "template",
+      "section": "section-4cab2bb0ee73",
+      "reason": "同一主页面里的重复或嵌套结构，由整页画布和十二个章节代表"
+    },
+    {
+      "entries": [
+        "section-e3212e71815c"
+      ],
+      "disposition": "included",
+      "section": "section-e3212e71815c",
+      "reason": "",
+      "witness": {
+        "file": "ref/activation.json",
+        "pointer": "/b2b"
+      }
+    },
+    {
+      "entries": [
+        "section-e020a5791f9d"
+      ],
+      "disposition": "template",
+      "section": "section-4cab2bb0ee73",
+      "reason": "同一主页面里的重复或嵌套结构，由整页画布和十二个章节代表"
+    },
+    {
+      "entries": [
+        "section-0744aabf8c4d"
+      ],
+      "disposition": "template",
+      "section": "section-4cab2bb0ee73",
+      "reason": "同一主页面里的重复或嵌套结构，由整页画布和十二个章节代表"
+    },
+    {
+      "entries": [
+        "section-36801d7e9c01"
+      ],
+      "disposition": "template",
+      "section": "section-4cab2bb0ee73",
+      "reason": "同一主页面里的重复或嵌套结构，由整页画布和十二个章节代表"
+    },
+    {
+      "entries": [
+        "section-701b1ff7eb3a"
+      ],
+      "disposition": "template",
+      "section": "section-4cab2bb0ee73",
+      "reason": "同一主页面里的重复或嵌套结构，由整页画布和十二个章节代表"
+    },
+    {
+      "entries": [
+        "section-3c5b717d127f"
+      ],
+      "disposition": "template",
+      "section": "section-4cab2bb0ee73",
+      "reason": "同一主页面里的重复或嵌套结构，由整页画布和十二个章节代表"
+    },
+    {
+      "entries": [
+        "section-a537d31fe120"
+      ],
+      "disposition": "template",
+      "section": "section-4cab2bb0ee73",
+      "reason": "同一主页面里的重复或嵌套结构，由整页画布和十二个章节代表"
+    },
+    {
+      "entries": [
+        "section-2401cfa757a8"
+      ],
+      "disposition": "template",
+      "section": "section-4cab2bb0ee73",
+      "reason": "同一主页面里的重复或嵌套结构，由整页画布和十二个章节代表"
+    },
+    {
+      "entries": [
+        "section-c6ad9d7e8a14"
+      ],
+      "disposition": "template",
+      "section": "section-4cab2bb0ee73",
+      "reason": "同一主页面里的重复或嵌套结构，由整页画布和十二个章节代表"
+    },
+    {
+      "entries": [
+        "section-d46853a3b50c"
+      ],
+      "disposition": "template",
+      "section": "section-4cab2bb0ee73",
+      "reason": "同一主页面里的重复或嵌套结构，由整页画布和十二个章节代表"
+    },
+    {
+      "entries": [
+        "section-a9fdf56c3865"
+      ],
+      "disposition": "template",
+      "section": "section-4cab2bb0ee73",
+      "reason": "同一主页面里的重复或嵌套结构，由整页画布和十二个章节代表"
+    },
+    {
+      "entries": [
+        "section-eb1a934cf644"
+      ],
+      "disposition": "template",
+      "section": "section-4cab2bb0ee73",
+      "reason": "同一主页面里的重复或嵌套结构，由整页画布和十二个章节代表"
+    },
+    {
+      "entries": [
+        "section-e30e26a46ec2"
+      ],
+      "disposition": "template",
+      "section": "section-4cab2bb0ee73",
+      "reason": "同一主页面里的重复或嵌套结构，由整页画布和十二个章节代表"
+    },
+    {
+      "entries": [
+        "section-724300544739"
+      ],
+      "disposition": "template",
+      "section": "section-4cab2bb0ee73",
+      "reason": "同一主页面里的重复或嵌套结构，由整页画布和十二个章节代表"
+    },
+    {
+      "entries": [
+        "section-b95c2c588306"
+      ],
+      "disposition": "template",
+      "section": "section-4cab2bb0ee73",
+      "reason": "同一主页面里的重复或嵌套结构，由整页画布和十二个章节代表"
+    },
+    {
+      "entries": [
+        "section-b378af20b7d3"
+      ],
+      "disposition": "included",
+      "section": "section-b378af20b7d3",
+      "reason": "",
+      "witness": {
+        "file": "ref/activation.json",
+        "pointer": "/finance"
+      }
+    },
+    {
+      "entries": [
+        "section-523e72835a07"
+      ],
+      "disposition": "template",
+      "section": "section-4cab2bb0ee73",
+      "reason": "同一主页面里的重复或嵌套结构，由整页画布和十二个章节代表"
+    },
+    {
+      "entries": [
+        "section-59301c8f0840"
+      ],
+      "disposition": "template",
+      "section": "section-4cab2bb0ee73",
+      "reason": "同一主页面里的重复或嵌套结构，由整页画布和十二个章节代表"
+    },
+    {
+      "entries": [
+        "section-b2f543b2b1bd"
+      ],
+      "disposition": "template",
+      "section": "section-4cab2bb0ee73",
+      "reason": "同一主页面里的重复或嵌套结构，由整页画布和十二个章节代表"
+    },
+    {
+      "entries": [
+        "section-7c8fe844df23"
+      ],
+      "disposition": "template",
+      "section": "section-4cab2bb0ee73",
+      "reason": "同一主页面里的重复或嵌套结构，由整页画布和十二个章节代表"
+    },
+    {
+      "entries": [
+        "section-38d3b0e20f96"
+      ],
+      "disposition": "template",
+      "section": "section-4cab2bb0ee73",
+      "reason": "同一主页面里的重复或嵌套结构，由整页画布和十二个章节代表"
+    },
+    {
+      "entries": [
+        "section-8e36c79c3502"
+      ],
+      "disposition": "template",
+      "section": "section-4cab2bb0ee73",
+      "reason": "同一主页面里的重复或嵌套结构，由整页画布和十二个章节代表"
+    },
+    {
+      "entries": [
+        "section-b4acf4b8afe4"
+      ],
+      "disposition": "template",
+      "section": "section-4cab2bb0ee73",
+      "reason": "同一主页面里的重复或嵌套结构，由整页画布和十二个章节代表"
+    },
+    {
+      "entries": [
+        "section-3a8d1220ed39"
+      ],
+      "disposition": "template",
+      "section": "section-4cab2bb0ee73",
+      "reason": "同一主页面里的重复或嵌套结构，由整页画布和十二个章节代表"
+    },
+    {
+      "entries": [
+        "section-dc3634b2eaaf"
+      ],
+      "disposition": "template",
+      "section": "section-4cab2bb0ee73",
+      "reason": "同一主页面里的重复或嵌套结构，由整页画布和十二个章节代表"
+    },
+    {
+      "entries": [
+        "section-549b67130f5d"
+      ],
+      "disposition": "template",
+      "section": "section-4cab2bb0ee73",
+      "reason": "同一主页面里的重复或嵌套结构，由整页画布和十二个章节代表"
+    },
+    {
+      "entries": [
+        "section-7e9849a33366"
+      ],
+      "disposition": "template",
+      "section": "section-4cab2bb0ee73",
+      "reason": "同一主页面里的重复或嵌套结构，由整页画布和十二个章节代表"
+    },
+    {
+      "entries": [
+        "section-e274808c91b3"
+      ],
+      "disposition": "template",
+      "section": "section-4cab2bb0ee73",
+      "reason": "同一主页面里的重复或嵌套结构，由整页画布和十二个章节代表"
+    },
+    {
+      "entries": [
+        "section-d92c5f146814"
+      ],
+      "disposition": "included",
+      "section": "section-d92c5f146814",
+      "reason": "",
+      "witness": {
+        "file": "ref/activation.json",
+        "pointer": "/shipping"
+      }
+    },
+    {
+      "entries": [
+        "section-14656c4364f0"
+      ],
+      "disposition": "template",
+      "section": "section-4cab2bb0ee73",
+      "reason": "同一主页面里的重复或嵌套结构，由整页画布和十二个章节代表"
+    },
+    {
+      "entries": [
+        "section-27ebe50d58e9"
+      ],
+      "disposition": "template",
+      "section": "section-4cab2bb0ee73",
+      "reason": "同一主页面里的重复或嵌套结构，由整页画布和十二个章节代表"
+    },
+    {
+      "entries": [
+        "section-9c4777d9f924"
+      ],
+      "disposition": "template",
+      "section": "section-4cab2bb0ee73",
+      "reason": "同一主页面里的重复或嵌套结构，由整页画布和十二个章节代表"
+    },
+    {
+      "entries": [
+        "section-9738760dfa2e"
+      ],
+      "disposition": "template",
+      "section": "section-4cab2bb0ee73",
+      "reason": "同一主页面里的重复或嵌套结构，由整页画布和十二个章节代表"
+    },
+    {
+      "entries": [
+        "section-46b4833b5dac"
+      ],
+      "disposition": "template",
+      "section": "section-4cab2bb0ee73",
+      "reason": "同一主页面里的重复或嵌套结构，由整页画布和十二个章节代表"
+    },
+    {
+      "entries": [
+        "section-a0ba6f2af64d"
+      ],
+      "disposition": "template",
+      "section": "section-4cab2bb0ee73",
+      "reason": "同一主页面里的重复或嵌套结构，由整页画布和十二个章节代表"
+    },
+    {
+      "entries": [
+        "section-fc90b66e5df4"
+      ],
+      "disposition": "template",
+      "section": "section-4cab2bb0ee73",
+      "reason": "同一主页面里的重复或嵌套结构，由整页画布和十二个章节代表"
+    },
+    {
+      "entries": [
+        "section-8da4c81a7f8b"
+      ],
+      "disposition": "included",
+      "section": "section-8da4c81a7f8b",
+      "reason": "",
+      "witness": {
+        "file": "ref/activation.json",
+        "pointer": "/developer"
+      }
+    },
+    {
+      "entries": [
+        "section-f8b269d7a26f"
+      ],
+      "disposition": "template",
+      "section": "section-4cab2bb0ee73",
+      "reason": "同一主页面里的重复或嵌套结构，由整页画布和十二个章节代表"
+    },
+    {
+      "entries": [
+        "section-003ea79802d3"
+      ],
+      "disposition": "template",
+      "section": "section-4cab2bb0ee73",
+      "reason": "同一主页面里的重复或嵌套结构，由整页画布和十二个章节代表"
+    },
+    {
+      "entries": [
+        "section-9bb3dbfa29e8"
+      ],
+      "disposition": "template",
+      "section": "section-4cab2bb0ee73",
+      "reason": "同一主页面里的重复或嵌套结构，由整页画布和十二个章节代表"
+    },
+    {
+      "entries": [
+        "section-6c9ee28fa359"
+      ],
+      "disposition": "template",
+      "section": "section-4cab2bb0ee73",
+      "reason": "同一主页面里的重复或嵌套结构，由整页画布和十二个章节代表"
+    },
+    {
+      "entries": [
+        "section-fe9a62d8edc2"
+      ],
+      "disposition": "template",
+      "section": "section-4cab2bb0ee73",
+      "reason": "同一主页面里的重复或嵌套结构，由整页画布和十二个章节代表"
+    },
+    {
+      "entries": [
+        "section-e239f5da4a2d"
+      ],
+      "disposition": "template",
+      "section": "section-4cab2bb0ee73",
+      "reason": "同一主页面里的重复或嵌套结构，由整页画布和十二个章节代表"
+    },
+    {
+      "entries": [
+        "section-be9a9ed92412"
+      ],
+      "disposition": "template",
+      "section": "section-4cab2bb0ee73",
+      "reason": "同一主页面里的重复或嵌套结构，由整页画布和十二个章节代表"
+    },
+    {
+      "entries": [
+        "section-3991562bbd81"
+      ],
+      "disposition": "template",
+      "section": "section-4cab2bb0ee73",
+      "reason": "同一主页面里的重复或嵌套结构，由整页画布和十二个章节代表"
+    },
+    {
+      "entries": [
+        "section-3791213b9936"
+      ],
+      "disposition": "template",
+      "section": "section-4cab2bb0ee73",
+      "reason": "同一主页面里的重复或嵌套结构，由整页画布和十二个章节代表"
+    },
+    {
+      "entries": [
+        "section-19ab2844193c"
+      ],
+      "disposition": "template",
+      "section": "section-4cab2bb0ee73",
+      "reason": "同一主页面里的重复或嵌套结构，由整页画布和十二个章节代表"
+    },
+    {
+      "entries": [
+        "section-f8d202dfcd53"
+      ],
+      "disposition": "template",
+      "section": "section-4cab2bb0ee73",
+      "reason": "同一主页面里的重复或嵌套结构，由整页画布和十二个章节代表"
+    },
+    {
+      "entries": [
+        "section-225ba9b5ae81"
+      ],
+      "disposition": "template",
+      "section": "section-4cab2bb0ee73",
+      "reason": "同一主页面里的重复或嵌套结构，由整页画布和十二个章节代表"
+    },
+    {
+      "entries": [
+        "section-4e0742eff2b5"
+      ],
+      "disposition": "template",
+      "section": "section-4cab2bb0ee73",
+      "reason": "同一主页面里的重复或嵌套结构，由整页画布和十二个章节代表"
+    },
+    {
+      "entries": [
+        "section-6bec78c84a8f"
+      ],
+      "disposition": "template",
+      "section": "section-4cab2bb0ee73",
+      "reason": "同一主页面里的重复或嵌套结构，由整页画布和十二个章节代表"
+    },
+    {
+      "entries": [
+        "section-0394df397408"
+      ],
+      "disposition": "template",
+      "section": "section-4cab2bb0ee73",
+      "reason": "同一主页面里的重复或嵌套结构，由整页画布和十二个章节代表"
+    },
+    {
+      "entries": [
+        "section-3e088d60a146"
+      ],
+      "disposition": "template",
+      "section": "section-4cab2bb0ee73",
+      "reason": "同一主页面里的重复或嵌套结构，由整页画布和十二个章节代表"
+    },
+    {
+      "entries": [
+        "section-be6debb2bc38"
+      ],
+      "disposition": "template",
+      "section": "section-4cab2bb0ee73",
+      "reason": "同一主页面里的重复或嵌套结构，由整页画布和十二个章节代表"
+    },
+    {
+      "entries": [
+        "section-d3203073079f"
+      ],
+      "disposition": "template",
+      "section": "section-4cab2bb0ee73",
+      "reason": "同一主页面里的重复或嵌套结构，由整页画布和十二个章节代表"
+    },
+    {
+      "entries": [
+        "section-f73a8a005a4b"
+      ],
+      "disposition": "template",
+      "section": "section-4cab2bb0ee73",
+      "reason": "同一主页面里的重复或嵌套结构，由整页画布和十二个章节代表"
+    },
+    {
+      "entries": [
+        "section-fed40f1be63f"
+      ],
+      "disposition": "template",
+      "section": "section-4cab2bb0ee73",
+      "reason": "同一主页面里的重复或嵌套结构，由整页画布和十二个章节代表"
+    },
+    {
+      "entries": [
+        "section-13323459b903"
+      ],
+      "disposition": "template",
+      "section": "section-4cab2bb0ee73",
+      "reason": "同一主页面里的重复或嵌套结构，由整页画布和十二个章节代表"
+    },
+    {
+      "entries": [
+        "section-859d0948bac0"
+      ],
+      "disposition": "template",
+      "section": "section-4cab2bb0ee73",
+      "reason": "同一主页面里的重复或嵌套结构，由整页画布和十二个章节代表"
+    },
+    {
+      "entries": [
+        "section-331056524c2c"
+      ],
+      "disposition": "template",
+      "section": "section-4cab2bb0ee73",
+      "reason": "同一主页面里的重复或嵌套结构，由整页画布和十二个章节代表"
+    },
+    {
+      "entries": [
+        "section-db43f257a780"
+      ],
+      "disposition": "template",
+      "section": "section-4cab2bb0ee73",
+      "reason": "同一主页面里的重复或嵌套结构，由整页画布和十二个章节代表"
+    },
+    {
+      "entries": [
+        "section-2cb410436660"
+      ],
+      "disposition": "template",
+      "section": "section-4cab2bb0ee73",
+      "reason": "同一主页面里的重复或嵌套结构，由整页画布和十二个章节代表"
+    },
+    {
+      "entries": [
+        "section-660ad4b1b7a7"
+      ],
+      "disposition": "template",
+      "section": "section-4cab2bb0ee73",
+      "reason": "同一主页面里的重复或嵌套结构，由整页画布和十二个章节代表"
+    },
+    {
+      "entries": [
+        "section-c53d5396acfc"
+      ],
+      "disposition": "template",
+      "section": "section-4cab2bb0ee73",
+      "reason": "同一主页面里的重复或嵌套结构，由整页画布和十二个章节代表"
+    },
+    {
+      "entries": [
+        "section-38c2466ae142"
+      ],
+      "disposition": "template",
+      "section": "section-4cab2bb0ee73",
+      "reason": "同一主页面里的重复或嵌套结构，由整页画布和十二个章节代表"
+    },
+    {
+      "entries": [
+        "section-6adc3ad38403"
+      ],
+      "disposition": "template",
+      "section": "section-4cab2bb0ee73",
+      "reason": "同一主页面里的重复或嵌套结构，由整页画布和十二个章节代表"
+    },
+    {
+      "entries": [
+        "section-6e2e79947125"
+      ],
+      "disposition": "template",
+      "section": "section-4cab2bb0ee73",
+      "reason": "同一主页面里的重复或嵌套结构，由整页画布和十二个章节代表"
+    },
+    {
+      "entries": [
+        "section-51d04477987d"
+      ],
+      "disposition": "template",
+      "section": "section-4cab2bb0ee73",
+      "reason": "同一主页面里的重复或嵌套结构，由整页画布和十二个章节代表"
+    },
+    {
+      "entries": [
+        "section-a6de37719290"
+      ],
+      "disposition": "template",
+      "section": "section-4cab2bb0ee73",
+      "reason": "同一主页面里的重复或嵌套结构，由整页画布和十二个章节代表"
+    },
+    {
+      "entries": [
+        "section-fdbb1986500f"
+      ],
+      "disposition": "template",
+      "section": "section-4cab2bb0ee73",
+      "reason": "同一主页面里的重复或嵌套结构，由整页画布和十二个章节代表"
+    },
+    {
+      "entries": [
+        "section-61f5f75dad8a"
+      ],
+      "disposition": "template",
+      "section": "section-4cab2bb0ee73",
+      "reason": "同一主页面里的重复或嵌套结构，由整页画布和十二个章节代表"
+    },
+    {
+      "entries": [
+        "section-45c6c52e6dbf"
+      ],
+      "disposition": "template",
+      "section": "section-4cab2bb0ee73",
+      "reason": "同一主页面里的重复或嵌套结构，由整页画布和十二个章节代表"
+    },
+    {
+      "entries": [
+        "section-d5a46c95c6c2"
+      ],
+      "disposition": "template",
+      "section": "section-4cab2bb0ee73",
+      "reason": "同一主页面里的重复或嵌套结构，由整页画布和十二个章节代表"
+    },
+    {
+      "entries": [
+        "section-f76b5b07c23b"
+      ],
+      "disposition": "template",
+      "section": "section-4cab2bb0ee73",
+      "reason": "同一主页面里的重复或嵌套结构，由整页画布和十二个章节代表"
+    },
+    {
+      "entries": [
+        "section-732766246ec0"
+      ],
+      "disposition": "template",
+      "section": "section-4cab2bb0ee73",
+      "reason": "同一主页面里的重复或嵌套结构，由整页画布和十二个章节代表"
+    },
+    {
+      "entries": [
+        "section-dcf899858f9f"
+      ],
+      "disposition": "template",
+      "section": "section-4cab2bb0ee73",
+      "reason": "同一主页面里的重复或嵌套结构，由整页画布和十二个章节代表"
+    },
+    {
+      "entries": [
+        "section-eeb2006a35f9"
+      ],
+      "disposition": "template",
+      "section": "section-4cab2bb0ee73",
+      "reason": "同一主页面里的重复或嵌套结构，由整页画布和十二个章节代表"
+    },
+    {
+      "entries": [
+        "section-80018df6e46a"
+      ],
+      "disposition": "template",
+      "section": "section-4cab2bb0ee73",
+      "reason": "同一主页面里的重复或嵌套结构，由整页画布和十二个章节代表"
+    },
+    {
+      "entries": [
+        "section-ef1a2caecb79"
+      ],
+      "disposition": "template",
+      "section": "section-4cab2bb0ee73",
+      "reason": "同一主页面里的重复或嵌套结构，由整页画布和十二个章节代表"
+    },
+    {
+      "entries": [
+        "section-0afb76bea1ee"
+      ],
+      "disposition": "template",
+      "section": "section-4cab2bb0ee73",
+      "reason": "同一主页面里的重复或嵌套结构，由整页画布和十二个章节代表"
+    },
+    {
+      "entries": [
+        "section-dca54712e85d"
+      ],
+      "disposition": "template",
+      "section": "section-4cab2bb0ee73",
+      "reason": "同一主页面里的重复或嵌套结构，由整页画布和十二个章节代表"
+    },
+    {
+      "entries": [
+        "section-d7d77e9dd009"
+      ],
+      "disposition": "template",
+      "section": "section-4cab2bb0ee73",
+      "reason": "同一主页面里的重复或嵌套结构，由整页画布和十二个章节代表"
+    },
+    {
+      "entries": [
+        "section-159deca8e831"
+      ],
+      "disposition": "template",
+      "section": "section-4cab2bb0ee73",
+      "reason": "同一主页面里的重复或嵌套结构，由整页画布和十二个章节代表"
+    },
+    {
+      "entries": [
+        "section-53df3c4ce813"
+      ],
+      "disposition": "template",
+      "section": "section-4cab2bb0ee73",
+      "reason": "同一主页面里的重复或嵌套结构，由整页画布和十二个章节代表"
+    },
+    {
+      "entries": [
+        "section-7557fd6bb12c"
+      ],
+      "disposition": "template",
+      "section": "section-4cab2bb0ee73",
+      "reason": "同一主页面里的重复或嵌套结构，由整页画布和十二个章节代表"
+    },
+    {
+      "entries": [
+        "section-77d3a2ab04d7"
+      ],
+      "disposition": "template",
+      "section": "section-4cab2bb0ee73",
+      "reason": "同一主页面里的重复或嵌套结构，由整页画布和十二个章节代表"
+    },
+    {
+      "entries": [
+        "section-3b35e588e289"
+      ],
+      "disposition": "template",
+      "section": "section-4cab2bb0ee73",
+      "reason": "同一主页面里的重复或嵌套结构，由整页画布和十二个章节代表"
+    },
+    {
+      "entries": [
+        "section-52e7ff1a59ac"
+      ],
+      "disposition": "template",
+      "section": "section-4cab2bb0ee73",
+      "reason": "同一主页面里的重复或嵌套结构，由整页画布和十二个章节代表"
+    },
+    {
+      "entries": [
+        "section-8ad5a2649630"
+      ],
+      "disposition": "template",
+      "section": "section-4cab2bb0ee73",
+      "reason": "同一主页面里的重复或嵌套结构，由整页画布和十二个章节代表"
+    },
+    {
+      "entries": [
+        "section-06cda63d2dab"
+      ],
+      "disposition": "template",
+      "section": "section-4cab2bb0ee73",
+      "reason": "同一主页面里的重复或嵌套结构，由整页画布和十二个章节代表"
+    },
+    {
+      "entries": [
+        "section-c62219beded4"
+      ],
+      "disposition": "template",
+      "section": "section-4cab2bb0ee73",
+      "reason": "同一主页面里的重复或嵌套结构，由整页画布和十二个章节代表"
+    },
+    {
+      "entries": [
+        "section-43b53d00acef"
+      ],
+      "disposition": "template",
+      "section": "section-4cab2bb0ee73",
+      "reason": "同一主页面里的重复或嵌套结构，由整页画布和十二个章节代表"
+    },
+    {
+      "entries": [
+        "section-c550b7ac356d"
+      ],
+      "disposition": "template",
+      "section": "section-4cab2bb0ee73",
+      "reason": "同一主页面里的重复或嵌套结构，由整页画布和十二个章节代表"
+    },
+    {
+      "entries": [
+        "control-45f63f29865d"
+      ],
+      "disposition": "out-of-scope",
+      "section": "",
+      "reason": "本次只复刻 winter2026 这一页，站外链接和未展开控件不纳入"
+    },
+    {
+      "entries": [
+        "control-7c975e838523"
+      ],
+      "disposition": "out-of-scope",
+      "section": "",
+      "reason": "本次只复刻 winter2026 这一页，站外链接和未展开控件不纳入"
+    },
+    {
+      "entries": [
+        "control-2e08cce7d223"
+      ],
+      "disposition": "out-of-scope",
+      "section": "",
+      "reason": "本次只复刻 winter2026 这一页，站外链接和未展开控件不纳入"
+    },
+    {
+      "entries": [
+        "control-96f0b2959f7f"
+      ],
+      "disposition": "out-of-scope",
+      "section": "",
+      "reason": "本次只复刻 winter2026 这一页，站外链接和未展开控件不纳入"
+    },
+    {
+      "entries": [
+        "control-49cb5413600a"
+      ],
+      "disposition": "out-of-scope",
+      "section": "",
+      "reason": "本次只复刻 winter2026 这一页，站外链接和未展开控件不纳入"
+    },
+    {
+      "entries": [
+        "control-aad86a680a47"
+      ],
+      "disposition": "out-of-scope",
+      "section": "",
+      "reason": "本次只复刻 winter2026 这一页，站外链接和未展开控件不纳入"
+    },
+    {
+      "entries": [
+        "control-2bf37ff651a6"
+      ],
+      "disposition": "out-of-scope",
+      "section": "",
+      "reason": "本次只复刻 winter2026 这一页，站外链接和未展开控件不纳入"
+    },
+    {
+      "entries": [
+        "control-52f66ceeb5ab"
+      ],
+      "disposition": "out-of-scope",
+      "section": "",
+      "reason": "本次只复刻 winter2026 这一页，站外链接和未展开控件不纳入"
+    },
+    {
+      "entries": [
+        "control-3d5977213cf5"
+      ],
+      "disposition": "out-of-scope",
+      "section": "",
+      "reason": "本次只复刻 winter2026 这一页，站外链接和未展开控件不纳入"
+    },
+    {
+      "entries": [
+        "control-b2b5d7af9b1f"
+      ],
+      "disposition": "out-of-scope",
+      "section": "",
+      "reason": "本次只复刻 winter2026 这一页，站外链接和未展开控件不纳入"
+    },
+    {
+      "entries": [
+        "control-4abecd61d8fd"
+      ],
+      "disposition": "out-of-scope",
+      "section": "",
+      "reason": "本次只复刻 winter2026 这一页，站外链接和未展开控件不纳入"
+    },
+    {
+      "entries": [
+        "control-80b304907d40"
+      ],
+      "disposition": "out-of-scope",
+      "section": "",
+      "reason": "本次只复刻 winter2026 这一页，站外链接和未展开控件不纳入"
+    },
+    {
+      "entries": [
+        "control-e3263009584f"
+      ],
+      "disposition": "out-of-scope",
+      "section": "",
+      "reason": "本次只复刻 winter2026 这一页，站外链接和未展开控件不纳入"
+    },
+    {
+      "entries": [
+        "control-711499b64ce2"
+      ],
+      "disposition": "out-of-scope",
+      "section": "",
+      "reason": "本次只复刻 winter2026 这一页，站外链接和未展开控件不纳入"
+    },
+    {
+      "entries": [
+        "control-c3a41328bac4"
+      ],
+      "disposition": "out-of-scope",
+      "section": "",
+      "reason": "本次只复刻 winter2026 这一页，站外链接和未展开控件不纳入"
+    },
+    {
+      "entries": [
+        "control-37d2f0f58e0a"
+      ],
+      "disposition": "out-of-scope",
+      "section": "",
+      "reason": "本次只复刻 winter2026 这一页，站外链接和未展开控件不纳入"
+    },
+    {
+      "entries": [
+        "control-1e029719d7bb"
+      ],
+      "disposition": "out-of-scope",
+      "section": "",
+      "reason": "本次只复刻 winter2026 这一页，站外链接和未展开控件不纳入"
+    },
+    {
+      "entries": [
+        "control-3c5592159e06"
+      ],
+      "disposition": "out-of-scope",
+      "section": "",
+      "reason": "本次只复刻 winter2026 这一页，站外链接和未展开控件不纳入"
+    },
+    {
+      "entries": [
+        "control-866f2e6426a5"
+      ],
+      "disposition": "out-of-scope",
+      "section": "",
+      "reason": "本次只复刻 winter2026 这一页，站外链接和未展开控件不纳入"
+    },
+    {
+      "entries": [
+        "control-2cd76e864247"
+      ],
+      "disposition": "out-of-scope",
+      "section": "",
+      "reason": "本次只复刻 winter2026 这一页，站外链接和未展开控件不纳入"
+    },
+    {
+      "entries": [
+        "control-a42e12130e13"
+      ],
+      "disposition": "out-of-scope",
+      "section": "",
+      "reason": "本次只复刻 winter2026 这一页，站外链接和未展开控件不纳入"
+    },
+    {
+      "entries": [
+        "control-62602672e131"
+      ],
+      "disposition": "out-of-scope",
+      "section": "",
+      "reason": "本次只复刻 winter2026 这一页，站外链接和未展开控件不纳入"
+    },
+    {
+      "entries": [
+        "control-b14cdf0d42fa"
+      ],
+      "disposition": "out-of-scope",
+      "section": "",
+      "reason": "本次只复刻 winter2026 这一页，站外链接和未展开控件不纳入"
+    },
+    {
+      "entries": [
+        "control-799425927f98"
+      ],
+      "disposition": "out-of-scope",
+      "section": "",
+      "reason": "本次只复刻 winter2026 这一页，站外链接和未展开控件不纳入"
+    },
+    {
+      "entries": [
+        "control-46db2611c173"
+      ],
+      "disposition": "out-of-scope",
+      "section": "",
+      "reason": "本次只复刻 winter2026 这一页，站外链接和未展开控件不纳入"
+    },
+    {
+      "entries": [
+        "control-0ab7a3575774"
+      ],
+      "disposition": "out-of-scope",
+      "section": "",
+      "reason": "本次只复刻 winter2026 这一页，站外链接和未展开控件不纳入"
+    },
+    {
+      "entries": [
+        "control-84e3fb128009"
+      ],
+      "disposition": "out-of-scope",
+      "section": "",
+      "reason": "本次只复刻 winter2026 这一页，站外链接和未展开控件不纳入"
+    },
+    {
+      "entries": [
+        "control-3cffd01b98ef"
+      ],
+      "disposition": "out-of-scope",
+      "section": "",
+      "reason": "本次只复刻 winter2026 这一页，站外链接和未展开控件不纳入"
+    },
+    {
+      "entries": [
+        "control-e706206187b0"
+      ],
+      "disposition": "out-of-scope",
+      "section": "",
+      "reason": "本次只复刻 winter2026 这一页，站外链接和未展开控件不纳入"
+    },
+    {
+      "entries": [
+        "control-00b89be9ac16"
+      ],
+      "disposition": "out-of-scope",
+      "section": "",
+      "reason": "本次只复刻 winter2026 这一页，站外链接和未展开控件不纳入"
+    },
+    {
+      "entries": [
+        "control-ff59ecbb232f"
+      ],
+      "disposition": "out-of-scope",
+      "section": "",
+      "reason": "本次只复刻 winter2026 这一页，站外链接和未展开控件不纳入"
+    },
+    {
+      "entries": [
+        "control-6bc81f1c9bbf"
+      ],
+      "disposition": "out-of-scope",
+      "section": "",
+      "reason": "本次只复刻 winter2026 这一页，站外链接和未展开控件不纳入"
+    },
+    {
+      "entries": [
+        "control-89d730de48fa"
+      ],
+      "disposition": "out-of-scope",
+      "section": "",
+      "reason": "本次只复刻 winter2026 这一页，站外链接和未展开控件不纳入"
+    },
+    {
+      "entries": [
+        "control-d3edc8ca741a"
+      ],
+      "disposition": "out-of-scope",
+      "section": "",
+      "reason": "本次只复刻 winter2026 这一页，站外链接和未展开控件不纳入"
+    },
+    {
+      "entries": [
+        "control-348dcfa139ed"
+      ],
+      "disposition": "out-of-scope",
+      "section": "",
+      "reason": "本次只复刻 winter2026 这一页，站外链接和未展开控件不纳入"
+    },
+    {
+      "entries": [
+        "control-bcee37c9d021"
+      ],
+      "disposition": "out-of-scope",
+      "section": "",
+      "reason": "本次只复刻 winter2026 这一页，站外链接和未展开控件不纳入"
+    },
+    {
+      "entries": [
+        "control-6c8e02d3e8e3"
+      ],
+      "disposition": "out-of-scope",
+      "section": "",
+      "reason": "本次只复刻 winter2026 这一页，站外链接和未展开控件不纳入"
+    },
+    {
+      "entries": [
+        "control-39178cad86a3"
+      ],
+      "disposition": "out-of-scope",
+      "section": "",
+      "reason": "本次只复刻 winter2026 这一页，站外链接和未展开控件不纳入"
+    },
+    {
+      "entries": [
+        "control-4d2eb78fd080"
+      ],
+      "disposition": "out-of-scope",
+      "section": "",
+      "reason": "本次只复刻 winter2026 这一页，站外链接和未展开控件不纳入"
+    },
+    {
+      "entries": [
+        "control-370f8a8357cb"
+      ],
+      "disposition": "out-of-scope",
+      "section": "",
+      "reason": "本次只复刻 winter2026 这一页，站外链接和未展开控件不纳入"
+    },
+    {
+      "entries": [
+        "control-c7f7a07b7cbd"
+      ],
+      "disposition": "out-of-scope",
+      "section": "",
+      "reason": "本次只复刻 winter2026 这一页，站外链接和未展开控件不纳入"
+    },
+    {
+      "entries": [
+        "control-c611fbe7f520"
+      ],
+      "disposition": "out-of-scope",
+      "section": "",
+      "reason": "本次只复刻 winter2026 这一页，站外链接和未展开控件不纳入"
+    },
+    {
+      "entries": [
+        "control-264581b68dcf"
+      ],
+      "disposition": "out-of-scope",
+      "section": "",
+      "reason": "本次只复刻 winter2026 这一页，站外链接和未展开控件不纳入"
+    },
+    {
+      "entries": [
+        "control-f340d79f97b9"
+      ],
+      "disposition": "out-of-scope",
+      "section": "",
+      "reason": "本次只复刻 winter2026 这一页，站外链接和未展开控件不纳入"
+    },
+    {
+      "entries": [
+        "control-c409068a5acb"
+      ],
+      "disposition": "out-of-scope",
+      "section": "",
+      "reason": "本次只复刻 winter2026 这一页，站外链接和未展开控件不纳入"
+    },
+    {
+      "entries": [
+        "control-2b801cb2629e"
+      ],
+      "disposition": "out-of-scope",
+      "section": "",
+      "reason": "本次只复刻 winter2026 这一页，站外链接和未展开控件不纳入"
+    },
+    {
+      "entries": [
+        "control-1d36add3362d"
+      ],
+      "disposition": "out-of-scope",
+      "section": "",
+      "reason": "本次只复刻 winter2026 这一页，站外链接和未展开控件不纳入"
+    },
+    {
+      "entries": [
+        "control-81792233809e"
+      ],
+      "disposition": "out-of-scope",
+      "section": "",
+      "reason": "本次只复刻 winter2026 这一页，站外链接和未展开控件不纳入"
+    },
+    {
+      "entries": [
+        "control-ccae53af1a9c"
+      ],
+      "disposition": "out-of-scope",
+      "section": "",
+      "reason": "本次只复刻 winter2026 这一页，站外链接和未展开控件不纳入"
+    },
+    {
+      "entries": [
+        "control-8552eaf7a791"
+      ],
+      "disposition": "out-of-scope",
+      "section": "",
+      "reason": "本次只复刻 winter2026 这一页，站外链接和未展开控件不纳入"
+    },
+    {
+      "entries": [
+        "control-0e5c1db0fef8"
+      ],
+      "disposition": "out-of-scope",
+      "section": "",
+      "reason": "本次只复刻 winter2026 这一页，站外链接和未展开控件不纳入"
+    },
+    {
+      "entries": [
+        "control-33591f6fd45e"
+      ],
+      "disposition": "out-of-scope",
+      "section": "",
+      "reason": "本次只复刻 winter2026 这一页，站外链接和未展开控件不纳入"
+    },
+    {
+      "entries": [
+        "control-db74b93b81fd"
+      ],
+      "disposition": "out-of-scope",
+      "section": "",
+      "reason": "本次只复刻 winter2026 这一页，站外链接和未展开控件不纳入"
+    },
+    {
+      "entries": [
+        "control-940d3b27ac7a"
+      ],
+      "disposition": "out-of-scope",
+      "section": "",
+      "reason": "本次只复刻 winter2026 这一页，站外链接和未展开控件不纳入"
+    },
+    {
+      "entries": [
+        "control-5461e79bc25c"
+      ],
+      "disposition": "out-of-scope",
+      "section": "",
+      "reason": "本次只复刻 winter2026 这一页，站外链接和未展开控件不纳入"
+    },
+    {
+      "entries": [
+        "control-3c47298678ae"
+      ],
+      "disposition": "out-of-scope",
+      "section": "",
+      "reason": "本次只复刻 winter2026 这一页，站外链接和未展开控件不纳入"
+    },
+    {
+      "entries": [
+        "control-95b89ac26864"
+      ],
+      "disposition": "out-of-scope",
+      "section": "",
+      "reason": "本次只复刻 winter2026 这一页，站外链接和未展开控件不纳入"
+    },
+    {
+      "entries": [
+        "control-ecdc57122838"
+      ],
+      "disposition": "out-of-scope",
+      "section": "",
+      "reason": "本次只复刻 winter2026 这一页，站外链接和未展开控件不纳入"
+    },
+    {
+      "entries": [
+        "control-d0125f98fc0b"
+      ],
+      "disposition": "out-of-scope",
+      "section": "",
+      "reason": "本次只复刻 winter2026 这一页，站外链接和未展开控件不纳入"
+    },
+    {
+      "entries": [
+        "control-e57a0387c5c7"
+      ],
+      "disposition": "out-of-scope",
+      "section": "",
+      "reason": "本次只复刻 winter2026 这一页，站外链接和未展开控件不纳入"
+    },
+    {
+      "entries": [
+        "control-bb87dbeb204d"
+      ],
+      "disposition": "out-of-scope",
+      "section": "",
+      "reason": "本次只复刻 winter2026 这一页，站外链接和未展开控件不纳入"
+    },
+    {
+      "entries": [
+        "control-10c8d8e4932c"
+      ],
+      "disposition": "out-of-scope",
+      "section": "",
+      "reason": "本次只复刻 winter2026 这一页，站外链接和未展开控件不纳入"
+    },
+    {
+      "entries": [
+        "control-d9ae304c6320"
+      ],
+      "disposition": "out-of-scope",
+      "section": "",
+      "reason": "本次只复刻 winter2026 这一页，站外链接和未展开控件不纳入"
+    },
+    {
+      "entries": [
+        "control-7e19c4b4f9bf"
+      ],
+      "disposition": "out-of-scope",
+      "section": "",
+      "reason": "本次只复刻 winter2026 这一页，站外链接和未展开控件不纳入"
+    },
+    {
+      "entries": [
+        "control-402bde600681"
+      ],
+      "disposition": "out-of-scope",
+      "section": "",
+      "reason": "本次只复刻 winter2026 这一页，站外链接和未展开控件不纳入"
+    },
+    {
+      "entries": [
+        "control-6f4f038b1b92"
+      ],
+      "disposition": "out-of-scope",
+      "section": "",
+      "reason": "本次只复刻 winter2026 这一页，站外链接和未展开控件不纳入"
+    },
+    {
+      "entries": [
+        "control-3d4d5ef5703c"
+      ],
+      "disposition": "out-of-scope",
+      "section": "",
+      "reason": "本次只复刻 winter2026 这一页，站外链接和未展开控件不纳入"
+    },
+    {
+      "entries": [
+        "overlay-420549137bd2"
+      ],
+      "disposition": "out-of-scope",
+      "section": "",
+      "reason": "本次只复刻 winter2026 这一页，站外链接和未展开控件不纳入"
+    },
+    {
+      "entries": [
+        "overlay-ea39442aea61"
+      ],
+      "disposition": "out-of-scope",
+      "section": "",
+      "reason": "本次只复刻 winter2026 这一页，站外链接和未展开控件不纳入"
+    },
+    {
+      "entries": [
+        "overlay-adf28cb631dd"
+      ],
+      "disposition": "out-of-scope",
+      "section": "",
+      "reason": "本次只复刻 winter2026 这一页，站外链接和未展开控件不纳入"
+    },
+    {
+      "entries": [
+        "template-2d45bbb0ce96"
+      ],
+      "disposition": "template",
+      "section": "section-4cab2bb0ee73",
+      "reason": "同一主页面里的重复或嵌套结构，由整页画布和十二个章节代表"
+    },
+    {
+      "entries": [
+        "template-a1269ea49560"
+      ],
+      "disposition": "template",
+      "section": "section-4cab2bb0ee73",
+      "reason": "同一主页面里的重复或嵌套结构，由整页画布和十二个章节代表"
+    },
+    {
+      "entries": [
+        "template-db9f57023929"
+      ],
+      "disposition": "template",
+      "section": "section-4cab2bb0ee73",
+      "reason": "同一主页面里的重复或嵌套结构，由整页画布和十二个章节代表"
+    },
+    {
+      "entries": [
+        "template-6d90bed20bc4"
+      ],
+      "disposition": "template",
+      "section": "section-4cab2bb0ee73",
+      "reason": "同一主页面里的重复或嵌套结构，由整页画布和十二个章节代表"
+    },
+    {
+      "entries": [
+        "template-ab4df1744f2d"
+      ],
+      "disposition": "template",
+      "section": "section-4cab2bb0ee73",
+      "reason": "同一主页面里的重复或嵌套结构，由整页画布和十二个章节代表"
+    },
+    {
+      "entries": [
+        "template-37fef2c97593"
+      ],
+      "disposition": "template",
+      "section": "section-4cab2bb0ee73",
+      "reason": "同一主页面里的重复或嵌套结构，由整页画布和十二个章节代表"
+    },
+    {
+      "entries": [
+        "template-7a9ff448eecc"
+      ],
+      "disposition": "template",
+      "section": "section-4cab2bb0ee73",
+      "reason": "同一主页面里的重复或嵌套结构，由整页画布和十二个章节代表"
+    },
+    {
+      "entries": [
+        "section-adab5dff662a"
+      ],
+      "disposition": "template",
+      "section": "section-4cab2bb0ee73",
+      "reason": "同一主页面里的重复或嵌套结构，由整页画布和十二个章节代表"
+    },
+    {
+      "entries": [
+        "section-70aaf6fd142c"
+      ],
+      "disposition": "template",
+      "section": "section-4cab2bb0ee73",
+      "reason": "同一主页面里的重复或嵌套结构，由整页画布和十二个章节代表"
+    },
+    {
+      "entries": [
+        "section-d0839d3f0e18"
+      ],
+      "disposition": "template",
+      "section": "section-4cab2bb0ee73",
+      "reason": "同一主页面里的重复或嵌套结构，由整页画布和十二个章节代表"
+    },
+    {
+      "entries": [
+        "section-7e223f13e8ad"
+      ],
+      "disposition": "template",
+      "section": "section-4cab2bb0ee73",
+      "reason": "同一主页面里的重复或嵌套结构，由整页画布和十二个章节代表"
+    },
+    {
+      "entries": [
+        "section-f8890d23e11d"
+      ],
+      "disposition": "template",
+      "section": "section-4cab2bb0ee73",
+      "reason": "同一主页面里的重复或嵌套结构，由整页画布和十二个章节代表"
+    },
+    {
+      "entries": [
+        "control-f2a57ef02afa"
+      ],
+      "disposition": "out-of-scope",
+      "section": "",
+      "reason": "本次只复刻 winter2026 这一页，站外链接和未展开控件不纳入"
+    },
+    {
+      "entries": [
+        "control-dad7a6e7aefb"
+      ],
+      "disposition": "out-of-scope",
+      "section": "",
+      "reason": "本次只复刻 winter2026 这一页，站外链接和未展开控件不纳入"
+    },
+    {
+      "entries": [
+        "control-6e0cb9e0a9f3"
+      ],
+      "disposition": "out-of-scope",
+      "section": "",
+      "reason": "本次只复刻 winter2026 这一页，站外链接和未展开控件不纳入"
+    },
+    {
+      "entries": [
+        "control-3adeae6b5269"
+      ],
+      "disposition": "out-of-scope",
+      "section": "",
+      "reason": "本次只复刻 winter2026 这一页，站外链接和未展开控件不纳入"
+    },
+    {
+      "entries": [
+        "overlay-cf18ea695fff"
+      ],
+      "disposition": "out-of-scope",
+      "section": "",
+      "reason": "本次只复刻 winter2026 这一页，站外链接和未展开控件不纳入"
+    }
+  ],
+  "sections": [
+    {
+      "id": "section-4cab2bb0ee73",
+      "spec": "整页黑色画布、固定构造圆和十二个章节锚点",
+      "states": [
+        "hero-375",
+        "hero-768",
+        "hero-1440",
+        "circle-a",
+        "circle-b",
+        "circle-c"
+      ],
+      "samples": [
+        "ink",
+        "frame",
+        "pill",
+        "lines"
+      ],
+      "layout": {
+        "state": "hero-1440",
+        "file": "ref/layouts/original-shell.json"
+      },
+      "built": {
+        "verdict": "adapted",
+        "locator": "main",
+        "difference": "章节改成可滚动的文字条目，构造圆按实测半径重建，未复制原站绘画和视频",
+        "action": "保留章节顺序、开场标题和更新文案，线稿用 425/550/805 三圆",
+        "layout": {
+          "state": "hero-1440",
+          "file": "ref/layouts/built-main.json"
+        }
+      }
+    },
+    {
+      "id": "section-2ec4f5a3b711",
+      "spec": "sidekick 章节开场与该章实测更新条目",
+      "states": [
+        "open-sidekick"
+      ],
+      "samples": [
+        "surface-sidekick"
+      ],
+      "assetsAbsent": "本章更新是文字条目；构造圆属于整页叠层，不重复计为本章素材",
+      "layout": {
+        "state": "open-sidekick",
+        "file": "ref/layouts/original-sidekick.json"
+      },
+      "built": {
+        "verdict": "adapted",
+        "locator": "#sidekick",
+        "difference": "章节改成可滚动的文字条目，构造圆按实测半径重建，未复制原站绘画和视频",
+        "action": "保留章节顺序、开场标题和更新文案，线稿用 425/550/805 三圆",
+        "layout": {
+          "state": "open-sidekick",
+          "file": "ref/layouts/built-main.json"
+        }
+      }
+    },
+    {
+      "id": "section-2a03c201e14d",
+      "spec": "agentic 章节开场与该章实测更新条目",
+      "states": [
+        "open-agentic"
+      ],
+      "samples": [
+        "surface-agentic"
+      ],
+      "assetsAbsent": "本章更新是文字条目；构造圆属于整页叠层，不重复计为本章素材",
+      "layout": {
+        "state": "open-agentic",
+        "file": "ref/layouts/original-agentic.json"
+      },
+      "built": {
+        "verdict": "adapted",
+        "locator": "#agentic",
+        "difference": "章节改成可滚动的文字条目，构造圆按实测半径重建，未复制原站绘画和视频",
+        "action": "保留章节顺序、开场标题和更新文案，线稿用 425/550/805 三圆",
+        "layout": {
+          "state": "open-agentic",
+          "file": "ref/layouts/built-main.json"
+        }
+      }
+    },
+    {
+      "id": "section-f68ee7a8ca60",
+      "spec": "online 章节开场与该章实测更新条目",
+      "states": [
+        "open-online"
+      ],
+      "samples": [
+        "surface-online"
+      ],
+      "assetsAbsent": "本章更新是文字条目；构造圆属于整页叠层，不重复计为本章素材",
+      "layout": {
+        "state": "open-online",
+        "file": "ref/layouts/original-online.json"
+      },
+      "built": {
+        "verdict": "adapted",
+        "locator": "#online",
+        "difference": "章节改成可滚动的文字条目，构造圆按实测半径重建，未复制原站绘画和视频",
+        "action": "保留章节顺序、开场标题和更新文案，线稿用 425/550/805 三圆",
+        "layout": {
+          "state": "open-online",
+          "file": "ref/layouts/built-main.json"
+        }
+      }
+    },
+    {
+      "id": "section-8ccdb0fc4690",
+      "spec": "retail 章节开场与该章实测更新条目",
+      "states": [
+        "open-retail"
+      ],
+      "samples": [
+        "surface-retail"
+      ],
+      "assetsAbsent": "本章更新是文字条目；构造圆属于整页叠层，不重复计为本章素材",
+      "layout": {
+        "state": "open-retail",
+        "file": "ref/layouts/original-retail.json"
+      },
+      "built": {
+        "verdict": "adapted",
+        "locator": "#retail",
+        "difference": "章节改成可滚动的文字条目，构造圆按实测半径重建，未复制原站绘画和视频",
+        "action": "保留章节顺序、开场标题和更新文案，线稿用 425/550/805 三圆",
+        "layout": {
+          "state": "open-retail",
+          "file": "ref/layouts/built-main.json"
+        }
+      }
+    },
+    {
+      "id": "section-37c431dba4d9",
+      "spec": "marketing 章节开场与该章实测更新条目",
+      "states": [
+        "open-marketing"
+      ],
+      "samples": [
+        "surface-marketing"
+      ],
+      "assetsAbsent": "本章更新是文字条目；构造圆属于整页叠层，不重复计为本章素材",
+      "layout": {
+        "state": "open-marketing",
+        "file": "ref/layouts/original-marketing.json"
+      },
+      "built": {
+        "verdict": "adapted",
+        "locator": "#marketing",
+        "difference": "章节改成可滚动的文字条目，构造圆按实测半径重建，未复制原站绘画和视频",
+        "action": "保留章节顺序、开场标题和更新文案，线稿用 425/550/805 三圆",
+        "layout": {
+          "state": "open-marketing",
+          "file": "ref/layouts/built-main.json"
+        }
+      }
+    },
+    {
+      "id": "section-e88cc271aebe",
+      "spec": "checkout 章节开场与该章实测更新条目",
+      "states": [
+        "open-checkout"
+      ],
+      "samples": [
+        "surface-checkout"
+      ],
+      "assetsAbsent": "本章更新是文字条目；构造圆属于整页叠层，不重复计为本章素材",
+      "layout": {
+        "state": "open-checkout",
+        "file": "ref/layouts/original-checkout.json"
+      },
+      "built": {
+        "verdict": "adapted",
+        "locator": "#checkout",
+        "difference": "章节改成可滚动的文字条目，构造圆按实测半径重建，未复制原站绘画和视频",
+        "action": "保留章节顺序、开场标题和更新文案，线稿用 425/550/805 三圆",
+        "layout": {
+          "state": "open-checkout",
+          "file": "ref/layouts/built-main.json"
+        }
+      }
+    },
+    {
+      "id": "section-2ea95487a240",
+      "spec": "operations 章节开场与该章实测更新条目",
+      "states": [
+        "open-operations"
+      ],
+      "samples": [
+        "surface-operations"
+      ],
+      "assetsAbsent": "本章更新是文字条目；构造圆属于整页叠层，不重复计为本章素材",
+      "layout": {
+        "state": "open-operations",
+        "file": "ref/layouts/original-operations.json"
+      },
+      "built": {
+        "verdict": "adapted",
+        "locator": "#operations",
+        "difference": "章节改成可滚动的文字条目，构造圆按实测半径重建，未复制原站绘画和视频",
+        "action": "保留章节顺序、开场标题和更新文案，线稿用 425/550/805 三圆",
+        "layout": {
+          "state": "open-operations",
+          "file": "ref/layouts/built-main.json"
+        }
+      }
+    },
+    {
+      "id": "section-cf71b43d509f",
+      "spec": "shop-app 章节开场与该章实测更新条目",
+      "states": [
+        "open-shop-app"
+      ],
+      "samples": [
+        "surface-shop-app"
+      ],
+      "assetsAbsent": "本章更新是文字条目；构造圆属于整页叠层，不重复计为本章素材",
+      "layout": {
+        "state": "open-shop-app",
+        "file": "ref/layouts/original-shop-app.json"
+      },
+      "built": {
+        "verdict": "adapted",
+        "locator": "#shop-app",
+        "difference": "章节改成可滚动的文字条目，构造圆按实测半径重建，未复制原站绘画和视频",
+        "action": "保留章节顺序、开场标题和更新文案，线稿用 425/550/805 三圆",
+        "layout": {
+          "state": "open-shop-app",
+          "file": "ref/layouts/built-main.json"
+        }
+      }
+    },
+    {
+      "id": "section-e3212e71815c",
+      "spec": "b2b 章节开场与该章实测更新条目",
+      "states": [
+        "open-b2b"
+      ],
+      "samples": [
+        "surface-b2b"
+      ],
+      "assetsAbsent": "本章更新是文字条目；构造圆属于整页叠层，不重复计为本章素材",
+      "layout": {
+        "state": "open-b2b",
+        "file": "ref/layouts/original-b2b.json"
+      },
+      "built": {
+        "verdict": "adapted",
+        "locator": "#b2b",
+        "difference": "章节改成可滚动的文字条目，构造圆按实测半径重建，未复制原站绘画和视频",
+        "action": "保留章节顺序、开场标题和更新文案，线稿用 425/550/805 三圆",
+        "layout": {
+          "state": "open-b2b",
+          "file": "ref/layouts/built-main.json"
+        }
+      }
+    },
+    {
+      "id": "section-b378af20b7d3",
+      "spec": "finance 章节开场与该章实测更新条目",
+      "states": [
+        "open-finance"
+      ],
+      "samples": [
+        "surface-finance"
+      ],
+      "assetsAbsent": "本章更新是文字条目；构造圆属于整页叠层，不重复计为本章素材",
+      "layout": {
+        "state": "open-finance",
+        "file": "ref/layouts/original-finance.json"
+      },
+      "built": {
+        "verdict": "adapted",
+        "locator": "#finance",
+        "difference": "章节改成可滚动的文字条目，构造圆按实测半径重建，未复制原站绘画和视频",
+        "action": "保留章节顺序、开场标题和更新文案，线稿用 425/550/805 三圆",
+        "layout": {
+          "state": "open-finance",
+          "file": "ref/layouts/built-main.json"
+        }
+      }
+    },
+    {
+      "id": "section-d92c5f146814",
+      "spec": "shipping 章节开场与该章实测更新条目",
+      "states": [
+        "open-shipping"
+      ],
+      "samples": [
+        "surface-shipping"
+      ],
+      "assetsAbsent": "本章更新是文字条目；构造圆属于整页叠层，不重复计为本章素材",
+      "layout": {
+        "state": "open-shipping",
+        "file": "ref/layouts/original-shipping.json"
+      },
+      "built": {
+        "verdict": "adapted",
+        "locator": "#shipping",
+        "difference": "章节改成可滚动的文字条目，构造圆按实测半径重建，未复制原站绘画和视频",
+        "action": "保留章节顺序、开场标题和更新文案，线稿用 425/550/805 三圆",
+        "layout": {
+          "state": "open-shipping",
+          "file": "ref/layouts/built-main.json"
+        }
+      }
+    },
+    {
+      "id": "section-8da4c81a7f8b",
+      "spec": "developer 章节开场与该章实测更新条目",
+      "states": [
+        "open-developer"
+      ],
+      "samples": [
+        "surface-developer"
+      ],
+      "assetsAbsent": "本章更新是文字条目；构造圆属于整页叠层，不重复计为本章素材",
+      "layout": {
+        "state": "open-developer",
+        "file": "ref/layouts/original-developer.json"
+      },
+      "built": {
+        "verdict": "adapted",
+        "locator": "#developer",
+        "difference": "章节改成可滚动的文字条目，构造圆按实测半径重建，未复制原站绘画和视频",
+        "action": "保留章节顺序、开场标题和更新文案，线稿用 425/550/805 三圆",
+        "layout": {
+          "state": "open-developer",
+          "file": "ref/layouts/built-main.json"
+        }
+      }
+    }
+  ],
+  "categories": [
+    {
+      "id": "load",
+      "scope": "*",
+      "status": "已确认无此效果",
+      "basis": "ref/input-notes.json",
+      "observation": "除构造圆描边外，加载没有第二套转场"
+    },
+    {
+      "id": "scroll",
+      "scope": "*",
+      "status": "已验证",
+      "basis": "ref/motion-original.json",
+      "observation": "三道构造圆按 425、550、805 在 1800ms 内描出，并在滚动时保持固定叠层"
+    },
+    {
+      "id": "hover",
+      "scope": "*",
+      "status": "已确认无此效果",
+      "basis": "ref/input-notes.json",
+      "observation": "按钮和链接没有上浮"
+    },
+    {
+      "id": "pointer",
+      "scope": "*",
+      "status": "已确认无此效果",
+      "basis": "ref/input-notes.json",
+      "observation": "主场景不靠拖拽"
+    },
+    {
+      "id": "component",
+      "scope": "*",
+      "status": "已确认无此效果",
+      "basis": "ref/input-notes.json",
+      "observation": "Editions 是普通菜单，不构成核心动效"
+    },
+    {
+      "id": "navigation",
+      "scope": "*",
+      "status": "已确认无此效果",
+      "basis": "ref/input-notes.json",
+      "observation": "章节锚点是页内跳转，没有额外转场"
+    }
+  ],
+  "core_motion": {
+    "status": "required",
+    "reason": "首屏可辨识的是三道固定构造圆，半径实测为 425、550、805",
+    "basis": "ref/motion-original.json",
+    "effects": [
+      {
+        "id": "circle-draw",
+        "behavior": "circle-draw",
+        "assets": [
+          "lines"
+        ],
+        "probe": "circles"
+      }
+    ]
+  },
+  "behaviors": [
+    {
+      "id": "circle-draw",
+      "section": "section-4cab2bb0ee73",
+      "category": "scroll",
+      "status": "已验证",
+      "prototype": true,
+      "sequence": "circle-draw",
+      "mechanism": "css-scroll",
+      "target": "#davinci circle",
+      "trigger": "进入首屏后 1800ms 内按半径顺序描边",
+      "precondition": "1440×900，减少动态关闭时直接画完",
+      "states": {
+        "initial": "r=425",
+        "transition": "r=550",
+        "end": "r=805"
+      },
+      "timing": {
+        "duration": "1800ms",
+        "delay": "0ms",
+        "easing": "linear"
+      },
+      "response": {
+        "exit": "停在完整线稿",
+        "reverse": "可倒回第一圆",
+        "repeat": "不循环",
+        "responsive": "半径属性在三档宽度保持"
+      },
+      "assertions": [
+        {
+          "property": "radius-mid",
+          "grade": "measured",
+          "tolerance": 0,
+          "source": {
+            "file": "ref/motion-original.json",
+            "pointer": "/radii/1"
+          },
+          "built": {
+            "file": "ref/motion-built.json",
+            "pointer": "/radii/1"
+          }
+        }
+      ],
+      "built": {
+        "verdict": "match",
+        "difference": "三道圆半径与时长一致",
+        "action": "用实测半径重建描边"
+      }
+    }
+  ]
+}

@@ -1,0 +1,1450 @@
+[
+  {
+    "event": "request",
+    "type": "document",
+    "method": "GET",
+    "url": "https://www.shopify.com/editions/winter2026"
+  },
+  {
+    "event": "response",
+    "url": "https://www.shopify.com/editions/winter2026",
+    "type": "document",
+    "status": 200
+  },
+  {
+    "event": "request",
+    "type": "stylesheet",
+    "method": "GET",
+    "url": "https://cdn.shopify.com/oxygen-v2/47215/49013/102837/5278541/assets/tailwind-G-N6aznT.css"
+  },
+  {
+    "event": "request",
+    "type": "font",
+    "method": "GET",
+    "url": "https://cdn.shopify.com/b/shopify-brochure2-assets/3ee238256136fcfdfca35decbd44d0d4.woff2"
+  },
+  {
+    "event": "request",
+    "type": "font",
+    "method": "GET",
+    "url": "https://cdn.shopify.com/b/shopify-brochure2-assets/49a57a6e59f6a50f0627418abeb58fec.woff2"
+  },
+  {
+    "event": "request",
+    "type": "font",
+    "method": "GET",
+    "url": "https://cdn.shopify.com/b/shopify-brochure2-assets/389d4f8566b3b9cbe083b682c7fabf06.woff2"
+  },
+  {
+    "event": "request",
+    "type": "stylesheet",
+    "method": "GET",
+    "url": "https://cdn.shopify.com/oxygen-v2/47215/49013/102837/5278541/assets/fonts-latin-CzfLCQn_.css"
+  },
+  {
+    "event": "request",
+    "type": "image",
+    "method": "GET",
+    "url": "https://cdn.shopify.com/s/files/1/0951/3130/4218/files/Line_Grid.svg?v=1761231862"
+  },
+  {
+    "event": "request",
+    "type": "script",
+    "method": "GET",
+    "url": "https://cdn.shopify.com/oxygen-v2/47215/49013/102837/5278541/assets/manifest-bd556402.js"
+  },
+  {
+    "event": "request",
+    "type": "script",
+    "method": "GET",
+    "url": "https://cdn.shopify.com/oxygen-v2/47215/49013/102837/5278541/assets/entry.client-CXIPWjPz.js"
+  },
+  {
+    "event": "request",
+    "type": "script",
+    "method": "GET",
+    "url": "https://cdn.shopify.com/oxygen-v2/47215/49013/102837/5278541/assets/components-BdJai906.js"
+  },
+  {
+    "event": "request",
+    "type": "script",
+    "method": "GET",
+    "url": "https://cdn.shopify.com/oxygen-v2/47215/49013/102837/5278541/assets/rive-DN8nxF7J.js"
+  },
+  {
+    "event": "request",
+    "type": "script",
+    "method": "GET",
+    "url": "https://cdn.shopify.com/oxygen-v2/47215/49013/102837/5278541/assets/constants-D7tmVya4.js"
+  },
+  {
+    "event": "request",
+    "type": "script",
+    "method": "GET",
+    "url": "https://cdn.shopify.com/oxygen-v2/47215/49013/102837/5278541/assets/index-jX1gw6Nb.js"
+  },
+  {
+    "event": "request",
+    "type": "script",
+    "method": "GET",
+    "url": "https://cdn.shopify.com/oxygen-v2/47215/49013/102837/5278541/assets/useLogError-CLB4Qkrs.js"
+  },
+  {
+    "event": "request",
+    "type": "script",
+    "method": "GET",
+    "url": "https://cdn.shopify.com/oxygen-v2/47215/49013/102837/5278541/assets/root-D0Ojtxht.js"
+  },
+  {
+    "event": "request",
+    "type": "script",
+    "method": "GET",
+    "url": "https://cdn.shopify.com/oxygen-v2/47215/49013/102837/5278541/assets/(_locale).editions.winter2026-Df127GMX.js"
+  },
+  {
+    "event": "request",
+    "type": "script",
+    "method": "GET",
+    "url": "https://cdn.shopify.com/oxygen-v2/47215/49013/102837/5278541/assets/Button-C54FoTOs.js"
+  },
+  {
+    "event": "request",
+    "type": "script",
+    "method": "GET",
+    "url": "https://cdn.shopify.com/oxygen-v2/47215/49013/102837/5278541/assets/meta-CwiYJk4F.js"
+  },
+  {
+    "event": "request",
+    "type": "script",
+    "method": "GET",
+    "url": "https://cdn.shopify.com/oxygen-v2/47215/49013/102837/5278541/assets/(_locale).editions.winter2026-B9cmXfjM.js"
+  },
+  {
+    "event": "response",
+    "url": "https://cdn.shopify.com/oxygen-v2/47215/49013/102837/5278541/assets/tailwind-G-N6aznT.css",
+    "type": "stylesheet",
+    "status": 200,
+    "cssFile": "css/78ba0d405788.css"
+  },
+  {
+    "event": "response",
+    "url": "https://cdn.shopify.com/s/files/1/0951/3130/4218/files/Line_Grid.svg?v=1761231862",
+    "type": "image",
+    "status": 200
+  },
+  {
+    "event": "response",
+    "url": "https://cdn.shopify.com/oxygen-v2/47215/49013/102837/5278541/assets/fonts-latin-CzfLCQn_.css",
+    "type": "stylesheet",
+    "status": 200,
+    "cssFile": "css/25e975a8a5e9.css"
+  },
+  {
+    "event": "request",
+    "type": "image",
+    "method": "GET",
+    "url": "https://cdn.shopify.com/s/files/1/0842/2601/5254/files/global-16-shrevon-down.svg?v=1715720958"
+  },
+  {
+    "event": "request",
+    "type": "image",
+    "method": "GET",
+    "url": "https://cdn.shopify.com/s/files/1/0842/2601/5254/files/global-16-arrow-diagonal.svg?v=1715720958"
+  },
+  {
+    "event": "request",
+    "type": "image",
+    "method": "GET",
+    "url": "https://cdn.shopify.com/s/files/1/0842/2601/5254/files/global-16-search.svg?v=1715720958"
+  },
+  {
+    "event": "request",
+    "type": "font",
+    "method": "GET",
+    "url": "https://cdn.shopify.com/s/files/1/0711/3431/4719/files/5949cd393a8375a896fd0a9b74307666.woff2?v=1738959228"
+  },
+  {
+    "event": "request",
+    "type": "image",
+    "method": "GET",
+    "url": "https://cdn.shopify.com/b/shopify-brochure2-assets/6d65c49783ba5b195dff711092e418c3.png"
+  },
+  {
+    "event": "request",
+    "type": "image",
+    "method": "GET",
+    "url": "https://cdn.shopify.com/s/files/1/0647/5176/3550/files/fav-180.png?v=1780498479"
+  },
+  {
+    "event": "request",
+    "type": "image",
+    "method": "GET",
+    "url": "https://cdn.shopify.com/s/files/1/0951/3130/4218/files/favicon_256.png?v=1760634627"
+  },
+  {
+    "event": "request",
+    "type": "image",
+    "method": "GET",
+    "url": "https://cdn.shopify.com/s/files/1/0921/8919/6588/files/Summer2025.svg?v=1760667315"
+  },
+  {
+    "event": "request",
+    "type": "image",
+    "method": "GET",
+    "url": "https://cdn.shopify.com/s/files/1/0951/3130/4218/files/preview_images/620a0d8735da4d97b040b1cd98693898.thumbnail.0000000000.jpg?v=1765339098&width=500&crop=center"
+  },
+  {
+    "event": "request",
+    "type": "image",
+    "method": "GET",
+    "url": "https://cdn.shopify.com/s/files/1/0951/3130/4218/files/compressed-pulseDesktopPoster-desktop.webp?v=1765345989&width=600&height=312&crop=center"
+  },
+  {
+    "event": "response",
+    "url": "https://cdn.shopify.com/b/shopify-brochure2-assets/3ee238256136fcfdfca35decbd44d0d4.woff2",
+    "type": "font",
+    "status": 200
+  },
+  {
+    "event": "response",
+    "url": "https://cdn.shopify.com/b/shopify-brochure2-assets/389d4f8566b3b9cbe083b682c7fabf06.woff2",
+    "type": "font",
+    "status": 200
+  },
+  {
+    "event": "response",
+    "url": "https://cdn.shopify.com/b/shopify-brochure2-assets/49a57a6e59f6a50f0627418abeb58fec.woff2",
+    "type": "font",
+    "status": 200
+  },
+  {
+    "event": "response",
+    "url": "https://cdn.shopify.com/oxygen-v2/47215/49013/102837/5278541/assets/manifest-bd556402.js",
+    "type": "script",
+    "status": 200
+  },
+  {
+    "event": "response",
+    "url": "https://cdn.shopify.com/oxygen-v2/47215/49013/102837/5278541/assets/entry.client-CXIPWjPz.js",
+    "type": "script",
+    "status": 200
+  },
+  {
+    "event": "response",
+    "url": "https://cdn.shopify.com/oxygen-v2/47215/49013/102837/5278541/assets/root-D0Ojtxht.js",
+    "type": "script",
+    "status": 200
+  },
+  {
+    "event": "response",
+    "url": "https://cdn.shopify.com/oxygen-v2/47215/49013/102837/5278541/assets/(_locale).editions.winter2026-B9cmXfjM.js",
+    "type": "script",
+    "status": 200
+  },
+  {
+    "event": "response",
+    "url": "https://cdn.shopify.com/oxygen-v2/47215/49013/102837/5278541/assets/useLogError-CLB4Qkrs.js",
+    "type": "script",
+    "status": 200
+  },
+  {
+    "event": "response",
+    "url": "https://cdn.shopify.com/oxygen-v2/47215/49013/102837/5278541/assets/index-jX1gw6Nb.js",
+    "type": "script",
+    "status": 200
+  },
+  {
+    "event": "response",
+    "url": "https://cdn.shopify.com/oxygen-v2/47215/49013/102837/5278541/assets/meta-CwiYJk4F.js",
+    "type": "script",
+    "status": 200
+  },
+  {
+    "event": "response",
+    "url": "https://cdn.shopify.com/oxygen-v2/47215/49013/102837/5278541/assets/Button-C54FoTOs.js",
+    "type": "script",
+    "status": 200
+  },
+  {
+    "event": "response",
+    "url": "https://cdn.shopify.com/oxygen-v2/47215/49013/102837/5278541/assets/rive-DN8nxF7J.js",
+    "type": "script",
+    "status": 200
+  },
+  {
+    "event": "response",
+    "url": "https://cdn.shopify.com/oxygen-v2/47215/49013/102837/5278541/assets/constants-D7tmVya4.js",
+    "type": "script",
+    "status": 200
+  },
+  {
+    "event": "response",
+    "url": "https://cdn.shopify.com/oxygen-v2/47215/49013/102837/5278541/assets/(_locale).editions.winter2026-Df127GMX.js",
+    "type": "script",
+    "status": 200
+  },
+  {
+    "event": "response",
+    "url": "https://cdn.shopify.com/oxygen-v2/47215/49013/102837/5278541/assets/components-BdJai906.js",
+    "type": "script",
+    "status": 200
+  },
+  {
+    "event": "response",
+    "url": "https://cdn.shopify.com/s/files/1/0842/2601/5254/files/global-16-shrevon-down.svg?v=1715720958",
+    "type": "image",
+    "status": 200
+  },
+  {
+    "event": "response",
+    "url": "https://cdn.shopify.com/s/files/1/0842/2601/5254/files/global-16-search.svg?v=1715720958",
+    "type": "image",
+    "status": 200
+  },
+  {
+    "event": "response",
+    "url": "https://cdn.shopify.com/s/files/1/0842/2601/5254/files/global-16-arrow-diagonal.svg?v=1715720958",
+    "type": "image",
+    "status": 200
+  },
+  {
+    "event": "response",
+    "url": "https://cdn.shopify.com/s/files/1/0711/3431/4719/files/5949cd393a8375a896fd0a9b74307666.woff2?v=1738959228",
+    "type": "font",
+    "status": 200
+  },
+  {
+    "event": "response",
+    "url": "https://cdn.shopify.com/b/shopify-brochure2-assets/6d65c49783ba5b195dff711092e418c3.png",
+    "type": "image",
+    "status": 200
+  },
+  {
+    "event": "response",
+    "url": "https://cdn.shopify.com/s/files/1/0647/5176/3550/files/fav-180.png?v=1780498479",
+    "type": "image",
+    "status": 200
+  },
+  {
+    "event": "response",
+    "url": "https://cdn.shopify.com/s/files/1/0921/8919/6588/files/Summer2025.svg?v=1760667315",
+    "type": "image",
+    "status": 200
+  },
+  {
+    "event": "response",
+    "url": "https://cdn.shopify.com/s/files/1/0951/3130/4218/files/compressed-pulseDesktopPoster-desktop.webp?v=1765345989&width=600&height=312&crop=center",
+    "type": "image",
+    "status": 200
+  },
+  {
+    "event": "response",
+    "url": "https://cdn.shopify.com/s/files/1/0951/3130/4218/files/preview_images/620a0d8735da4d97b040b1cd98693898.thumbnail.0000000000.jpg?v=1765339098&width=500&crop=center",
+    "type": "image",
+    "status": 200
+  },
+  {
+    "event": "response",
+    "url": "https://cdn.shopify.com/s/files/1/0951/3130/4218/files/favicon_256.png?v=1760634627",
+    "type": "image",
+    "status": 200
+  },
+  {
+    "event": "request",
+    "type": "fetch",
+    "method": "GET",
+    "url": "https://www.shopify.com/services/auth/session"
+  },
+  {
+    "event": "request",
+    "type": "fetch",
+    "method": "POST",
+    "url": "https://www.shopify.com/.well-known/dux?v2"
+  },
+  {
+    "event": "blocked",
+    "url": "https://www.shopify.com/.well-known/dux?v2",
+    "method": "POST",
+    "reason": "read-only guard"
+  },
+  {
+    "event": "request",
+    "type": "script",
+    "method": "GET",
+    "url": "https://cdn.shopify.com/oxygen-v2/47215/49013/102837/5278541/assets/detect-gpu.esm-rYSyepAo.js"
+  },
+  {
+    "event": "failed",
+    "type": "fetch",
+    "url": "https://www.shopify.com/.well-known/dux?v2",
+    "error": "net::ERR_BLOCKED_BY_CLIENT.Inspector"
+  },
+  {
+    "event": "request",
+    "type": "ping",
+    "method": "POST",
+    "url": "https://www.shopify.com/.well-known/dux?v2"
+  },
+  {
+    "event": "blocked",
+    "url": "https://www.shopify.com/.well-known/dux?v2",
+    "method": "POST",
+    "reason": "read-only guard"
+  },
+  {
+    "event": "request",
+    "type": "script",
+    "method": "GET",
+    "url": "https://cdn.shopify.com/oxygen-v2/47215/49013/102837/5278541/assets/ActiveConsentCompact-Z2BWK77P-BskcgHl5.js"
+  },
+  {
+    "event": "response",
+    "url": "https://cdn.shopify.com/oxygen-v2/47215/49013/102837/5278541/assets/detect-gpu.esm-rYSyepAo.js",
+    "type": "script",
+    "status": 200
+  },
+  {
+    "event": "failed",
+    "type": "ping",
+    "url": "https://www.shopify.com/.well-known/dux?v2",
+    "error": "net::ERR_BLOCKED_BY_CLIENT.Inspector"
+  },
+  {
+    "event": "response",
+    "url": "https://www.shopify.com/services/auth/session",
+    "type": "fetch",
+    "status": 200
+  },
+  {
+    "event": "request",
+    "type": "script",
+    "method": "GET",
+    "url": "https://www.googletagmanager.com/gtm.js?id=GTM-KW6FGBL7&dl=dataLayer"
+  },
+  {
+    "event": "request",
+    "type": "script",
+    "method": "GET",
+    "url": "https://cdn.shopify.com/oxygen-v2/47215/49013/102837/5278541/assets/GlobalNavigationContainer-CM3MXcTT.js"
+  },
+  {
+    "event": "response",
+    "url": "https://cdn.shopify.com/oxygen-v2/47215/49013/102837/5278541/assets/ActiveConsentCompact-Z2BWK77P-BskcgHl5.js",
+    "type": "script",
+    "status": 200
+  },
+  {
+    "event": "response",
+    "url": "https://cdn.shopify.com/oxygen-v2/47215/49013/102837/5278541/assets/GlobalNavigationContainer-CM3MXcTT.js",
+    "type": "script",
+    "status": 200
+  },
+  {
+    "event": "request",
+    "type": "script",
+    "method": "GET",
+    "url": "https://cdn.shopify.com/oxygen-v2/47215/49013/102837/5278541/assets/content-AUM22KXZ-8OZGkFy8.js"
+  },
+  {
+    "event": "request",
+    "type": "script",
+    "method": "GET",
+    "url": "https://cdn.shopify.com/oxygen-v2/47215/49013/102837/5278541/assets/Background-B2SGzeIw.js"
+  },
+  {
+    "event": "response",
+    "url": "https://cdn.shopify.com/oxygen-v2/47215/49013/102837/5278541/assets/content-AUM22KXZ-8OZGkFy8.js",
+    "type": "script",
+    "status": 200
+  },
+  {
+    "event": "response",
+    "url": "https://cdn.shopify.com/oxygen-v2/47215/49013/102837/5278541/assets/Background-B2SGzeIw.js",
+    "type": "script",
+    "status": 200
+  },
+  {
+    "event": "request",
+    "type": "script",
+    "method": "GET",
+    "url": "https://cdn.shopify.com/oxygen-v2/47215/49013/102837/5278541/assets/HeroScene-DNslCH6K.js"
+  },
+  {
+    "event": "request",
+    "type": "script",
+    "method": "GET",
+    "url": "https://cdn.shopify.com/oxygen-v2/47215/49013/102837/5278541/assets/Effects-Ddz8X2TT.js"
+  },
+  {
+    "event": "request",
+    "type": "script",
+    "method": "GET",
+    "url": "https://cdn.shopify.com/oxygen-v2/47215/49013/102837/5278541/assets/index-CMQ6Y8fQ.js"
+  },
+  {
+    "event": "request",
+    "type": "script",
+    "method": "GET",
+    "url": "https://cdn.shopify.com/oxygen-v2/47215/49013/102837/5278541/assets/index-BYdhAta1.js"
+  },
+  {
+    "event": "request",
+    "type": "script",
+    "method": "GET",
+    "url": "https://cdn.shopify.com/oxygen-v2/47215/49013/102837/5278541/assets/Butterflies-DIrXKvpu.js"
+  },
+  {
+    "event": "request",
+    "type": "script",
+    "method": "GET",
+    "url": "https://cdn.shopify.com/oxygen-v2/47215/49013/102837/5278541/assets/SidekickScene-BjWYAEJS.js"
+  },
+  {
+    "event": "request",
+    "type": "image",
+    "method": "GET",
+    "url": "https://cdn.shopify.com/s/files/1/0951/3130/4218/files/mud_normal.webp?v=1762463320"
+  },
+  {
+    "event": "response",
+    "url": "https://www.googletagmanager.com/gtm.js?id=GTM-KW6FGBL7&dl=dataLayer",
+    "type": "script",
+    "status": 200
+  },
+  {
+    "event": "request",
+    "type": "script",
+    "method": "GET",
+    "url": "https://www.googletagmanager.com/gtag/js?id=G-W6NECZNE63&cx=c&gtm=4e6c21"
+  },
+  {
+    "event": "response",
+    "url": "https://cdn.shopify.com/oxygen-v2/47215/49013/102837/5278541/assets/HeroScene-DNslCH6K.js",
+    "type": "script",
+    "status": 200
+  },
+  {
+    "event": "response",
+    "url": "https://cdn.shopify.com/s/files/1/0951/3130/4218/files/mud_normal.webp?v=1762463320",
+    "type": "image",
+    "status": 200
+  },
+  {
+    "event": "response",
+    "url": "https://cdn.shopify.com/oxygen-v2/47215/49013/102837/5278541/assets/SidekickScene-BjWYAEJS.js",
+    "type": "script",
+    "status": 200
+  },
+  {
+    "event": "response",
+    "url": "https://cdn.shopify.com/oxygen-v2/47215/49013/102837/5278541/assets/index-BYdhAta1.js",
+    "type": "script",
+    "status": 200
+  },
+  {
+    "event": "response",
+    "url": "https://cdn.shopify.com/oxygen-v2/47215/49013/102837/5278541/assets/Effects-Ddz8X2TT.js",
+    "type": "script",
+    "status": 200
+  },
+  {
+    "event": "response",
+    "url": "https://cdn.shopify.com/oxygen-v2/47215/49013/102837/5278541/assets/index-CMQ6Y8fQ.js",
+    "type": "script",
+    "status": 200
+  },
+  {
+    "event": "response",
+    "url": "https://cdn.shopify.com/oxygen-v2/47215/49013/102837/5278541/assets/Butterflies-DIrXKvpu.js",
+    "type": "script",
+    "status": 200
+  },
+  {
+    "event": "request",
+    "type": "fetch",
+    "method": "GET",
+    "url": "https://cdn.shopify.com/s/files/1/0951/3130/4218/files/HeroScene.theatre-project-state_15.json?v=1787919811"
+  },
+  {
+    "event": "request",
+    "type": "fetch",
+    "method": "GET",
+    "url": "https://cdn.shopify.com/s/files/1/0951/3130/4218/files/SidekickScene.theatre-project-state_14_910d17ff-f5fb-4da0-920e-1b66f8d229b3.json?v=1787919817"
+  },
+  {
+    "event": "response",
+    "url": "https://cdn.shopify.com/s/files/1/0951/3130/4218/files/HeroScene.theatre-project-state_15.json?v=1787919811",
+    "type": "fetch",
+    "status": 200
+  },
+  {
+    "event": "response",
+    "url": "https://cdn.shopify.com/s/files/1/0951/3130/4218/files/SidekickScene.theatre-project-state_14_910d17ff-f5fb-4da0-920e-1b66f8d229b3.json?v=1787919817",
+    "type": "fetch",
+    "status": 200
+  },
+  {
+    "event": "request",
+    "type": "fetch",
+    "method": "GET",
+    "url": "https://cdn.shopify.com/s/files/1/0951/3130/4218/files/studio_small_09_1k.pmrem.ktx2?v=1765211412"
+  },
+  {
+    "event": "request",
+    "type": "fetch",
+    "method": "GET",
+    "url": "https://editions-winter-2026.myshopify.com/cdn/shop/3d/models/o/843b7bb45340b0c3/EW26_Hero_251207v3_compressed-optimized.glb"
+  },
+  {
+    "event": "request",
+    "type": "fetch",
+    "method": "GET",
+    "url": "https://editions-winter-2026.myshopify.com/cdn/shop/3d/models/o/843b7bb45340b0c3/EW26_Hero_251207v3_compressed-optimized.glb"
+  },
+  {
+    "event": "request",
+    "type": "fetch",
+    "method": "GET",
+    "url": "https://cdn.shopify.com/s/files/1/0951/3130/4218/files/Hero-bg-hires-optimized.ktx2?v=1787919794"
+  },
+  {
+    "event": "request",
+    "type": "fetch",
+    "method": "GET",
+    "url": "https://editions-winter-2026.myshopify.com/cdn/shop/3d/models/o/63ac5b514230f82a/EW26_Sidekick_251208_compressed-optimized.glb"
+  },
+  {
+    "event": "request",
+    "type": "fetch",
+    "method": "GET",
+    "url": "https://editions-winter-2026.myshopify.com/cdn/shop/3d/models/o/63ac5b514230f82a/EW26_Sidekick_251208_compressed-optimized.glb"
+  },
+  {
+    "event": "request",
+    "type": "fetch",
+    "method": "GET",
+    "url": "https://cdn.shopify.com/s/files/1/0951/3130/4218/files/EW26_Sidekick_bg_stars-optimized_89d84022-03c9-4267-bb0f-71a26f688511.ktx2?v=1787919997"
+  },
+  {
+    "event": "response",
+    "url": "https://cdn.shopify.com/s/files/1/0951/3130/4218/files/studio_small_09_1k.pmrem.ktx2?v=1765211412",
+    "type": "fetch",
+    "status": 200
+  },
+  {
+    "event": "request",
+    "type": "fetch",
+    "method": "GET",
+    "url": "https://cdn.jsdelivr.net/npm/three@0.172.0/examples/jsm/libs/basis/basis_transcoder.js"
+  },
+  {
+    "event": "request",
+    "type": "fetch",
+    "method": "GET",
+    "url": "https://cdn.jsdelivr.net/npm/three@0.172.0/examples/jsm/libs/basis/basis_transcoder.wasm"
+  },
+  {
+    "event": "response",
+    "url": "https://cdn.shopify.com/s/files/1/0951/3130/4218/files/Hero-bg-hires-optimized.ktx2?v=1787919794",
+    "type": "fetch",
+    "status": 200
+  },
+  {
+    "event": "response",
+    "url": "https://cdn.shopify.com/s/files/1/0951/3130/4218/files/EW26_Sidekick_bg_stars-optimized_89d84022-03c9-4267-bb0f-71a26f688511.ktx2?v=1787919997",
+    "type": "fetch",
+    "status": 200
+  },
+  {
+    "event": "response",
+    "url": "https://editions-winter-2026.myshopify.com/cdn/shop/3d/models/o/63ac5b514230f82a/EW26_Sidekick_251208_compressed-optimized.glb",
+    "type": "fetch",
+    "status": 200
+  },
+  {
+    "event": "failed",
+    "type": "fetch",
+    "url": "https://editions-winter-2026.myshopify.com/cdn/shop/3d/models/o/63ac5b514230f82a/EW26_Sidekick_251208_compressed-optimized.glb",
+    "error": "net::ERR_ABORTED"
+  },
+  {
+    "event": "response",
+    "url": "https://editions-winter-2026.myshopify.com/cdn/shop/3d/models/o/63ac5b514230f82a/EW26_Sidekick_251208_compressed-optimized.glb",
+    "type": "fetch",
+    "status": 200
+  },
+  {
+    "event": "response",
+    "url": "https://editions-winter-2026.myshopify.com/cdn/shop/3d/models/o/843b7bb45340b0c3/EW26_Hero_251207v3_compressed-optimized.glb",
+    "type": "fetch",
+    "status": 200
+  },
+  {
+    "event": "failed",
+    "type": "fetch",
+    "url": "https://editions-winter-2026.myshopify.com/cdn/shop/3d/models/o/843b7bb45340b0c3/EW26_Hero_251207v3_compressed-optimized.glb",
+    "error": "net::ERR_ABORTED"
+  },
+  {
+    "event": "response",
+    "url": "https://editions-winter-2026.myshopify.com/cdn/shop/3d/models/o/843b7bb45340b0c3/EW26_Hero_251207v3_compressed-optimized.glb",
+    "type": "fetch",
+    "status": 200
+  },
+  {
+    "event": "request",
+    "type": "fetch",
+    "method": "GET",
+    "url": "https://www.gstatic.com/draco/versioned/decoders/1.5.6/draco_wasm_wrapper.js"
+  },
+  {
+    "event": "request",
+    "type": "fetch",
+    "method": "GET",
+    "url": "https://www.gstatic.com/draco/versioned/decoders/1.5.6/draco_decoder.wasm"
+  },
+  {
+    "event": "response",
+    "url": "https://cdn.jsdelivr.net/npm/three@0.172.0/examples/jsm/libs/basis/basis_transcoder.js",
+    "type": "fetch",
+    "status": 200
+  },
+  {
+    "event": "response",
+    "url": "https://cdn.jsdelivr.net/npm/three@0.172.0/examples/jsm/libs/basis/basis_transcoder.wasm",
+    "type": "fetch",
+    "status": 200
+  },
+  {
+    "event": "response",
+    "url": "https://www.gstatic.com/draco/versioned/decoders/1.5.6/draco_wasm_wrapper.js",
+    "type": "fetch",
+    "status": 200
+  },
+  {
+    "event": "response",
+    "url": "https://www.gstatic.com/draco/versioned/decoders/1.5.6/draco_decoder.wasm",
+    "type": "fetch",
+    "status": 200
+  },
+  {
+    "event": "response",
+    "url": "https://www.googletagmanager.com/gtag/js?id=G-W6NECZNE63&cx=c&gtm=4e6c21",
+    "type": "script",
+    "status": 200
+  },
+  {
+    "event": "request",
+    "type": "fetch",
+    "method": "POST",
+    "url": "https://www.google.com/rmkt/collect/827000963/?random=1796550842270&cv=11&fst=1796550842270&fmt=8&bg=ffffff&guid=ON&async=1&en=gtag.config&gtm=45je6c21v877474166za20ozb9237247647zd9237247647xecxf1&gcd=13l3l3l3l1l1&dma=0&tag_exp=115938465~115938468~118012008~120213116~120385423~123322201~124324574~124324582~124689246&u_w=1440&u_h=900&url=https%3A%2F%2Fwww.shopify.com%2Feditions%2Fwinter2026&rcb=10&frm=0&tiba=Shopify%20Editions%20%7C%20Winter%20%2726&hn=www.googleadservices.com&npa=0&pscdl=noapi&auid=800119310.1796550842&_tu=JA&data=event%3Dgtag.config%3Bcontinent_code%3Dno-geo-location-code%3Bcountry_code%3Dno-geo-location-code%3Bunix_timestamp%3D1796550840740%3Bpage_query_string%3D%3Bpage_hostname%3Dwww.shopify.com%3Bpage_hostname_path%3Dwww.shopify.com%2Feditions%2Fwinter2026%3Bpage_path%3D%2Feditions%2Fwinter2026%3Bfiring_tag%3DGA4%20(G-W6NECZNE63)%20-%20Measurement%20-%20ALL%20-%20Config%3Bcontainer_id%3DGTM-KW6FGBL7%3Bfb_event_id_v2%3D1796551475876_17965516936192%3Ballow_custom_scripts%3Dtrue%3Bdom_referrer%3D%3Bpage_fragment%3D&ept=68&gcp=5"
+  },
+  {
+    "event": "blocked",
+    "url": "https://www.google.com/rmkt/collect/827000963/?random=1796550842270&cv=11&fst=1796550842270&fmt=8&bg=ffffff&guid=ON&async=1&en=gtag.config&gtm=45je6c21v877474166za20ozb9237247647zd9237247647xecxf1&gcd=13l3l3l3l1l1&dma=0&tag_exp=115938465~115938468~118012008~120213116~120385423~123322201~124324574~124324582~124689246&u_w=1440&u_h=900&url=https%3A%2F%2Fwww.shopify.com%2Feditions%2Fwinter2026&rcb=10&frm=0&tiba=Shopify%20Editions%20%7C%20Winter%20%2726&hn=www.googleadservices.com&npa=0&pscdl=noapi&auid=800119310.1796550842&_tu=JA&data=event%3Dgtag.config%3Bcontinent_code%3Dno-geo-location-code%3Bcountry_code%3Dno-geo-location-code%3Bunix_timestamp%3D1796550840740%3Bpage_query_string%3D%3Bpage_hostname%3Dwww.shopify.com%3Bpage_hostname_path%3Dwww.shopify.com%2Feditions%2Fwinter2026%3Bpage_path%3D%2Feditions%2Fwinter2026%3Bfiring_tag%3DGA4%20(G-W6NECZNE63)%20-%20Measurement%20-%20ALL%20-%20Config%3Bcontainer_id%3DGTM-KW6FGBL7%3Bfb_event_id_v2%3D1796551475876_17965516936192%3Ballow_custom_scripts%3Dtrue%3Bdom_referrer%3D%3Bpage_fragment%3D&ept=68&gcp=5",
+    "method": "POST",
+    "reason": "read-only guard"
+  },
+  {
+    "event": "request",
+    "type": "fetch",
+    "method": "POST",
+    "url": "https://www.google.com/ccm/collect?rcb=10&frm=0&apvc=1&auid=800119310.1796550842&dt=Shopify%20Editions%20%7C%20Winter%20%2726&tid=AW-827000963&en=page_view&dl=https%3A%2F%2Fwww.shopify.com%2Feditions%2Fwinter2026&scrsrc=www.googletagmanager.com&rnd=1585598955.1796550842&navt=n&npa=0&ep.continent_code=no-geo-location-code&ep.country_code=no-geo-location-code&epn.unix_timestamp=1796550840740&ep.page_hostname=www.shopify.com&ep.page_hostname_path=www.shopify.com%2Feditions%2Fwinter2026&ep.page_path=%2Feditions%2Fwinter2026&ep.firing_tag=GA4%20(G-W6NECZNE63)%20-%20Measurement%20-%20ALL%20-%20Config&ep.container_id=GTM-KW6FGBL7&ep.fb_event_id_v2=1796551475876_17965516936192&ep.allow_custom_scripts=true&_tu=JA&gtm=45je6c21v877474166za20ozb9237247647zd9237247647xecxf1&gcd=13l3l3l3l1l1&dma=0&tag_exp=115938465~115938468~118012008~120213116~120385423~123322201~124324574~124324582~124689246&tft=1796550842336&tfd=8059&tids=AW-827000963&fmt=8"
+  },
+  {
+    "event": "blocked",
+    "url": "https://www.google.com/ccm/collect?rcb=10&frm=0&apvc=1&auid=800119310.1796550842&dt=Shopify%20Editions%20%7C%20Winter%20%2726&tid=AW-827000963&en=page_view&dl=https%3A%2F%2Fwww.shopify.com%2Feditions%2Fwinter2026&scrsrc=www.googletagmanager.com&rnd=1585598955.1796550842&navt=n&npa=0&ep.continent_code=no-geo-location-code&ep.country_code=no-geo-location-code&epn.unix_timestamp=1796550840740&ep.page_hostname=www.shopify.com&ep.page_hostname_path=www.shopify.com%2Feditions%2Fwinter2026&ep.page_path=%2Feditions%2Fwinter2026&ep.firing_tag=GA4%20(G-W6NECZNE63)%20-%20Measurement%20-%20ALL%20-%20Config&ep.container_id=GTM-KW6FGBL7&ep.fb_event_id_v2=1796551475876_17965516936192&ep.allow_custom_scripts=true&_tu=JA&gtm=45je6c21v877474166za20ozb9237247647zd9237247647xecxf1&gcd=13l3l3l3l1l1&dma=0&tag_exp=115938465~115938468~118012008~120213116~120385423~123322201~124324574~124324582~124689246&tft=1796550842336&tfd=8059&tids=AW-827000963&fmt=8",
+    "method": "POST",
+    "reason": "read-only guard"
+  },
+  {
+    "event": "request",
+    "type": "script",
+    "method": "GET",
+    "url": "https://googleads.g.doubleclick.net/pagead/viewthroughconversion/827000963/?random=1796550842270&cv=11&fst=1796550842270&bg=ffffff&guid=ON&async=1&en=gtag.config&gtm=45je6c21v877474166za20ozb9237247647zd9237247647xecxf1&gcd=13l3l3l3l1l1&dma=0&tag_exp=115938465~115938468~118012008~120213116~120385423~123322201~124324574~124324582~124689246&u_w=1440&u_h=900&url=https%3A%2F%2Fwww.shopify.com%2Feditions%2Fwinter2026&rcb=10&frm=0&tiba=Shopify%20Editions%20%7C%20Winter%20%2726&hn=www.googleadservices.com&npa=0&pscdl=noapi&auid=800119310.1796550842&_tu=JA&data=event%3Dgtag.config%3Bcontinent_code%3Dno-geo-location-code%3Bcountry_code%3Dno-geo-location-code%3Bunix_timestamp%3D1796550840740%3Bpage_query_string%3D%3Bpage_hostname%3Dwww.shopify.com%3Bpage_hostname_path%3Dwww.shopify.com%2Feditions%2Fwinter2026%3Bpage_path%3D%2Feditions%2Fwinter2026%3Bfiring_tag%3DGA4%20(G-W6NECZNE63)%20-%20Measurement%20-%20ALL%20-%20Config%3Bcontainer_id%3DGTM-KW6FGBL7%3Bfb_event_id_v2%3D1796551475876_17965516936192%3Ballow_custom_scripts%3Dtrue%3Bdom_referrer%3D%3Bpage_fragment%3D&ept=9&rfmt=3&fmt=4"
+  },
+  {
+    "event": "request",
+    "type": "fetch",
+    "method": "POST",
+    "url": "https://ad.doubleclick.net/ccm/s/collect?auid=800119310.1796550842&gtm=45je6c21v877474166za20ozb9237247647zd9237247647xecxf1&fmt=8"
+  },
+  {
+    "event": "blocked",
+    "url": "https://ad.doubleclick.net/ccm/s/collect?auid=800119310.1796550842&gtm=45je6c21v877474166za20ozb9237247647zd9237247647xecxf1&fmt=8",
+    "method": "POST",
+    "reason": "read-only guard"
+  },
+  {
+    "event": "request",
+    "type": "fetch",
+    "method": "GET",
+    "url": "https://gtm.shopify.com/g/collect?v=2&tid=G-W6NECZNE63&gtm=45je6c21v877474166za20ozb9237247647zd9237247647xf1&_p=1796550838517&gcd=13l3l3l3l1l1&npa=0&dma=0&ecid=1598236646&_eu=AAAAAGA&_fplc=0&cid=869418340.1796550842&frm=0&pscdl=noapi&rcb=10&sr=1440x900&uaa=arm&uab=64&uafvl=HeadlessChrome%3B159.0.8154.6%7CNot%252FA)Brand%3B8.0.0.0%7CChromium%3B159.0.8154.6&uam=&uamb=0&uap=macOS&uapv=26.5.0&uaw=0&ul=en-us&ur=US-CA&sst.gch=0&sst.tft=1796550838517&sst.lpc=150023156&sst.navt=n&sst.ude=0&sst.sw_exp=1&gaf=2&_s=1&tag_exp=115938465~115938468~118012008~120213116~120385423~123322201~124324574~124324582~124689246&dp=%2Feditions%2Fwinter2026&sid=1796550842&sct=1&seg=0&dl=https%3A%2F%2Fwww.shopify.com%2Feditions%2Fwinter2026&dt=Shopify%20Editions%20%7C%20Winter%20%2726&_tu=JA&en=page_view&_fv=1&_nsi=1&_ss=1&gap.sstd=5&ep.continent_code=no-geo-location-code&ep.country_code=no-geo-location-code&epn.unix_timestamp=1796550840740&ep.page_query_string=&ep.page_hostname=www.shopify.com&ep.page_hostname_path=www.shopify.com%2Feditions%2Fwinter2026&ep.firing_tag=GA4%20(G-W6NECZNE63)%20-%20Measurement%20-%20ALL%20-%20Config&ep.container_id=GTM-KW6FGBL7&ep.fb_event_id_v2=1796551475876_17965516936192&ep.allow_custom_scripts=true&ep.dom_referrer=&ep.page_fragment=&tfd=8081&richsstsse"
+  },
+  {
+    "event": "request",
+    "type": "document",
+    "method": "GET",
+    "url": "https://gtm.shopify.com/_/service_worker/6c10/sw_iframe.html?origin=https%3A%2F%2Fwww.shopify.com&1p=1"
+  },
+  {
+    "event": "failed",
+    "type": "fetch",
+    "url": "https://www.google.com/rmkt/collect/827000963/?random=1796550842270&cv=11&fst=1796550842270&fmt=8&bg=ffffff&guid=ON&async=1&en=gtag.config&gtm=45je6c21v877474166za20ozb9237247647zd9237247647xecxf1&gcd=13l3l3l3l1l1&dma=0&tag_exp=115938465~115938468~118012008~120213116~120385423~123322201~124324574~124324582~124689246&u_w=1440&u_h=900&url=https%3A%2F%2Fwww.shopify.com%2Feditions%2Fwinter2026&rcb=10&frm=0&tiba=Shopify%20Editions%20%7C%20Winter%20%2726&hn=www.googleadservices.com&npa=0&pscdl=noapi&auid=800119310.1796550842&_tu=JA&data=event%3Dgtag.config%3Bcontinent_code%3Dno-geo-location-code%3Bcountry_code%3Dno-geo-location-code%3Bunix_timestamp%3D1796550840740%3Bpage_query_string%3D%3Bpage_hostname%3Dwww.shopify.com%3Bpage_hostname_path%3Dwww.shopify.com%2Feditions%2Fwinter2026%3Bpage_path%3D%2Feditions%2Fwinter2026%3Bfiring_tag%3DGA4%20(G-W6NECZNE63)%20-%20Measurement%20-%20ALL%20-%20Config%3Bcontainer_id%3DGTM-KW6FGBL7%3Bfb_event_id_v2%3D1796551475876_17965516936192%3Ballow_custom_scripts%3Dtrue%3Bdom_referrer%3D%3Bpage_fragment%3D&ept=68&gcp=5",
+    "error": "net::ERR_BLOCKED_BY_CLIENT.Inspector"
+  },
+  {
+    "event": "failed",
+    "type": "fetch",
+    "url": "https://www.google.com/ccm/collect?rcb=10&frm=0&apvc=1&auid=800119310.1796550842&dt=Shopify%20Editions%20%7C%20Winter%20%2726&tid=AW-827000963&en=page_view&dl=https%3A%2F%2Fwww.shopify.com%2Feditions%2Fwinter2026&scrsrc=www.googletagmanager.com&rnd=1585598955.1796550842&navt=n&npa=0&ep.continent_code=no-geo-location-code&ep.country_code=no-geo-location-code&epn.unix_timestamp=1796550840740&ep.page_hostname=www.shopify.com&ep.page_hostname_path=www.shopify.com%2Feditions%2Fwinter2026&ep.page_path=%2Feditions%2Fwinter2026&ep.firing_tag=GA4%20(G-W6NECZNE63)%20-%20Measurement%20-%20ALL%20-%20Config&ep.container_id=GTM-KW6FGBL7&ep.fb_event_id_v2=1796551475876_17965516936192&ep.allow_custom_scripts=true&_tu=JA&gtm=45je6c21v877474166za20ozb9237247647zd9237247647xecxf1&gcd=13l3l3l3l1l1&dma=0&tag_exp=115938465~115938468~118012008~120213116~120385423~123322201~124324574~124324582~124689246&tft=1796550842336&tfd=8059&tids=AW-827000963&fmt=8",
+    "error": "net::ERR_BLOCKED_BY_CLIENT.Inspector"
+  },
+  {
+    "event": "request",
+    "type": "image",
+    "method": "GET",
+    "url": "https://www.google.com/rmkt/collect/827000963/?random=1796550842270&cv=11&fst=1796550842270&fmt=3&bg=ffffff&guid=ON&async=1&en=gtag.config&gtm=45je6c21v877474166za20ozb9237247647zd9237247647xecxf1&gcd=13l3l3l3l1l1&dma=0&tag_exp=115938465~115938468~118012008~120213116~120385423~123322201~124324574~124324582~124689246&u_w=1440&u_h=900&url=https%3A%2F%2Fwww.shopify.com%2Feditions%2Fwinter2026&rcb=10&frm=0&tiba=Shopify%20Editions%20%7C%20Winter%20%2726&hn=www.googleadservices.com&npa=0&pscdl=noapi&auid=800119310.1796550842&_tu=JA&data=event%3Dgtag.config%3Bcontinent_code%3Dno-geo-location-code%3Bcountry_code%3Dno-geo-location-code%3Bunix_timestamp%3D1796550840740%3Bpage_query_string%3D%3Bpage_hostname%3Dwww.shopify.com%3Bpage_hostname_path%3Dwww.shopify.com%2Feditions%2Fwinter2026%3Bpage_path%3D%2Feditions%2Fwinter2026%3Bfiring_tag%3DGA4%20(G-W6NECZNE63)%20-%20Measurement%20-%20ALL%20-%20Config%3Bcontainer_id%3DGTM-KW6FGBL7%3Bfb_event_id_v2%3D1796551475876_17965516936192%3Ballow_custom_scripts%3Dtrue%3Bdom_referrer%3D%3Bpage_fragment%3D&ept=68&gcp=5"
+  },
+  {
+    "event": "request",
+    "type": "image",
+    "method": "GET",
+    "url": "https://www.google.com/ccm/collect?rcb=10&frm=0&apvc=1&auid=800119310.1796550842&dt=Shopify%20Editions%20%7C%20Winter%20%2726&tid=AW-827000963&en=page_view&dl=https%3A%2F%2Fwww.shopify.com%2Feditions%2Fwinter2026&scrsrc=www.googletagmanager.com&rnd=1585598955.1796550842&navt=n&npa=0&ep.continent_code=no-geo-location-code&ep.country_code=no-geo-location-code&epn.unix_timestamp=1796550840740&ep.page_hostname=www.shopify.com&ep.page_hostname_path=www.shopify.com%2Feditions%2Fwinter2026&ep.page_path=%2Feditions%2Fwinter2026&ep.firing_tag=GA4%20(G-W6NECZNE63)%20-%20Measurement%20-%20ALL%20-%20Config&ep.container_id=GTM-KW6FGBL7&ep.fb_event_id_v2=1796551475876_17965516936192&ep.allow_custom_scripts=true&_tu=JA&gtm=45je6c21v877474166za20ozb9237247647zd9237247647xecxf1&gcd=13l3l3l3l1l1&dma=0&tag_exp=115938465~115938468~118012008~120213116~120385423~123322201~124324574~124324582~124689246&tft=1796550842336&tfd=8059&tids=AW-827000963&fmt=3"
+  },
+  {
+    "event": "failed",
+    "type": "fetch",
+    "url": "https://ad.doubleclick.net/ccm/s/collect?auid=800119310.1796550842&gtm=45je6c21v877474166za20ozb9237247647zd9237247647xecxf1&fmt=8",
+    "error": "net::ERR_BLOCKED_BY_CLIENT.Inspector"
+  },
+  {
+    "event": "request",
+    "type": "image",
+    "method": "GET",
+    "url": "https://ad.doubleclick.net/ccm/s/collect?auid=800119310.1796550842&gtm=45je6c21v877474166za20ozb9237247647zd9237247647xecxf1&fmt=3"
+  },
+  {
+    "event": "response",
+    "url": "https://gtm.shopify.com/_/service_worker/6c10/sw_iframe.html?origin=https%3A%2F%2Fwww.shopify.com&1p=1",
+    "type": "document",
+    "status": 200
+  },
+  {
+    "event": "failed",
+    "type": "image",
+    "url": "https://ad.doubleclick.net/ccm/s/collect?auid=800119310.1796550842&gtm=45je6c21v877474166za20ozb9237247647zd9237247647xecxf1&fmt=3",
+    "error": "net::ERR_BLOCKED_BY_ORB"
+  },
+  {
+    "event": "response",
+    "url": "https://www.google.com/ccm/collect?rcb=10&frm=0&apvc=1&auid=800119310.1796550842&dt=Shopify%20Editions%20%7C%20Winter%20%2726&tid=AW-827000963&en=page_view&dl=https%3A%2F%2Fwww.shopify.com%2Feditions%2Fwinter2026&scrsrc=www.googletagmanager.com&rnd=1585598955.1796550842&navt=n&npa=0&ep.continent_code=no-geo-location-code&ep.country_code=no-geo-location-code&epn.unix_timestamp=1796550840740&ep.page_hostname=www.shopify.com&ep.page_hostname_path=www.shopify.com%2Feditions%2Fwinter2026&ep.page_path=%2Feditions%2Fwinter2026&ep.firing_tag=GA4%20(G-W6NECZNE63)%20-%20Measurement%20-%20ALL%20-%20Config&ep.container_id=GTM-KW6FGBL7&ep.fb_event_id_v2=1796551475876_17965516936192&ep.allow_custom_scripts=true&_tu=JA&gtm=45je6c21v877474166za20ozb9237247647zd9237247647xecxf1&gcd=13l3l3l3l1l1&dma=0&tag_exp=115938465~115938468~118012008~120213116~120385423~123322201~124324574~124324582~124689246&tft=1796550842336&tfd=8059&tids=AW-827000963&fmt=3",
+    "type": "image",
+    "status": 200
+  },
+  {
+    "event": "response",
+    "url": "https://www.google.com/rmkt/collect/827000963/?random=1796550842270&cv=11&fst=1796550842270&fmt=3&bg=ffffff&guid=ON&async=1&en=gtag.config&gtm=45je6c21v877474166za20ozb9237247647zd9237247647xecxf1&gcd=13l3l3l3l1l1&dma=0&tag_exp=115938465~115938468~118012008~120213116~120385423~123322201~124324574~124324582~124689246&u_w=1440&u_h=900&url=https%3A%2F%2Fwww.shopify.com%2Feditions%2Fwinter2026&rcb=10&frm=0&tiba=Shopify%20Editions%20%7C%20Winter%20%2726&hn=www.googleadservices.com&npa=0&pscdl=noapi&auid=800119310.1796550842&_tu=JA&data=event%3Dgtag.config%3Bcontinent_code%3Dno-geo-location-code%3Bcountry_code%3Dno-geo-location-code%3Bunix_timestamp%3D1796550840740%3Bpage_query_string%3D%3Bpage_hostname%3Dwww.shopify.com%3Bpage_hostname_path%3Dwww.shopify.com%2Feditions%2Fwinter2026%3Bpage_path%3D%2Feditions%2Fwinter2026%3Bfiring_tag%3DGA4%20(G-W6NECZNE63)%20-%20Measurement%20-%20ALL%20-%20Config%3Bcontainer_id%3DGTM-KW6FGBL7%3Bfb_event_id_v2%3D1796551475876_17965516936192%3Ballow_custom_scripts%3Dtrue%3Bdom_referrer%3D%3Bpage_fragment%3D&ept=68&gcp=5",
+    "type": "image",
+    "status": 200
+  },
+  {
+    "event": "response",
+    "url": "https://gtm.shopify.com/g/collect?v=2&tid=G-W6NECZNE63&gtm=45je6c21v877474166za20ozb9237247647zd9237247647xf1&_p=1796550838517&gcd=13l3l3l3l1l1&npa=0&dma=0&ecid=1598236646&_eu=AAAAAGA&_fplc=0&cid=869418340.1796550842&frm=0&pscdl=noapi&rcb=10&sr=1440x900&uaa=arm&uab=64&uafvl=HeadlessChrome%3B159.0.8154.6%7CNot%252FA)Brand%3B8.0.0.0%7CChromium%3B159.0.8154.6&uam=&uamb=0&uap=macOS&uapv=26.5.0&uaw=0&ul=en-us&ur=US-CA&sst.gch=0&sst.tft=1796550838517&sst.lpc=150023156&sst.navt=n&sst.ude=0&sst.sw_exp=1&gaf=2&_s=1&tag_exp=115938465~115938468~118012008~120213116~120385423~123322201~124324574~124324582~124689246&dp=%2Feditions%2Fwinter2026&sid=1796550842&sct=1&seg=0&dl=https%3A%2F%2Fwww.shopify.com%2Feditions%2Fwinter2026&dt=Shopify%20Editions%20%7C%20Winter%20%2726&_tu=JA&en=page_view&_fv=1&_nsi=1&_ss=1&gap.sstd=5&ep.continent_code=no-geo-location-code&ep.country_code=no-geo-location-code&epn.unix_timestamp=1796550840740&ep.page_query_string=&ep.page_hostname=www.shopify.com&ep.page_hostname_path=www.shopify.com%2Feditions%2Fwinter2026&ep.firing_tag=GA4%20(G-W6NECZNE63)%20-%20Measurement%20-%20ALL%20-%20Config&ep.container_id=GTM-KW6FGBL7&ep.fb_event_id_v2=1796551475876_17965516936192&ep.allow_custom_scripts=true&ep.dom_referrer=&ep.page_fragment=&tfd=8081&richsstsse",
+    "type": "fetch",
+    "status": 200
+  },
+  {
+    "event": "response",
+    "url": "https://googleads.g.doubleclick.net/pagead/viewthroughconversion/827000963/?random=1796550842270&cv=11&fst=1796550842270&bg=ffffff&guid=ON&async=1&en=gtag.config&gtm=45je6c21v877474166za20ozb9237247647zd9237247647xecxf1&gcd=13l3l3l3l1l1&dma=0&tag_exp=115938465~115938468~118012008~120213116~120385423~123322201~124324574~124324582~124689246&u_w=1440&u_h=900&url=https%3A%2F%2Fwww.shopify.com%2Feditions%2Fwinter2026&rcb=10&frm=0&tiba=Shopify%20Editions%20%7C%20Winter%20%2726&hn=www.googleadservices.com&npa=0&pscdl=noapi&auid=800119310.1796550842&_tu=JA&data=event%3Dgtag.config%3Bcontinent_code%3Dno-geo-location-code%3Bcountry_code%3Dno-geo-location-code%3Bunix_timestamp%3D1796550840740%3Bpage_query_string%3D%3Bpage_hostname%3Dwww.shopify.com%3Bpage_hostname_path%3Dwww.shopify.com%2Feditions%2Fwinter2026%3Bpage_path%3D%2Feditions%2Fwinter2026%3Bfiring_tag%3DGA4%20(G-W6NECZNE63)%20-%20Measurement%20-%20ALL%20-%20Config%3Bcontainer_id%3DGTM-KW6FGBL7%3Bfb_event_id_v2%3D1796551475876_17965516936192%3Ballow_custom_scripts%3Dtrue%3Bdom_referrer%3D%3Bpage_fragment%3D&ept=9&rfmt=3&fmt=4",
+    "type": "script",
+    "status": 200
+  },
+  {
+    "event": "request",
+    "type": "fetch",
+    "method": "POST",
+    "url": "https://www.google.com/rmkt/collect/974897256/?random=1567333243&fst=1796550843332&cv=10&fmt=8&bg=ffffff&guid=ON&u_w=1440&u_h=900&gtm=45j91e6c21v877474166z9862613069za20ozb9237247647zd9237247647xf1&url=https%3A%2F%2Fwww.shopify.com%2Feditions%2Fwinter2026&tiba=Shopify%20Editions%20%7C%20Winter%20%2726&auid=800119310.1796550842&uaa=arm&uab=64&uafvl=HeadlessChrome%3B159.0.8154.6%7CNot%252FA)Brand%3B8.0.0.0%7CChromium%3B159.0.8154.6&uamb=0&uam=&uap=macOS&uapv=26.5.0&uaw=0&rcb=10&dma=0&npa=0&gcd=13l3l3l3l1l1&pscdl=noapi&_is_sw=f15s0t3&tag_exp=115938465~115938468~117549813~118012008~120213116~120385423~123322201~124324574~124324582~124689246&_tu=JA&gap.sstd=5&gcp=5"
+  },
+  {
+    "event": "blocked",
+    "url": "https://www.google.com/rmkt/collect/974897256/?random=1567333243&fst=1796550843332&cv=10&fmt=8&bg=ffffff&guid=ON&u_w=1440&u_h=900&gtm=45j91e6c21v877474166z9862613069za20ozb9237247647zd9237247647xf1&url=https%3A%2F%2Fwww.shopify.com%2Feditions%2Fwinter2026&tiba=Shopify%20Editions%20%7C%20Winter%20%2726&auid=800119310.1796550842&uaa=arm&uab=64&uafvl=HeadlessChrome%3B159.0.8154.6%7CNot%252FA)Brand%3B8.0.0.0%7CChromium%3B159.0.8154.6&uamb=0&uam=&uap=macOS&uapv=26.5.0&uaw=0&rcb=10&dma=0&npa=0&gcd=13l3l3l3l1l1&pscdl=noapi&_is_sw=f15s0t3&tag_exp=115938465~115938468~117549813~118012008~120213116~120385423~123322201~124324574~124324582~124689246&_tu=JA&gap.sstd=5&gcp=5",
+    "method": "POST",
+    "reason": "read-only guard"
+  },
+  {
+    "event": "request",
+    "type": "fetch",
+    "method": "POST",
+    "url": "https://www.google.com/measurement/conversion/?random=2119776628&fmt=8&cv=12&fst=1796550843342&tid=G-B7X5MKCR35&gtm=45j91e6c21v877474166z9862613069za20ozb9237247647zd9237247647xf1&tag_exp=115938465~115938468~117549813~118012008~120213116~120385423~123322201~124324574~124324582~124689246&gap.sstd=5&rcb=10&dma=0&npa=0&s3p=1&gacid=YbsXcbbfOBnCPrPjQ603F8LJklcOJICjJeFXOZnEWDg%3D.1796550842&pscdl=noapi&auid=800119310.1796550842&uaa=arm&uab=64&uafvl=HeadlessChrome%3B159.0.8154.6%7CNot%252FA)Brand%3B8.0.0.0%7CChromium%3B159.0.8154.6&uamb=0&uam=&uap=macOS&uapv=26.5.0&uaw=0&en=page_view"
+  },
+  {
+    "event": "blocked",
+    "url": "https://www.google.com/measurement/conversion/?random=2119776628&fmt=8&cv=12&fst=1796550843342&tid=G-B7X5MKCR35&gtm=45j91e6c21v877474166z9862613069za20ozb9237247647zd9237247647xf1&tag_exp=115938465~115938468~117549813~118012008~120213116~120385423~123322201~124324574~124324582~124689246&gap.sstd=5&rcb=10&dma=0&npa=0&s3p=1&gacid=YbsXcbbfOBnCPrPjQ603F8LJklcOJICjJeFXOZnEWDg%3D.1796550842&pscdl=noapi&auid=800119310.1796550842&uaa=arm&uab=64&uafvl=HeadlessChrome%3B159.0.8154.6%7CNot%252FA)Brand%3B8.0.0.0%7CChromium%3B159.0.8154.6&uamb=0&uam=&uap=macOS&uapv=26.5.0&uaw=0&en=page_view",
+    "method": "POST",
+    "reason": "read-only guard"
+  },
+  {
+    "event": "request",
+    "type": "image",
+    "method": "GET",
+    "url": "https://googleads.g.doubleclick.net/pagead/viewthroughconversion/974897256/?random=1567333243&fst=1796550843332&cv=10&fmt=3&bg=ffffff&guid=ON&u_w=1440&u_h=900&gtm=45j91e6c21v877474166z9862613069za20ozb9237247647zd9237247647xf1&url=https%3A%2F%2Fwww.shopify.com%2Feditions%2Fwinter2026&tiba=Shopify%20Editions%20%7C%20Winter%20%2726&auid=800119310.1796550842&uaa=arm&uab=64&uafvl=HeadlessChrome%3B159.0.8154.6%7CNot%252FA)Brand%3B8.0.0.0%7CChromium%3B159.0.8154.6&uamb=0&uam=&uap=macOS&uapv=26.5.0&uaw=0&rcb=10&dma=0&npa=0&gcd=13l3l3l3l1l1&pscdl=noapi&_is_sw=f15s0t3&tag_exp=115938465~115938468~117549813~118012008~120213116~120385423~123322201~124324574~124324582~124689246&_tu=JA&gap.sstd=5"
+  },
+  {
+    "event": "request",
+    "type": "fetch",
+    "method": "POST",
+    "url": "https://www.google.com/measurement/conversion/?random=1366803037&fmt=8&cv=12&fst=1796550843346&tid=G-B7X5MKCR35&gtm=45j91e6c21v877474166z9862613069za20ozb9237247647zd9237247647xf1&tag_exp=115938465~115938468~117549813~118012008~120213116~120385423~123322201~124324574~124324582~124689246&gap.sstd=5&rcb=10&dma=0&npa=0&s3p=1&gacid=YbsXcbbfOBnCPrPjQ603F8LJklcOJICjJeFXOZnEWDg%3D.1796550842&pscdl=noapi&auid=800119310.1796550842&uaa=arm&uab=64&uafvl=HeadlessChrome%3B159.0.8154.6%7CNot%252FA)Brand%3B8.0.0.0%7CChromium%3B159.0.8154.6&uamb=0&uam=&uap=macOS&uapv=26.5.0&uaw=0&en=session_start"
+  },
+  {
+    "event": "blocked",
+    "url": "https://www.google.com/measurement/conversion/?random=1366803037&fmt=8&cv=12&fst=1796550843346&tid=G-B7X5MKCR35&gtm=45j91e6c21v877474166z9862613069za20ozb9237247647zd9237247647xf1&tag_exp=115938465~115938468~117549813~118012008~120213116~120385423~123322201~124324574~124324582~124689246&gap.sstd=5&rcb=10&dma=0&npa=0&s3p=1&gacid=YbsXcbbfOBnCPrPjQ603F8LJklcOJICjJeFXOZnEWDg%3D.1796550842&pscdl=noapi&auid=800119310.1796550842&uaa=arm&uab=64&uafvl=HeadlessChrome%3B159.0.8154.6%7CNot%252FA)Brand%3B8.0.0.0%7CChromium%3B159.0.8154.6&uamb=0&uam=&uap=macOS&uapv=26.5.0&uaw=0&en=session_start",
+    "method": "POST",
+    "reason": "read-only guard"
+  },
+  {
+    "event": "request",
+    "type": "image",
+    "method": "GET",
+    "url": "https://ad.doubleclick.net/activity;src=9321158;type=shopi0;cat=shopi0;ord=426022084;gtm=45j91e6c21v877474166z9862613069za20ozb9237247647zd9237247647xf1;dc_pre=1;rcb=10;dma=0;npa=0;gcd=13l3l3l3l1l1;uaa=arm;uab=64;uafvl=HeadlessChrome%3B159.0.8154.6%7CNot%252FA)Brand%3B8.0.0.0%7CChromium%3B159.0.8154.6;uamb=0;uam=;uap=macOS;uapv=26.5.0;uaw=0;pscdl=noapi;auiddc=800119310.1796550842;tag_exp=115938465~115938468~117549813~118012008~120213116~120385423~123322201~124324574~124324582~124689246;_tu=JA;gap.sstd=5;s3p=1;_is_sw=f15s0t3;~oref=https%3A%2F%2Fwww.shopify.com%2Feditions%2Fwinter2026?"
+  },
+  {
+    "event": "request",
+    "type": "image",
+    "method": "GET",
+    "url": "https://gtm.shopify.com/_/set_cookie?val=xDruBQjcR%2B3NIJhfA0bZQz7UsBquyjvt%2BUXGWT0ykb4p4FIghA5Mo5T4RY8iSPO5vPvPHUSk2qOyKigRxyWaROIhE1FsRik%2FmWExkI6nSb7wDvPDnkGvngE029n23%2FbQ5SLwRNG9j25V3lo5U8pfosv1D98gHDlNhg7m1queTYaYQ4z9q30MjZ9l7AOtuTia692GVhafuTojQqzNnXOpYZDIRcrhO1pLbnUxLi4ZSA%3D%3D&path=%2F"
+  },
+  {
+    "event": "request",
+    "type": "image",
+    "method": "GET",
+    "url": "https://analytics.google.com/g/s/collect?dma=0&npa=0&gcd=13l3l3l3l1l1&gtm=45j91e6c21v877474166z9862613069za20ozb9237247647zd9237247647xf1&tag_exp=115938465~115938468~117549813~117549813~118012008~120213116~120385423~123322201~124324574~124324582~124689246&_is_sw=f15s0t3&_tu=JA&gap.sstd=5&_gsid=B7X5MKCR35uJ_giFTA4TEToW0ocQHXeg"
+  },
+  {
+    "event": "request",
+    "type": "image",
+    "method": "GET",
+    "url": "https://stats.g.doubleclick.net/g/collect?v=2&dma=0&npa=0&gcd=13l3l3l3l1l1&tid=G-B7X5MKCR35&cid=YbsXcbbfOBnCPrPjQ603F8LJklcOJICjJeFXOZnEWDg%3D.1796550842&gtm=45j91e6c21v877474166z9862613069za20ozb9237247647zd9237247647xf1&tag_exp=115938465~115938468~117549813~117549813~118012008~120213116~120385423~123322201~124324574~124324582~124689246&_is_sw=f15s0t3&_tu=JA&gap.sstd=5&aip=1"
+  },
+  {
+    "event": "request",
+    "type": "image",
+    "method": "GET",
+    "url": "https://c.bing.com/c.gif?vid=&Red3=BACID_12021367"
+  },
+  {
+    "event": "request",
+    "type": "image",
+    "method": "GET",
+    "url": "https://www.google.com/pagead/1p-user-list/827000963/?random=1796550842270&cv=11&fst=1796547600000&bg=ffffff&guid=ON&async=1&en=gtag.config&gtm=45je6c21v877474166za20ozb9237247647zd9237247647xecxf1&gcd=13l3l3l3l1l1&dma=0&tag_exp=115938465~115938468~118012008~120213116~120385423~123322201~124324574~124324582~124689246&u_w=1440&u_h=900&url=https%3A%2F%2Fwww.shopify.com%2Feditions%2Fwinter2026&rcb=10&frm=0&tiba=Shopify%20Editions%20%7C%20Winter%20%2726&hn=www.googleadservices.com&npa=0&pscdl=noapi&auid=800119310.1796550842&_tu=JA&data=event%3Dgtag.config%3Bcontinent_code%3Dno-geo-location-code%3Bcountry_code%3Dno-geo-location-code%3Bunix_timestamp%3D1796550840740%3Bpage_query_string%3D%3Bpage_hostname%3Dwww.shopify.com%3Bpage_hostname_path%3Dwww.shopify.com%2Feditions%2Fwinter2026%3Bpage_path%3D%2Feditions%2Fwinter2026%3Bfiring_tag%3DGA4%20(G-W6NECZNE63)%20-%20Measurement%20-%20ALL%20-%20Config%3Bcontainer_id%3DGTM-KW6FGBL7%3Bfb_event_id_v2%3D1796551475876_17965516936192%3Ballow_custom_scripts%3Dtrue%3Bdom_referrer%3D%3Bpage_fragment%3D&ept=9&rfmt=3&fmt=3&is_vtc=1&cid=CAQS0wEAogo4dRwAbJkYEjv2GovU9G9WhVkqwO4scnQm3k3urYzinFa0IDbx1mYoFfdsX4SkxGSCMmvCAl_Q7Y4skS1nuYaRUjSu3OoTaWthbi5bmmGJQpYbJFyPffyfeeiJwQRGp15H8Oq6yq8yLvl74zHc7mE5wUagO813QWCYc5hSZKOFU02TPG0vZQnX9UkVpReA9grXRUpfFrHGRFaRc__A8nfZkmtMbs24JoNuP8uLZdtm2f23IjF00M6XPjYwa5d-BVKx1B3kSQHCDWFe0QT3aiLE&random=1687730232&rmt_tld=0&ipr=y"
+  },
+  {
+    "event": "response",
+    "url": "https://ad.doubleclick.net/activity;src=9321158;type=shopi0;cat=shopi0;ord=426022084;gtm=45j91e6c21v877474166z9862613069za20ozb9237247647zd9237247647xf1;dc_pre=1;rcb=10;dma=0;npa=0;gcd=13l3l3l3l1l1;uaa=arm;uab=64;uafvl=HeadlessChrome%3B159.0.8154.6%7CNot%252FA)Brand%3B8.0.0.0%7CChromium%3B159.0.8154.6;uamb=0;uam=;uap=macOS;uapv=26.5.0;uaw=0;pscdl=noapi;auiddc=800119310.1796550842;tag_exp=115938465~115938468~117549813~118012008~120213116~120385423~123322201~124324574~124324582~124689246;_tu=JA;gap.sstd=5;s3p=1;_is_sw=f15s0t3;~oref=https%3A%2F%2Fwww.shopify.com%2Feditions%2Fwinter2026?",
+    "type": "image",
+    "status": 200
+  },
+  {
+    "event": "response",
+    "url": "https://www.google.com/pagead/1p-user-list/827000963/?random=1796550842270&cv=11&fst=1796547600000&bg=ffffff&guid=ON&async=1&en=gtag.config&gtm=45je6c21v877474166za20ozb9237247647zd9237247647xecxf1&gcd=13l3l3l3l1l1&dma=0&tag_exp=115938465~115938468~118012008~120213116~120385423~123322201~124324574~124324582~124689246&u_w=1440&u_h=900&url=https%3A%2F%2Fwww.shopify.com%2Feditions%2Fwinter2026&rcb=10&frm=0&tiba=Shopify%20Editions%20%7C%20Winter%20%2726&hn=www.googleadservices.com&npa=0&pscdl=noapi&auid=800119310.1796550842&_tu=JA&data=event%3Dgtag.config%3Bcontinent_code%3Dno-geo-location-code%3Bcountry_code%3Dno-geo-location-code%3Bunix_timestamp%3D1796550840740%3Bpage_query_string%3D%3Bpage_hostname%3Dwww.shopify.com%3Bpage_hostname_path%3Dwww.shopify.com%2Feditions%2Fwinter2026%3Bpage_path%3D%2Feditions%2Fwinter2026%3Bfiring_tag%3DGA4%20(G-W6NECZNE63)%20-%20Measurement%20-%20ALL%20-%20Config%3Bcontainer_id%3DGTM-KW6FGBL7%3Bfb_event_id_v2%3D1796551475876_17965516936192%3Ballow_custom_scripts%3Dtrue%3Bdom_referrer%3D%3Bpage_fragment%3D&ept=9&rfmt=3&fmt=3&is_vtc=1&cid=CAQS0wEAogo4dRwAbJkYEjv2GovU9G9WhVkqwO4scnQm3k3urYzinFa0IDbx1mYoFfdsX4SkxGSCMmvCAl_Q7Y4skS1nuYaRUjSu3OoTaWthbi5bmmGJQpYbJFyPffyfeeiJwQRGp15H8Oq6yq8yLvl74zHc7mE5wUagO813QWCYc5hSZKOFU02TPG0vZQnX9UkVpReA9grXRUpfFrHGRFaRc__A8nfZkmtMbs24JoNuP8uLZdtm2f23IjF00M6XPjYwa5d-BVKx1B3kSQHCDWFe0QT3aiLE&random=1687730232&rmt_tld=0&ipr=y",
+    "type": "image",
+    "status": 200
+  },
+  {
+    "event": "response",
+    "url": "https://googleads.g.doubleclick.net/pagead/viewthroughconversion/974897256/?random=1567333243&fst=1796550843332&cv=10&fmt=3&bg=ffffff&guid=ON&u_w=1440&u_h=900&gtm=45j91e6c21v877474166z9862613069za20ozb9237247647zd9237247647xf1&url=https%3A%2F%2Fwww.shopify.com%2Feditions%2Fwinter2026&tiba=Shopify%20Editions%20%7C%20Winter%20%2726&auid=800119310.1796550842&uaa=arm&uab=64&uafvl=HeadlessChrome%3B159.0.8154.6%7CNot%252FA)Brand%3B8.0.0.0%7CChromium%3B159.0.8154.6&uamb=0&uam=&uap=macOS&uapv=26.5.0&uaw=0&rcb=10&dma=0&npa=0&gcd=13l3l3l3l1l1&pscdl=noapi&_is_sw=f15s0t3&tag_exp=115938465~115938468~117549813~118012008~120213116~120385423~123322201~124324574~124324582~124689246&_tu=JA&gap.sstd=5",
+    "type": "image",
+    "status": 302
+  },
+  {
+    "event": "request",
+    "type": "image",
+    "method": "GET",
+    "url": "https://www.google.com/pagead/1p-user-list/974897256/?random=1567333243&fst=1796547600000&cv=10&fmt=3&bg=ffffff&guid=ON&u_w=1440&u_h=900&gtm=45j91e6c21v877474166z9862613069za20ozb9237247647zd9237247647xf1&url=https%3A%2F%2Fwww.shopify.com%2Feditions%2Fwinter2026&tiba=Shopify%20Editions%20%7C%20Winter%20%2726&auid=800119310.1796550842&uaa=arm&uab=64&uafvl=HeadlessChrome%3B159.0.8154.6%7CNot%252FA)Brand%3B8.0.0.0%7CChromium%3B159.0.8154.6&uamb=0&uam=&uap=macOS&uapv=26.5.0&uaw=0&rcb=10&dma=0&npa=0&gcd=13l3l3l3l1l1&pscdl=noapi&_is_sw=f15s0t3&tag_exp=115938465~115938468~117549813~118012008~120213116~120385423~123322201~124324574~124324582~124689246&_tu=JA&gap.sstd=5&is_vtc=1&cid=CAQS4QEAogo4ddb1Zuo6hUgofRWWDD6ERp839xMDOicz5lU8iwjoKgkmvhAauNQRe02MZfoYwCGtrVeJbE4yIqASXlGsD20TXYhTAqZ6Q94Ctu3qHO0OljToAt4Y_E73R93edH7thddgRtQOmNRPKxIiXV_Lpap0p9vWFPTFDT01q4DfRjGIh_HV3y-sS3Suz7PCHpuBNL40jEhb7_i16DbkWt8pl3fTuYo3NuwRlhRpBE4JfCkiuV8RRUNDTPOP4Inn33tlt1_wAXXHYMeLF4F0jgGHVD-y84gQAvuZrbpZe9XVu2o&random=2707370710"
+  },
+  {
+    "event": "response",
+    "url": "https://gtm.shopify.com/_/set_cookie?val=xDruBQjcR%2B3NIJhfA0bZQz7UsBquyjvt%2BUXGWT0ykb4p4FIghA5Mo5T4RY8iSPO5vPvPHUSk2qOyKigRxyWaROIhE1FsRik%2FmWExkI6nSb7wDvPDnkGvngE029n23%2FbQ5SLwRNG9j25V3lo5U8pfosv1D98gHDlNhg7m1queTYaYQ4z9q30MjZ9l7AOtuTia692GVhafuTojQqzNnXOpYZDIRcrhO1pLbnUxLi4ZSA%3D%3D&path=%2F",
+    "type": "image",
+    "status": 200
+  },
+  {
+    "event": "response",
+    "url": "https://c.bing.com/c.gif?vid=&Red3=BACID_12021367",
+    "type": "image",
+    "status": 200
+  },
+  {
+    "event": "response",
+    "url": "https://stats.g.doubleclick.net/g/collect?v=2&dma=0&npa=0&gcd=13l3l3l3l1l1&tid=G-B7X5MKCR35&cid=YbsXcbbfOBnCPrPjQ603F8LJklcOJICjJeFXOZnEWDg%3D.1796550842&gtm=45j91e6c21v877474166z9862613069za20ozb9237247647zd9237247647xf1&tag_exp=115938465~115938468~117549813~117549813~118012008~120213116~120385423~123322201~124324574~124324582~124689246&_is_sw=f15s0t3&_tu=JA&gap.sstd=5&aip=1",
+    "type": "image",
+    "status": 204
+  },
+  {
+    "event": "failed",
+    "type": "fetch",
+    "url": "https://www.google.com/rmkt/collect/974897256/?random=1567333243&fst=1796550843332&cv=10&fmt=8&bg=ffffff&guid=ON&u_w=1440&u_h=900&gtm=45j91e6c21v877474166z9862613069za20ozb9237247647zd9237247647xf1&url=https%3A%2F%2Fwww.shopify.com%2Feditions%2Fwinter2026&tiba=Shopify%20Editions%20%7C%20Winter%20%2726&auid=800119310.1796550842&uaa=arm&uab=64&uafvl=HeadlessChrome%3B159.0.8154.6%7CNot%252FA)Brand%3B8.0.0.0%7CChromium%3B159.0.8154.6&uamb=0&uam=&uap=macOS&uapv=26.5.0&uaw=0&rcb=10&dma=0&npa=0&gcd=13l3l3l3l1l1&pscdl=noapi&_is_sw=f15s0t3&tag_exp=115938465~115938468~117549813~118012008~120213116~120385423~123322201~124324574~124324582~124689246&_tu=JA&gap.sstd=5&gcp=5",
+    "error": "net::ERR_BLOCKED_BY_CLIENT.Inspector"
+  },
+  {
+    "event": "failed",
+    "type": "fetch",
+    "url": "https://www.google.com/measurement/conversion/?random=2119776628&fmt=8&cv=12&fst=1796550843342&tid=G-B7X5MKCR35&gtm=45j91e6c21v877474166z9862613069za20ozb9237247647zd9237247647xf1&tag_exp=115938465~115938468~117549813~118012008~120213116~120385423~123322201~124324574~124324582~124689246&gap.sstd=5&rcb=10&dma=0&npa=0&s3p=1&gacid=YbsXcbbfOBnCPrPjQ603F8LJklcOJICjJeFXOZnEWDg%3D.1796550842&pscdl=noapi&auid=800119310.1796550842&uaa=arm&uab=64&uafvl=HeadlessChrome%3B159.0.8154.6%7CNot%252FA)Brand%3B8.0.0.0%7CChromium%3B159.0.8154.6&uamb=0&uam=&uap=macOS&uapv=26.5.0&uaw=0&en=page_view",
+    "error": "net::ERR_BLOCKED_BY_CLIENT.Inspector"
+  },
+  {
+    "event": "failed",
+    "type": "fetch",
+    "url": "https://www.google.com/measurement/conversion/?random=1366803037&fmt=8&cv=12&fst=1796550843346&tid=G-B7X5MKCR35&gtm=45j91e6c21v877474166z9862613069za20ozb9237247647zd9237247647xf1&tag_exp=115938465~115938468~117549813~118012008~120213116~120385423~123322201~124324574~124324582~124689246&gap.sstd=5&rcb=10&dma=0&npa=0&s3p=1&gacid=YbsXcbbfOBnCPrPjQ603F8LJklcOJICjJeFXOZnEWDg%3D.1796550842&pscdl=noapi&auid=800119310.1796550842&uaa=arm&uab=64&uafvl=HeadlessChrome%3B159.0.8154.6%7CNot%252FA)Brand%3B8.0.0.0%7CChromium%3B159.0.8154.6&uamb=0&uam=&uap=macOS&uapv=26.5.0&uaw=0&en=session_start",
+    "error": "net::ERR_BLOCKED_BY_CLIENT.Inspector"
+  },
+  {
+    "event": "response",
+    "url": "https://www.google.com/pagead/1p-user-list/974897256/?random=1567333243&fst=1796547600000&cv=10&fmt=3&bg=ffffff&guid=ON&u_w=1440&u_h=900&gtm=45j91e6c21v877474166z9862613069za20ozb9237247647zd9237247647xf1&url=https%3A%2F%2Fwww.shopify.com%2Feditions%2Fwinter2026&tiba=Shopify%20Editions%20%7C%20Winter%20%2726&auid=800119310.1796550842&uaa=arm&uab=64&uafvl=HeadlessChrome%3B159.0.8154.6%7CNot%252FA)Brand%3B8.0.0.0%7CChromium%3B159.0.8154.6&uamb=0&uam=&uap=macOS&uapv=26.5.0&uaw=0&rcb=10&dma=0&npa=0&gcd=13l3l3l3l1l1&pscdl=noapi&_is_sw=f15s0t3&tag_exp=115938465~115938468~117549813~118012008~120213116~120385423~123322201~124324574~124324582~124689246&_tu=JA&gap.sstd=5&is_vtc=1&cid=CAQS4QEAogo4ddb1Zuo6hUgofRWWDD6ERp839xMDOicz5lU8iwjoKgkmvhAauNQRe02MZfoYwCGtrVeJbE4yIqASXlGsD20TXYhTAqZ6Q94Ctu3qHO0OljToAt4Y_E73R93edH7thddgRtQOmNRPKxIiXV_Lpap0p9vWFPTFDT01q4DfRjGIh_HV3y-sS3Suz7PCHpuBNL40jEhb7_i16DbkWt8pl3fTuYo3NuwRlhRpBE4JfCkiuV8RRUNDTPOP4Inn33tlt1_wAXXHYMeLF4F0jgGHVD-y84gQAvuZrbpZe9XVu2o&random=2707370710",
+    "type": "image",
+    "status": 200
+  },
+  {
+    "event": "response",
+    "url": "https://analytics.google.com/g/s/collect?dma=0&npa=0&gcd=13l3l3l3l1l1&gtm=45j91e6c21v877474166z9862613069za20ozb9237247647zd9237247647xf1&tag_exp=115938465~115938468~117549813~117549813~118012008~120213116~120385423~123322201~124324574~124324582~124689246&_is_sw=f15s0t3&_tu=JA&gap.sstd=5&_gsid=B7X5MKCR35uJ_giFTA4TEToW0ocQHXeg",
+    "type": "image",
+    "status": 204
+  },
+  {
+    "event": "request",
+    "type": "image",
+    "method": "GET",
+    "url": "https://cdn.shopify.com/s/files/1/0951/3130/4218/files/chatgptdesktopposter_12_10.webp?v=1765374017&width=600&height=580&crop=center"
+  },
+  {
+    "event": "request",
+    "type": "image",
+    "method": "GET",
+    "url": "https://cdn.shopify.com/s/files/1/0951/3130/4218/files/preview_images/5aa1f17e22044052af94fde4bb1d052c.thumbnail.0000000000.jpg?v=1765338996&width=1300&crop=center"
+  },
+  {
+    "event": "request",
+    "type": "script",
+    "method": "GET",
+    "url": "https://cdn.shopify.com/oxygen-v2/47215/49013/102837/5278541/assets/AgenticScene-B4GCuu1h.js"
+  },
+  {
+    "event": "request",
+    "type": "script",
+    "method": "GET",
+    "url": "https://cdn.shopify.com/oxygen-v2/47215/49013/102837/5278541/assets/OnlineScene-DB2hTp3m.js"
+  },
+  {
+    "event": "response",
+    "url": "https://cdn.shopify.com/s/files/1/0951/3130/4218/files/chatgptdesktopposter_12_10.webp?v=1765374017&width=600&height=580&crop=center",
+    "type": "image",
+    "status": 200
+  },
+  {
+    "event": "response",
+    "url": "https://cdn.shopify.com/s/files/1/0951/3130/4218/files/preview_images/5aa1f17e22044052af94fde4bb1d052c.thumbnail.0000000000.jpg?v=1765338996&width=1300&crop=center",
+    "type": "image",
+    "status": 200
+  },
+  {
+    "event": "response",
+    "url": "https://cdn.shopify.com/oxygen-v2/47215/49013/102837/5278541/assets/OnlineScene-DB2hTp3m.js",
+    "type": "script",
+    "status": 200
+  },
+  {
+    "event": "response",
+    "url": "https://cdn.shopify.com/oxygen-v2/47215/49013/102837/5278541/assets/AgenticScene-B4GCuu1h.js",
+    "type": "script",
+    "status": 200
+  },
+  {
+    "event": "request",
+    "type": "ping",
+    "method": "POST",
+    "url": "https://www.shopify.com/.well-known/dux?v2"
+  },
+  {
+    "event": "blocked",
+    "url": "https://www.shopify.com/.well-known/dux?v2",
+    "method": "POST",
+    "reason": "read-only guard"
+  },
+  {
+    "event": "request",
+    "type": "script",
+    "method": "GET",
+    "url": "https://cdn.shopify.com/oxygen-v2/47215/49013/102837/5278541/assets/RiveInner-DYSph1LS.js"
+  },
+  {
+    "event": "request",
+    "type": "fetch",
+    "method": "GET",
+    "url": "https://cdn.shopify.com/s/files/1/0951/3130/4218/files/OnlineScene.theatre-project-state_1_5a646934-a79e-49ac-80a9-825d8a3fb221.json?v=1787919820"
+  },
+  {
+    "event": "request",
+    "type": "script",
+    "method": "GET",
+    "url": "https://cdn.shopify.com/oxygen-v2/47215/49013/102837/5278541/assets/RetailScene-CUkgyx5X.js"
+  },
+  {
+    "event": "request",
+    "type": "script",
+    "method": "GET",
+    "url": "https://cdn.shopify.com/oxygen-v2/47215/49013/102837/5278541/assets/MarketingScene-BNzfXv8W.js"
+  },
+  {
+    "event": "failed",
+    "type": "ping",
+    "url": "https://www.shopify.com/.well-known/dux?v2",
+    "error": "net::ERR_BLOCKED_BY_CLIENT.Inspector"
+  },
+  {
+    "event": "response",
+    "url": "https://cdn.shopify.com/oxygen-v2/47215/49013/102837/5278541/assets/RiveInner-DYSph1LS.js",
+    "type": "script",
+    "status": 200
+  },
+  {
+    "event": "response",
+    "url": "https://cdn.shopify.com/oxygen-v2/47215/49013/102837/5278541/assets/RetailScene-CUkgyx5X.js",
+    "type": "script",
+    "status": 200
+  },
+  {
+    "event": "response",
+    "url": "https://cdn.shopify.com/s/files/1/0951/3130/4218/files/OnlineScene.theatre-project-state_1_5a646934-a79e-49ac-80a9-825d8a3fb221.json?v=1787919820",
+    "type": "fetch",
+    "status": 200
+  },
+  {
+    "event": "response",
+    "url": "https://cdn.shopify.com/oxygen-v2/47215/49013/102837/5278541/assets/MarketingScene-BNzfXv8W.js",
+    "type": "script",
+    "status": 200
+  },
+  {
+    "event": "request",
+    "type": "image",
+    "method": "GET",
+    "url": "https://cdn.shopify.com/s/files/1/0951/3130/4218/files/mfi.svg?v=1764886245"
+  },
+  {
+    "event": "request",
+    "type": "image",
+    "method": "GET",
+    "url": "https://cdn.shopify.com/s/files/1/0951/3130/4218/files/Frame_2085655178.svg?v=1762809585"
+  },
+  {
+    "event": "request",
+    "type": "image",
+    "method": "GET",
+    "url": "https://cdn.shopify.com/s/files/1/0951/3130/4218/files/health.svg?v=1764886194"
+  },
+  {
+    "event": "request",
+    "type": "image",
+    "method": "GET",
+    "url": "https://cdn.shopify.com/s/files/1/0951/3130/4218/files/cloud.svg?v=1762209241"
+  },
+  {
+    "event": "request",
+    "type": "image",
+    "method": "GET",
+    "url": "https://cdn.shopify.com/s/files/1/0951/3130/4218/files/connectivity_15bc343f-0942-4223-b315-d760c4e83562.svg?v=1764886483"
+  },
+  {
+    "event": "response",
+    "url": "https://cdn.shopify.com/s/files/1/0951/3130/4218/files/Frame_2085655178.svg?v=1762809585",
+    "type": "image",
+    "status": 200
+  },
+  {
+    "event": "response",
+    "url": "https://cdn.shopify.com/s/files/1/0951/3130/4218/files/mfi.svg?v=1764886245",
+    "type": "image",
+    "status": 200
+  },
+  {
+    "event": "response",
+    "url": "https://cdn.shopify.com/s/files/1/0951/3130/4218/files/health.svg?v=1764886194",
+    "type": "image",
+    "status": 200
+  },
+  {
+    "event": "response",
+    "url": "https://cdn.shopify.com/s/files/1/0951/3130/4218/files/cloud.svg?v=1762209241",
+    "type": "image",
+    "status": 200
+  },
+  {
+    "event": "response",
+    "url": "https://cdn.shopify.com/s/files/1/0951/3130/4218/files/connectivity_15bc343f-0942-4223-b315-d760c4e83562.svg?v=1764886483",
+    "type": "image",
+    "status": 200
+  },
+  {
+    "event": "request",
+    "type": "fetch",
+    "method": "GET",
+    "url": "https://cdn.shopify.com/s/files/1/0951/3130/4218/files/MarketingScene.theatre-project-state_12.json?v=1787919811"
+  },
+  {
+    "event": "request",
+    "type": "script",
+    "method": "GET",
+    "url": "https://cdn.shopify.com/oxygen-v2/47215/49013/102837/5278541/assets/CheckoutScene-CylhQgh7.js"
+  },
+  {
+    "event": "request",
+    "type": "script",
+    "method": "GET",
+    "url": "https://cdn.shopify.com/oxygen-v2/47215/49013/102837/5278541/assets/useObjectInteraction-BkB3fyKL.js"
+  },
+  {
+    "event": "request",
+    "type": "script",
+    "method": "GET",
+    "url": "https://cdn.shopify.com/oxygen-v2/47215/49013/102837/5278541/assets/OperationsScene-Gsbrngcl.js"
+  },
+  {
+    "event": "request",
+    "type": "image",
+    "method": "GET",
+    "url": "https://cdn.shopify.com/s/files/1/0951/3130/4218/files/BG-G.png?v=1761951092&width=700&height=467&crop=center"
+  },
+  {
+    "event": "request",
+    "type": "image",
+    "method": "GET",
+    "url": "https://cdn.shopify.com/s/files/1/0951/3130/4218/files/texture-src-90.jpg"
+  },
+  {
+    "event": "request",
+    "type": "image",
+    "method": "GET",
+    "url": "https://cdn.shopify.com/b/shopify-brochure2-assets/03cf615f7c023dd5afc16904b8e4b619.png?width=700&crop=center"
+  },
+  {
+    "event": "request",
+    "type": "image",
+    "method": "GET",
+    "url": "https://cdn.shopify.com/s/files/1/0951/3130/4218/files/U94_Markets_in_the_Checkout.png?v=1764964356&width=700&height=411&crop=center"
+  },
+  {
+    "event": "response",
+    "url": "https://cdn.shopify.com/s/files/1/0951/3130/4218/files/MarketingScene.theatre-project-state_12.json?v=1787919811",
+    "type": "fetch",
+    "status": 200
+  },
+  {
+    "event": "response",
+    "url": "https://cdn.shopify.com/oxygen-v2/47215/49013/102837/5278541/assets/CheckoutScene-CylhQgh7.js",
+    "type": "script",
+    "status": 200
+  },
+  {
+    "event": "response",
+    "url": "https://cdn.shopify.com/oxygen-v2/47215/49013/102837/5278541/assets/OperationsScene-Gsbrngcl.js",
+    "type": "script",
+    "status": 200
+  },
+  {
+    "event": "response",
+    "url": "https://cdn.shopify.com/oxygen-v2/47215/49013/102837/5278541/assets/useObjectInteraction-BkB3fyKL.js",
+    "type": "script",
+    "status": 200
+  },
+  {
+    "event": "response",
+    "url": "https://cdn.shopify.com/b/shopify-brochure2-assets/03cf615f7c023dd5afc16904b8e4b619.png?width=700&crop=center",
+    "type": "image",
+    "status": 200
+  },
+  {
+    "event": "response",
+    "url": "https://cdn.shopify.com/s/files/1/0951/3130/4218/files/texture-src-90.jpg",
+    "type": "image",
+    "status": 200
+  },
+  {
+    "event": "response",
+    "url": "https://cdn.shopify.com/s/files/1/0951/3130/4218/files/BG-G.png?v=1761951092&width=700&height=467&crop=center",
+    "type": "image",
+    "status": 200
+  },
+  {
+    "event": "response",
+    "url": "https://cdn.shopify.com/s/files/1/0951/3130/4218/files/U94_Markets_in_the_Checkout.png?v=1764964356&width=700&height=411&crop=center",
+    "type": "image",
+    "status": 200
+  },
+  {
+    "event": "request",
+    "type": "ping",
+    "method": "POST",
+    "url": "https://www.shopify.com/.well-known/dux?v2"
+  },
+  {
+    "event": "blocked",
+    "url": "https://www.shopify.com/.well-known/dux?v2",
+    "method": "POST",
+    "reason": "read-only guard"
+  },
+  {
+    "event": "request",
+    "type": "media",
+    "method": "GET",
+    "url": "https://cdn.shopify.com/b/shopify-brochure2-assets/36c19199093173f378c64fa38090c7c2.webm"
+  },
+  {
+    "event": "response",
+    "url": "https://cdn.shopify.com/b/shopify-brochure2-assets/36c19199093173f378c64fa38090c7c2.webm",
+    "type": "media",
+    "status": 206
+  },
+  {
+    "event": "failed",
+    "type": "ping",
+    "url": "https://www.shopify.com/.well-known/dux?v2",
+    "error": "net::ERR_BLOCKED_BY_CLIENT.Inspector"
+  },
+  {
+    "event": "request",
+    "type": "script",
+    "method": "GET",
+    "url": "https://cdn.shopify.com/oxygen-v2/47215/49013/102837/5278541/assets/B2BScene-CtOv5MoS.js"
+  },
+  {
+    "event": "request",
+    "type": "script",
+    "method": "GET",
+    "url": "https://cdn.shopify.com/oxygen-v2/47215/49013/102837/5278541/assets/FinanceScene-U3esXMZ2.js"
+  },
+  {
+    "event": "request",
+    "type": "script",
+    "method": "GET",
+    "url": "https://cdn.shopify.com/oxygen-v2/47215/49013/102837/5278541/assets/ShippingScene--JXj5c3u.js"
+  },
+  {
+    "event": "request",
+    "type": "image",
+    "method": "GET",
+    "url": "https://cdn.shopify.com/b/shopify-brochure2-assets/1bf084da109bb3fe83016948c3c88b1f.png?width=700&crop=center"
+  },
+  {
+    "event": "request",
+    "type": "image",
+    "method": "GET",
+    "url": "https://cdn.shopify.com/s/files/1/0951/3130/4218/files/B4.png?v=1761090303&width=300&height=153&crop=center"
+  },
+  {
+    "event": "request",
+    "type": "image",
+    "method": "GET",
+    "url": "https://cdn.shopify.com/s/files/1/0951/3130/4218/files/U158_Automated_transfers_for_Shopify_Balance_payouts.png?v=1764976228&width=300&height=355&crop=center"
+  },
+  {
+    "event": "request",
+    "type": "image",
+    "method": "GET",
+    "url": "https://cdn.shopify.com/s/files/1/0951/3130/4218/files/Rectangle_240657548.jpg?v=1760629924&width=300&height=209&crop=center"
+  },
+  {
+    "event": "request",
+    "type": "image",
+    "method": "GET",
+    "url": "https://cdn.shopify.com/s/files/1/0951/3130/4218/files/U163_Spend_controls_secondary_cardholders_for_Balance.png?v=1762888832&width=300&height=461&crop=center"
+  },
+  {
+    "event": "request",
+    "type": "ping",
+    "method": "POST",
+    "url": "https://www.shopify.com/.well-known/dux?v2"
+  },
+  {
+    "event": "blocked",
+    "url": "https://www.shopify.com/.well-known/dux?v2",
+    "method": "POST",
+    "reason": "read-only guard"
+  },
+  {
+    "event": "response",
+    "url": "https://cdn.shopify.com/oxygen-v2/47215/49013/102837/5278541/assets/B2BScene-CtOv5MoS.js",
+    "type": "script",
+    "status": 200
+  },
+  {
+    "event": "response",
+    "url": "https://cdn.shopify.com/oxygen-v2/47215/49013/102837/5278541/assets/FinanceScene-U3esXMZ2.js",
+    "type": "script",
+    "status": 200
+  },
+  {
+    "event": "response",
+    "url": "https://cdn.shopify.com/oxygen-v2/47215/49013/102837/5278541/assets/ShippingScene--JXj5c3u.js",
+    "type": "script",
+    "status": 200
+  },
+  {
+    "event": "response",
+    "url": "https://cdn.shopify.com/s/files/1/0951/3130/4218/files/Rectangle_240657548.jpg?v=1760629924&width=300&height=209&crop=center",
+    "type": "image",
+    "status": 200
+  },
+  {
+    "event": "response",
+    "url": "https://cdn.shopify.com/b/shopify-brochure2-assets/1bf084da109bb3fe83016948c3c88b1f.png?width=700&crop=center",
+    "type": "image",
+    "status": 200
+  },
+  {
+    "event": "response",
+    "url": "https://cdn.shopify.com/s/files/1/0951/3130/4218/files/B4.png?v=1761090303&width=300&height=153&crop=center",
+    "type": "image",
+    "status": 200
+  },
+  {
+    "event": "response",
+    "url": "https://cdn.shopify.com/s/files/1/0951/3130/4218/files/U163_Spend_controls_secondary_cardholders_for_Balance.png?v=1762888832&width=300&height=461&crop=center",
+    "type": "image",
+    "status": 200
+  },
+  {
+    "event": "response",
+    "url": "https://cdn.shopify.com/s/files/1/0951/3130/4218/files/U158_Automated_transfers_for_Shopify_Balance_payouts.png?v=1764976228&width=300&height=355&crop=center",
+    "type": "image",
+    "status": 200
+  },
+  {
+    "event": "failed",
+    "type": "ping",
+    "url": "https://www.shopify.com/.well-known/dux?v2",
+    "error": "net::ERR_BLOCKED_BY_CLIENT.Inspector"
+  },
+  {
+    "event": "request",
+    "type": "ping",
+    "method": "POST",
+    "url": "https://www.shopify.com/.well-known/dux?v2"
+  },
+  {
+    "event": "blocked",
+    "url": "https://www.shopify.com/.well-known/dux?v2",
+    "method": "POST",
+    "reason": "read-only guard"
+  },
+  {
+    "event": "request",
+    "type": "media",
+    "method": "GET",
+    "url": "https://cdn.shopify.com/b/shopify-brochure2-assets/aa10848227f17c1f0ae086225f8e6eca.webm"
+  },
+  {
+    "event": "response",
+    "url": "https://cdn.shopify.com/b/shopify-brochure2-assets/aa10848227f17c1f0ae086225f8e6eca.webm",
+    "type": "media",
+    "status": 206
+  }
+]

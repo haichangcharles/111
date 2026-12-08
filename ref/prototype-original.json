@@ -1,0 +1,71 @@
+{
+  "probes": [
+    {
+      "id": "circles",
+      "role": "scene",
+      "width": 1440,
+      "sequence": "circle-draw",
+      "samples": [
+        "lines"
+      ],
+      "locator": "https://www.shopify.com/editions/winter2026#davinci",
+      "resource": "ref/original/construction.svg",
+      "implementation": "ref/original/draw.js",
+      "driver": "time",
+      "mapping": "timed",
+      "range": {
+        "value": 1800,
+        "unit": "ms",
+        "tolerance": 40
+      },
+      "target": "construction-circles",
+      "layer": "overlay",
+      "property": "r",
+      "frames": [
+        {
+          "state": "circle-a",
+          "at": 0,
+          "value": "425",
+          "result": "first-circle"
+        },
+        {
+          "state": "circle-b",
+          "at": 0.5,
+          "value": "550",
+          "result": "second-circle"
+        },
+        {
+          "state": "circle-c",
+          "at": 1,
+          "value": "805",
+          "result": "third-circle"
+        }
+      ]
+    },
+    {
+      "id": "title",
+      "role": "heading",
+      "width": 1440,
+      "sequence": null,
+      "samples": [
+        "ink"
+      ],
+      "locator": "https://www.shopify.com/editions/winter2026#top",
+      "resource": "ref/original/heading.html",
+      "implementation": "ref/original/heading.html",
+      "driver": "none",
+      "mapping": "static",
+      "target": "edition-title",
+      "layer": "glyphs",
+      "property": "visibility",
+      "frames": [
+        {
+          "state": "hero-1440",
+          "at": 0,
+          "value": "visible",
+          "result": "whole-title"
+        }
+      ]
+    }
+  ]
+}

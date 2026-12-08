@@ -1,0 +1,46 @@
+{
+  "selector": "main",
+  "viewport": {
+    "width": 1440,
+    "height": 900
+  },
+  "rect": {
+    "x": 0,
+    "y": 0,
+    "width": 1440,
+    "height": 26346.1875
+  },
+  "style": {
+    "display": "block",
+    "position": "relative",
+    "color": "rgb(246, 243, 236)",
+    "font-size": "16px",
+    "background-color": "rgba(0, 0, 0, 0)"
+  },
+  "children": [
+    {
+      "tag": "section"
+    },
+    {
+      "tag": "section"
+    },
+    {
+      "tag": "section"
+    },
+    {
+      "tag": "section"
+    },
+    {
+      "tag": "section"
+    },
+    {
+      "tag": "section"
+    },
+    {
+      "tag": "section"
+    },
+    {
+      "tag": "section"
+    }
+  ]
+}
