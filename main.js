@@ -1,5 +1,5 @@
-import Lenis from "./scripts/lenis.js?v=thinkdo4";
-import { startStage } from "./src/stage/stage.js?v=thinkdo4";
+import Lenis from "./scripts/lenis.js?v=thinkdo5";
+import { startStage } from "./src/stage/stage.js?v=thinkdo5";
 
 // lenis.js damp — smooth the construction intro with the same exponential blend.
 function lerp(x, y, t) {
@@ -59,9 +59,9 @@ resize();
 addEventListener("resize", resize);
 
 function lineRgb() {
-  const mode = document.documentElement.dataset.mode || "daylight";
-  if (mode === "spatial") return "29,78,168";
-  if (mode === "california") return "138,76,38";
+  const mode = document.documentElement.dataset.mode || "daylight-oil";
+  if (mode === "classic-oil") return "246,243,236";
+  if (mode === "particles") return "36,91,255";
   return "44,43,36";
 }
 
@@ -318,14 +318,15 @@ document.querySelectorAll('a[href^="#"]').forEach(anchor => {
   });
 });
 
-// Top-right 3-mode visual switcher (Daylight / Spatial / California)
-const MODES = new Set(["daylight", "spatial", "california"]);
+// Top-right 3-mode visual switcher (Daylight Oil / Particles / Classic Oil)
+const MODES = new Set(["daylight-oil", "particles", "classic-oil"]);
 const modeSwitch = document.getElementById("mode-switch");
 function applyMode(nextMode, persist = true) {
-  const mode = MODES.has(nextMode) ? nextMode : "daylight";
+  const mode = MODES.has(nextMode) ? nextMode : "daylight-oil";
+  const isDark = mode === "classic-oil";
   document.documentElement.dataset.mode = mode;
-  document.documentElement.dataset.theme = "light";
-  document.documentElement.dataset.railTheme = "light";
+  document.documentElement.dataset.theme = isDark ? "dark" : "light";
+  document.documentElement.dataset.railTheme = isDark ? "dark" : "light";
   if (modeSwitch) {
     modeSwitch.querySelectorAll("button[data-mode]").forEach(btn => {
       const on = btn.dataset.mode === mode;
@@ -341,7 +342,7 @@ function applyMode(nextMode, persist = true) {
 const savedMode = (() => {
   try { return localStorage.getItem("thinkdo-mode"); } catch { return null; }
 })();
-applyMode(savedMode || "daylight", false);
+applyMode(savedMode || "daylight-oil", false);
 if (modeSwitch) {
   modeSwitch.addEventListener("click", event => {
     const btn = event.target.closest("button[data-mode]");

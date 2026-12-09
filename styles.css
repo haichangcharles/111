@@ -36,47 +36,87 @@
   color-scheme: light;
 }
 
-/* Mode 2: Bright Spatial Glass (World Labs × Physical Intelligence) */
-html[data-mode="spatial"] {
-  --bg: #eaf1f9;
-  --ink: #0f1d32;
-  --ink-dark: #0f1d32;
-  --cream: #0f1d32;
-  --muted: rgba(15, 29, 50, 0.70);
-  --muted-dark: #445a74;
-  --parchment: #dde8f5;
-  --accent: #1a66ff;
-  --surface: rgba(244, 249, 255, 0.80);
-  --surface-strong: rgba(246, 250, 255, 0.90);
-  --header-fade: rgba(234, 241, 249, 0.88);
-  --hero-glass: rgba(246, 250, 255, 0.74);
-  --hero-border: rgba(26, 102, 255, 0.28);
-  --pill-bg: #113266;
+/* Mode 2: Pure 3D Particles (Gallery Alabaster + Cobalt/Ink Point Clouds) */
+html[data-mode="particles"] {
+  --bg: #f4f6fa;
+  --ink: #111828;
+  --ink-dark: #111828;
+  --cream: #111828;
+  --muted: rgba(17, 24, 40, 0.70);
+  --muted-dark: #485670;
+  --parchment: #e7ecf5;
+  --accent: #245bff;
+  --surface: rgba(250, 252, 255, 0.78);
+  --surface-strong: rgba(250, 252, 255, 0.90);
+  --header-fade: rgba(244, 246, 250, 0.88);
+  --hero-glass: rgba(252, 253, 255, 0.72);
+  --hero-border: rgba(36, 91, 255, 0.24);
+  --pill-bg: #142758;
   --pill-ink: #ffffff;
-  --hair: rgba(15, 29, 50, 0.14);
-  --hair-dark: rgba(15, 29, 50, 0.14);
+  --hair: rgba(17, 24, 40, 0.13);
+  --hair-dark: rgba(17, 24, 40, 0.13);
 }
 
-/* Mode 3: Warm California Daylight (Sunlit Bay Area NeoLab) */
-html[data-mode="california"] {
-  --bg: #faf1e2;
-  --ink: #271c12;
-  --ink-dark: #271c12;
-  --cream: #271c12;
-  --muted: rgba(39, 28, 18, 0.72);
-  --muted-dark: #6b5642;
-  --parchment: #f3e4cc;
-  --accent: #d45828;
-  --surface: rgba(255, 250, 241, 0.84);
-  --surface-strong: rgba(255, 251, 244, 0.92);
-  --header-fade: rgba(250, 241, 226, 0.88);
-  --hero-glass: rgba(255, 250, 242, 0.76);
-  --hero-border: rgba(212, 88, 40, 0.30);
-  --pill-bg: #c44a1c;
-  --pill-ink: #ffffff;
-  --hair: rgba(39, 28, 18, 0.14);
-  --hair-dark: rgba(39, 28, 18, 0.14);
+/* Mode 3: Classic Oil Painting (Chiaroscuro Renaissance Oil on Canvas) */
+html[data-mode="classic-oil"] {
+  --bg: #08090c;
+  --ink: #f7f7ee;
+  --ink-dark: #292919;
+  --cream: #f7f7ee;
+  --muted: rgba(247, 247, 238, 0.76);
+  --muted-dark: #5c5c4e;
+  --parchment: #dcdcd0;
+  --accent: #d9b061;
+  --surface: rgba(247, 247, 238, 0.90);
+  --surface-strong: rgba(247, 247, 238, 0.95);
+  --header-fade: rgba(8, 9, 12, 0.72);
+  --hero-glass: radial-gradient(circle at 50% 48%, rgba(16, 20, 24, 0.44), rgba(16, 20, 24, 0.14));
+  --hero-border: rgba(255, 255, 255, 0.50);
+  --pill-bg: #f7f7ee;
+  --pill-ink: #141410;
+  --hair: rgba(247, 247, 238, 0.18);
+  --hair-dark: rgba(41, 41, 25, 0.14);
+  color-scheme: dark;
 }
+html[data-mode="classic-oil"] .hero-frame {
+  color: #ffffff;
+  text-shadow: 0 2px 18px rgba(0, 0, 0, 0.45);
+}
+html[data-mode="classic-oil"] .wave,
+html[data-mode="classic-oil"] .script {
+  color: #f7f7ee;
+  text-shadow: 0 4px 32px rgba(0, 0, 0, 0.42);
+}
+html[data-mode="classic-oil"] #publications .wave,
+html[data-mode="classic-oil"] #publications .script {
+  color: #292919;
+  text-shadow: none;
+}
+html[data-mode="classic-oil"] .mode-switch {
+  background: rgba(16, 18, 22, 0.56);
+  border-color: rgba(247, 247, 238, 0.24);
+}
+html[data-mode="classic-oil"] .mode-switch button {
+  color: rgba(247, 247, 238, 0.74);
+}
+html[data-mode="classic-oil"] .mode-switch button:hover {
+  color: #ffffff;
+}
+html[data-mode="classic-oil"] .mode-switch button.is-active,
+html[data-mode="classic-oil"] .mode-switch button[aria-pressed="true"] {
+  background: #f7f7ee;
+  color: #141410;
+}
+html[data-mode="classic-oil"] #cola .feature-board article.editorial,
+html[data-mode="classic-oil"] #cola .feature-board article.compact {
+  background: rgba(14, 13, 11, 0.62);
+  border-color: rgba(247, 247, 238, 0.16);
+}
+html[data-mode="classic-oil"] #cola .feature-board h3,
+html[data-mode="classic-oil"] #cola .feature-board .board-kicker { color: #f7f7ee; }
+html[data-mode="classic-oil"] #cola .feature-board p,
+html[data-mode="classic-oil"] #cola .feature-board li { color: rgba(247, 247, 238, 0.82); }
+html[data-mode="classic-oil"] #cola .feature-board .meta-tag { color: #f0d48a; border-color: rgba(240, 212, 138, 0.35); }
 
 * { box-sizing: border-box; }
 html { background: var(--bg); }

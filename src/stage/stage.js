@@ -1144,66 +1144,453 @@ export function startStage(root) {
     return t;
   }
 
-  // Live 3-mode visual palettes (Daylight / Spatial / California) — switched from top-right header pill!
+  // =========================================================================
+  // PURE 3D PARTICLE SCULPTURE ENGINE (15,000 GPU-morphed particles, ZERO images/meshes!)
+  // Activated when top-right mode switcher is set to "Particles"
+  // =========================================================================
+  function createParticleSculptureEngine() {
+    const COUNT = 15000;
+    const pScene = new THREE.Scene();
+    const pCam = new THREE.PerspectiveCamera(36, 1.6, 0.1, 80);
+    pCam.position.set(0, 0, 7.6);
+
+    function seeded(i, k) {
+      const s = Math.sin(i * 12.9898 + k * 78.233) * 43758.5453;
+      return s - Math.floor(s);
+    }
+
+    const formations = {};
+    const paletteHex = ["#1b253a", "#245bff", "#3b92dc", "#d67d2c", "#c85535"];
+    const baseCols = paletteHex.map(h => new THREE.Color(h));
+
+    for (const key of ORDER) {
+      const pos = new Float32Array(COUNT * 3);
+      for (let i = 0; i < COUNT; i++) {
+        const u = seeded(i, 1);
+        const v = seeded(i, 2);
+        const w = seeded(i, 3);
+        const t = (i / COUNT) * Math.PI * 2;
+        let x = 0, y = 0, z = 0;
+
+        if (key === "hero") {
+          // Two reaching luminous braided particle wings converging from left & right toward center!
+          const side = i % 2 === 0 ? -1 : 1;
+          const reach = Math.pow(u, 0.72);
+          const armX = side * (0.42 + reach * 4.4);
+          const ribbon = Math.sin(reach * 7.5 + v * Math.PI * 2) * (0.18 + reach * 0.65);
+          const spread = (w - 0.5) * (0.28 + reach * 0.95);
+          x = armX;
+          y = ribbon * 0.62 + Math.cos(reach * 4.0 + side) * 0.35 + spread * 0.55;
+          z = Math.cos(reach * 7.5 + v * Math.PI * 2) * (0.25 + reach * 0.85) - 0.6;
+        } else if (key === "thesis") {
+          // Interlocking 3D Möbius ribbon + dual co-reasoning orbital streams (shifted slightly right)
+          if (i < COUNT * 0.72) {
+            const a = u * Math.PI * 2;
+            const s = (v - 0.5) * 1.15;
+            const R = 1.85;
+            x = (R + s * Math.cos(a * 0.5)) * Math.cos(a) + 0.95;
+            y = (R + s * Math.cos(a * 0.5)) * Math.sin(a) * 0.86;
+            z = s * Math.sin(a * 0.5) * 1.4 + Math.sin(a * 2.0) * 0.35;
+          } else {
+            const a = u * Math.PI * 4;
+            const r = 2.45 + (w - 0.5) * 0.35;
+            x = Math.cos(a) * r + 0.95;
+            y = Math.sin(a * 2.0) * 0.95;
+            z = Math.sin(a) * r * 0.7;
+          }
+        } else if (key === "cola") {
+          // Swirling turbulent double-helix torus core + 3 inclined concentric particle halos!
+          if (i < COUNT * 0.58) {
+            const a = u * Math.PI * 2;
+            const b = v * Math.PI * 2;
+            const R = 1.25;
+            const r = 0.52 + 0.16 * Math.sin(a * 3.0 + b * 2.0);
+            x = (R + r * Math.cos(b)) * Math.cos(a) + 1.1;
+            y = (R + r * Math.cos(b)) * Math.sin(a);
+            z = r * Math.sin(b) * 1.35;
+          } else {
+            const ringIdx = i % 3;
+            const rad = 2.05 + ringIdx * 0.42 + (w - 0.5) * 0.08;
+            const a = u * Math.PI * 2;
+            const tilt = ringIdx === 0 ? 0.55 : (ringIdx === 1 ? -0.72 : 0.32);
+            const rx = Math.cos(a) * rad;
+            const ry = Math.sin(a) * rad * Math.cos(tilt);
+            const rz = Math.sin(a) * rad * Math.sin(tilt);
+            x = rx + 1.1;
+            y = ry;
+            z = rz;
+          }
+        } else if (key === "context") {
+          // 3 tilted floating 3D lattice planes of context nodes + curved particle bridge arcs
+          const pane = i % 3;
+          if (i < COUNT * 0.78) {
+            const gx = (u - 0.5) * 2.15;
+            const gy = (v - 0.5) * 2.35;
+            const px = (pane - 1) * 2.15 + 0.35;
+            const py = (pane === 1 ? -0.15 : (pane === 0 ? 0.22 : -0.05));
+            const yaw = -0.34;
+            x = px + gx * Math.cos(yaw);
+            y = py + gy;
+            z = -gx * Math.sin(yaw) + (w - 0.5) * 0.08 - pane * 0.35;
+          } else {
+            const a = u * Math.PI;
+            x = (u - 0.5) * 5.6 + 0.35;
+            y = Math.sin(a * 2.0 + pane) * 1.15;
+            z = Math.cos(a * 2.0) * 0.85 - 0.4;
+          }
+        } else if (key === "memory") {
+          // Central geodesic sphere + 8 orbiting MaaS satellite particle clusters & filaments
+          if (i < COUNT * 0.48) {
+            const phi = Math.acos(2 * u - 1);
+            const theta = v * Math.PI * 2;
+            const r = 1.12 + (w - 0.5) * 0.06;
+            x = r * Math.sin(phi) * Math.cos(theta) + 0.95;
+            y = r * Math.cos(phi);
+            z = r * Math.sin(phi) * Math.sin(theta);
+          } else if (i < COUNT * 0.84) {
+            const cIdx = i % 8;
+            const ca = (cIdx / 8) * Math.PI * 2;
+            const cx = Math.cos(ca) * 2.35 + 0.95;
+            const cy = Math.sin(ca * 1.5 + cIdx) * 0.95;
+            const cz = Math.sin(ca) * 1.65;
+            const phi = Math.acos(2 * u - 1);
+            const theta = v * Math.PI * 2;
+            const sr = 0.24 * Math.cbrt(w);
+            x = cx + sr * Math.sin(phi) * Math.cos(theta);
+            y = cy + sr * Math.cos(phi);
+            z = cz + sr * Math.sin(phi) * Math.sin(theta);
+          } else {
+            const cIdx = i % 8;
+            const ca = (cIdx / 8) * Math.PI * 2;
+            const frac = u;
+            x = Math.cos(ca) * 2.35 * frac + 0.95;
+            y = Math.sin(ca * 1.5 + cIdx) * 0.95 * frac;
+            z = Math.sin(ca) * 1.65 * frac;
+          }
+        } else if (key === "benchmarks") {
+          // Precision 3D spherical-harmonic radial & angular interference shells
+          const phi = Math.acos(2 * u - 1);
+          const theta = v * Math.PI * 2;
+          const shell = (i % 3);
+          const harm = 0.28 * Math.sin(4 * phi) * Math.cos(3 * theta);
+          const r = (1.05 + shell * 0.65) + harm;
+          x = r * Math.sin(phi) * Math.cos(theta) + 0.75;
+          y = r * Math.cos(phi);
+          z = r * Math.sin(phi) * Math.sin(theta);
+        } else if (key === "team") {
+          // Sweeping sunlit murmuration wave ribbon rising diagonally across the canvas
+          const s = (u - 0.5) * 8.2;
+          const b = (v - 0.5) * 2.4;
+          x = s;
+          y = Math.sin(s * 0.65 + b * 0.7) * 1.15 + s * 0.18 + (w - 0.5) * 0.45;
+          z = Math.cos(s * 0.55 - b * 0.9) * 1.35 - 0.6;
+        } else {
+          // Publications: Flowing archival calligraphy ink sine waves across linen paper
+          const strand = i % 7;
+          const sx = (u - 0.5) * 8.8;
+          const sy = (strand - 3) * 0.52 + Math.sin(sx * 0.85 + strand * 0.7) * 0.48 + (v - 0.5) * 0.14;
+          const sz = Math.cos(sx * 0.65 + strand) * 0.85 - 0.8;
+          x = sx; y = sy; z = sz;
+        }
+
+        pos[i * 3] = x;
+        pos[i * 3 + 1] = y;
+        pos[i * 3 + 2] = z;
+      }
+      formations[key] = pos;
+    }
+
+    const colArr = new Float32Array(COUNT * 3);
+    const sizeArr = new Float32Array(COUNT);
+    const seedArr = new Float32Array(COUNT);
+    for (let i = 0; i < COUNT; i++) {
+      const c = baseCols[Math.floor(seeded(i, 7) * baseCols.length)];
+      colArr[i * 3] = c.r;
+      colArr[i * 3 + 1] = c.g;
+      colArr[i * 3 + 2] = c.b;
+      sizeArr[i] = 2.4 + seeded(i, 8) * 4.6;
+      seedArr[i] = seeded(i, 9);
+    }
+
+    const geo = new THREE.BufferGeometry();
+    const attrA = new THREE.BufferAttribute(new Float32Array(formations.hero), 3);
+    const attrB = new THREE.BufferAttribute(new Float32Array(formations.hero), 3);
+    geo.setAttribute("position", attrA);
+    geo.setAttribute("aPosB", attrB);
+    geo.setAttribute("aColor", new THREE.BufferAttribute(colArr, 3));
+    geo.setAttribute("aSize", new THREE.BufferAttribute(sizeArr, 1));
+    geo.setAttribute("aSeed", new THREE.BufferAttribute(seedArr, 1));
+
+    const mat = new THREE.ShaderMaterial({
+      transparent: true,
+      depthWrite: false,
+      uniforms: {
+        uMorph: { value: 0.0 },
+        uTime: { value: 0.0 },
+        uScroll: { value: 0.0 },
+        uPixelRatio: { value: Math.min(devicePixelRatio || 1, 2) },
+        uMouse: { value: new THREE.Vector2(0.5, 0.5) }
+      },
+      vertexShader: `
+        attribute vec3 aPosB;
+        attribute vec3 aColor;
+        attribute float aSize;
+        attribute float aSeed;
+        uniform float uMorph;
+        uniform float uTime;
+        uniform float uScroll;
+        uniform float uPixelRatio;
+        uniform vec2 uMouse;
+        varying vec3 vColor;
+        varying float vAlpha;
+        void main() {
+          float m = smoothstep(0.0, 1.0, uMorph);
+          vec3 p = mix(position, aPosB, m);
+          // Organic swirl during morph + gentle living breath
+          float swirl = sin(m * 3.14159265) * 0.55;
+          float ang = swirl * (0.8 + aSeed * 1.4);
+          float ca = cos(ang), sa = sin(ang);
+          p.xz = mat2(ca, -sa, sa, ca) * p.xz;
+          p.x += sin(uTime * 0.75 + aSeed * 18.0 + p.y * 0.9) * 0.09;
+          p.y += cos(uTime * 0.62 + aSeed * 23.0 + p.x * 0.8) * 0.09;
+          p.z += sin(uTime * 0.52 + aSeed * 13.0) * 0.08;
+
+          // Subtle pointer parallax swirl
+          vec2 mOff = (uMouse - 0.5) * 0.65;
+          p.x += mOff.x * (0.4 + aSeed * 0.6);
+          p.y += mOff.y * (0.4 + aSeed * 0.6);
+
+          vec4 mv = modelViewMatrix * vec4(p, 1.0);
+          gl_Position = projectionMatrix * mv;
+          float depthScale = clamp(7.2 / max(-mv.z, 1.4), 0.45, 2.2);
+          gl_PointSize = aSize * uPixelRatio * depthScale;
+          vColor = aColor;
+          vAlpha = clamp(0.42 + aSeed * 0.46, 0.25, 0.88);
+        }
+      `,
+      fragmentShader: `
+        varying vec3 vColor;
+        varying float vAlpha;
+        void main() {
+          float d = length(gl_PointCoord - 0.5);
+          if (d > 0.5) discard;
+          float soft = smoothstep(0.5, 0.14, d);
+          gl_FragColor = vec4(vColor, soft * vAlpha);
+        }
+      `
+    });
+
+    const pts = new THREE.Points(geo, mat);
+    pScene.add(pts);
+
+    let lastA = "hero";
+    let lastB = "hero";
+
+    return {
+      resize(w, h, dpr) {
+        pCam.aspect = w / Math.max(h, 1);
+        pCam.updateProjectionMatrix();
+        mat.uniforms.uPixelRatio.value = dpr;
+      },
+      render(curId, nextId, crossfade, curP, time, mouseVec) {
+        const keyA = formations[curId] ? curId : "hero";
+        const keyB = (nextId && formations[nextId]) ? nextId : keyA;
+        if (keyA !== lastA) {
+          attrA.array.set(formations[keyA]);
+          attrA.needsUpdate = true;
+          lastA = keyA;
+        }
+        if (keyB !== lastB) {
+          attrB.array.set(formations[keyB]);
+          attrB.needsUpdate = true;
+          lastB = keyB;
+        }
+        mat.uniforms.uMorph.value = crossfade;
+        mat.uniforms.uTime.value = time;
+        mat.uniforms.uScroll.value = curP;
+        mat.uniforms.uMouse.value.copy(mouseVec);
+
+        pts.rotation.y = time * 0.085 + curP * 0.65 + (mouseVec.x - 0.5) * 0.28;
+        pts.rotation.x = Math.sin(time * 0.22) * 0.08 + (mouseVec.y - 0.5) * 0.16;
+
+        renderer.setRenderTarget(null);
+        renderer.setClearColor(MODE_PALETTES.particles.clear, 1);
+        renderer.render(pScene, pCam);
+      }
+    };
+  }
+
+  // Pure luminous particle ring cluster helper (ZERO metallic/solid 3D CGI meshes!)
+  function createParticleRingField(radii, countPerRing, colorHex = "#245bff") {
+    const total = radii.length * countPerRing;
+    const pos = new Float32Array(total * 3);
+    const sizes = new Float32Array(total);
+    let idx = 0;
+    for (let r = 0; r < radii.length; r++) {
+      const rad = radii[r];
+      const tiltX = r === 0 ? 0.55 : (r === 1 ? -0.72 : 0.28);
+      const tiltY = r === 0 ? 0.25 : (r === 1 ? 0.6 : -0.85);
+      for (let i = 0; i < countPerRing; i++) {
+        const a = (i / countPerRing) * Math.PI * 2;
+        const j = (Math.sin(i * 41.3 + r * 7.1) * 0.5) * 0.07;
+        const x0 = Math.cos(a) * (rad + j);
+        const y0 = Math.sin(a) * (rad + j);
+        const z0 = (Math.cos(i * 19.7 + r) * 0.5) * 0.06;
+        // Tilt in 3D
+        const y1 = y0 * Math.cos(tiltX) - z0 * Math.sin(tiltX);
+        const z1 = y0 * Math.sin(tiltX) + z0 * Math.cos(tiltX);
+        const x2 = x0 * Math.cos(tiltY) + z1 * Math.sin(tiltY);
+        const z2 = -x0 * Math.sin(tiltY) + z1 * Math.cos(tiltY);
+        pos[idx * 3] = x2;
+        pos[idx * 3 + 1] = y1;
+        pos[idx * 3 + 2] = z2;
+        sizes[idx] = (i % 17 === 0) ? 7.0 : (2.6 + (i % 5) * 0.65);
+        idx++;
+      }
+    }
+    const geo = new THREE.BufferGeometry();
+    geo.setAttribute("position", new THREE.BufferAttribute(pos, 3));
+    geo.setAttribute("aSize", new THREE.BufferAttribute(sizes, 1));
+    const mat = new THREE.ShaderMaterial({
+      transparent: true,
+      depthWrite: false,
+      uniforms: {
+        uColor: { value: new THREE.Color(colorHex) },
+        uOpacity: { value: 0.78 },
+        uPixelRatio: { value: Math.min(devicePixelRatio || 1, 2) }
+      },
+      vertexShader: `
+        attribute float aSize;
+        uniform float uPixelRatio;
+        void main() {
+          vec4 mv = modelViewMatrix * vec4(position, 1.0);
+          gl_Position = projectionMatrix * mv;
+          gl_PointSize = aSize * uPixelRatio * clamp(6.0 / max(-mv.z, 1.5), 0.5, 2.0);
+        }
+      `,
+      fragmentShader: `
+        uniform vec3 uColor;
+        uniform float uOpacity;
+        void main() {
+          float d = length(gl_PointCoord - 0.5);
+          if (d > 0.5) discard;
+          gl_FragColor = vec4(uColor, smoothstep(0.5, 0.12, d) * uOpacity);
+        }
+      `
+    });
+    return new THREE.Points(geo, mat);
+  }
+
+  // Live 3-mode visual palettes (Daylight Oil / Particles / Classic Oil) — ZERO photorealism!
   const MODE_PALETTES = {
-    daylight: {
-      clear: new THREE.Color("#f3f0e8"),
-      paper: new THREE.Color("#f3f0e8"),
-      overlay: new THREE.Color("#eae6dc"),
+    "daylight-oil": {
+      isDark: false,
+      clear: new THREE.Color("#f4f1ea"),
+      paper: new THREE.Color("#f4f1ea"),
+      overlay: new THREE.Color("#ece8de"),
       bgTint: new THREE.Color("#ffffff"),
-      dissolve: new THREE.Color("#2c2b24"),
-      ring: new THREE.Color("#8b8779"),
-      gyro: new THREE.Color("#b8a586"),
-      gyroEmissive: new THREE.Color("#6e5c3e"),
-      node: new THREE.Color("#2f5aff"),
-      particle: new THREE.Color("#8c8472")
+      dissolve: new THREE.Color("#3a3529"),
+      ring: new THREE.Color("#8a8370"),
+      node: new THREE.Color("#2855c8"),
+      particle: new THREE.Color("#8a7e68")
     },
-    spatial: {
-      clear: new THREE.Color("#eaf1f9"),
-      paper: new THREE.Color("#eaf1f9"),
-      overlay: new THREE.Color("#dde8f5"),
-      bgTint: new THREE.Color("#e4f0ff"),
-      dissolve: new THREE.Color("#1a5fe0"),
-      ring: new THREE.Color("#4e7fc9"),
-      gyro: new THREE.Color("#7aa7e8"),
-      gyroEmissive: new THREE.Color("#1f57c2"),
-      node: new THREE.Color("#1a66ff"),
-      particle: new THREE.Color("#4a84de")
+    "particles": {
+      isDark: false,
+      clear: new THREE.Color("#f4f6fa"),
+      paper: new THREE.Color("#f4f6fa"),
+      overlay: new THREE.Color("#e8edf6"),
+      bgTint: new THREE.Color("#ffffff"),
+      dissolve: new THREE.Color("#245bff"),
+      ring: new THREE.Color("#3b6ee8"),
+      node: new THREE.Color("#245bff"),
+      particle: new THREE.Color("#245bff")
     },
-    california: {
-      clear: new THREE.Color("#faf1e2"),
-      paper: new THREE.Color("#faf1e2"),
-      overlay: new THREE.Color("#f3e4cc"),
-      bgTint: new THREE.Color("#fff0da"),
-      dissolve: new THREE.Color("#c85224"),
-      ring: new THREE.Color("#c97d52"),
-      gyro: new THREE.Color("#d99a4a"),
-      gyroEmissive: new THREE.Color("#9e4a1c"),
-      node: new THREE.Color("#d45828"),
-      particle: new THREE.Color("#d18146")
+    "classic-oil": {
+      isDark: true,
+      clear: new THREE.Color("#07080a"),
+      paper: new THREE.Color("#0b0c10"),
+      overlay: new THREE.Color("#dcdcd0"),
+      bgTint: new THREE.Color("#ffffff"),
+      dissolve: new THREE.Color("#f7f4e8"),
+      ring: new THREE.Color("#ffe28c"),
+      node: new THREE.Color("#ffe596"),
+      particle: new THREE.Color("#ffe28c")
     }
   };
   let activeMode = (document.documentElement.dataset.mode && MODE_PALETTES[document.documentElement.dataset.mode])
     ? document.documentElement.dataset.mode
-    : "daylight";
-  const studioSkyWarm = makeDaylightStudioBackdrop("#f6f4ee", "#edeae1", "#e4e0d5", "rgba(36, 40, 46, 0.08)");
-  const studioSkyCool = makeDaylightStudioBackdrop("#f1f5fa", "#e6eef7", "#dce6f2", "rgba(26, 72, 148, 0.09)");
+    : "daylight-oil";
+
+  const studioSkyWarm = makeDaylightStudioBackdrop("#f6f3ec", "#ede9de", "#e5e0d4", "rgba(44, 40, 32, 0.08)");
+  const studioSkyCool = makeDaylightStudioBackdrop("#f3f5f8", "#eaeef4", "#e1e7f0", "rgba(32, 58, 118, 0.08)");
+  const classicBgSidekick = loadTex("assets/layers/sidekick-bg.jpg");
+  const classicBgAgentic = loadTex("assets/layers/agentic-bg.jpg");
+  const classicBgOnline = loadTex("assets/layers/online-bg.jpg");
+  const classicBgShipping = loadTex("assets/layers/shipping-bg.jpg");
+  const classicBgTeam = loadTex("assets/scenes/scene-colonnade.jpg");
+
   const modeTintedBgs = [];
   const modeOrbitalGroups = [];
   const modeCallbacks = [];
+  const oilBindings = [];
+
+  function bindOil(mat, daylightTex, classicTex) {
+    oilBindings.push({ mat, daylightTex, classicTex });
+    const isBg = mat.uniforms.uIsBg && mat.uniforms.uIsBg.value > 0.5;
+    const attach = tex => {
+      mat.uniforms.uMap.value = tex;
+      mat.uniforms.uIsLight.value = activeMode === "classic-oil" ? 0.0 : 1.0;
+      if (!isBg && tex && tex.userData) {
+        if (tex.userData.sdf) {
+          mat.uniforms.uSdf.value = tex.userData.sdf;
+          mat.uniforms.uHasSdf.value = 1.0;
+        } else if (tex.userData.sdfListeners) {
+          mat.uniforms.uHasSdf.value = 0.0;
+          tex.userData.sdfListeners.push(sdfTex => {
+            if (mat.uniforms.uMap.value === tex) {
+              mat.uniforms.uSdf.value = sdfTex;
+              mat.uniforms.uHasSdf.value = 1.0;
+            }
+          });
+        }
+      }
+    };
+    attach(activeMode === "classic-oil" ? classicTex : daylightTex);
+    // Also listen for the alternate texture's SDF completion so switching modes later has instant SDF!
+    const altTex = activeMode === "classic-oil" ? daylightTex : classicTex;
+    if (!isBg && altTex && altTex.userData && !altTex.userData.sdf && altTex.userData.sdfListeners) {
+      altTex.userData.sdfListeners.push(sdfTex => {
+        if (mat.uniforms.uMap.value === altTex) {
+          mat.uniforms.uSdf.value = sdfTex;
+          mat.uniforms.uHasSdf.value = 1.0;
+        }
+      });
+    }
+  }
+
+  const particleEngine = createParticleSculptureEngine();
 
   const chapters = new Map();
 
   // =========================================================================
-  // 0. HERO (ThinkDo Lab: Sunlit San Francisco Bay Morning + White-Linen Human Hand +
-  // Brushed-Silver & Frosted Prismatic Glass AI Hand!)
+  // 0. HERO (Pure Impressionist / Chiaroscuro Oil Painting: SF Bay + Painted Reaching Hands!)
   // =========================================================================
   {
     const g = new THREE.Group();
-    const bg = createCurvedBackdrop(loadTex("assets/thinkdo-light/light-hero-bg.jpg"), mudNormalTex, { width: 18.4, height: 10.35, z: -5.6, isLight: true });
+    const bgDay = loadTex("assets/thinkdo-oil-light/oil-light-hero-bg.jpg");
+    const bgCls = loadTex("assets/thinkdo/thinkdo-hero-bg.jpg");
+    const leftDay = loadTex("assets/thinkdo-oil-light/oil-light-hero-left.png");
+    const leftCls = loadTex("assets/thinkdo/thinkdo-hero-left.png");
+    const rightDay = loadTex("assets/thinkdo-oil-light/oil-light-hero-right.png");
+    const rightCls = loadTex("assets/thinkdo/thinkdo-hero-right.png");
+
+    const bg = createCurvedBackdrop(bgDay, mudNormalTex, { width: 18.4, height: 10.35, z: -5.6, isLight: true });
+    const leftFig = createCutoutPlane(leftDay, mudNormalTex, 5.5, 4.12, { isLight: true });
+    const rightFig = createCutoutPlane(rightDay, mudNormalTex, 5.5, 4.12, { isLight: true });
+    bindOil(bg.mat, bgDay, bgCls);
+    bindOil(leftFig.mat, leftDay, leftCls);
+    bindOil(rightFig.mat, rightDay, rightCls);
     modeTintedBgs.push(bg);
-    const leftFig = createCutoutPlane(loadTex("assets/thinkdo-light/light-hero-left.png"), mudNormalTex, 5.5, 4.12, { isLight: true });
-    const rightFig = createCutoutPlane(loadTex("assets/thinkdo-light/light-hero-right.png"), mudNormalTex, 5.5, 4.12, { isLight: true });
 
     const sparkHaloMat = new THREE.MeshBasicMaterial({
       map: makeRadialGlowTexture(),
@@ -1233,14 +1620,13 @@ export function startStage(root) {
         camera.lookAt(0, p * 0.04, -2.2);
         camera.updateProjectionMatrix();
 
-        // Layer 0: Bright morning Bay sky stays luminous & gently sketches into fine ink lines on transition
-        const bgSketch = smooth(0.58, 0.96, p);
+        const bgDim = smooth(0.56, 0.96, p);
         bg.mat.uniforms.uTime.value = time;
         bg.mat.uniforms.uVisibility.value = 1.0;
-        bg.mat.uniforms.uSketch.value = bgSketch * 0.25;
-        bg.mat.uniforms.uTint.value.copy(pal.bgTint);
+        bg.mat.uniforms.uSketch.value = bgDim * (pal.isDark ? 0.55 : 0.25);
+        if (pal.isDark) bg.mat.uniforms.uTint.value.setScalar(mix(1.0, 0.30, bgDim));
+        else bg.mat.uniforms.uTint.value.copy(pal.bgTint);
 
-        // Layer 1: Left white-linen human hand glides into upper-left corner as clean ink sketch!
         const partOut = Math.sin(clamp(p / 0.58, 0, 1) * Math.PI) * 0.45;
         const leftExit = smooth(0.55, 0.96, p);
         leftFig.mesh.position.set(
@@ -1253,7 +1639,6 @@ export function startStage(root) {
         leftFig.mat.uniforms.uSketch.value = smooth(0.58, 0.88, p) * 0.85;
         leftFig.mat.uniforms.uVisibility.value = 1.0;
 
-        // Layer 2: Right brushed-silver & prismatic glass AI hand glides into upper-right corner!
         const rightExit = smooth(0.58, 0.96, p);
         rightFig.mesh.position.set(
           2.55 + partOut * 1.08 + rightExit * 0.85 + (mouse.x - 0.5) * 0.24,
@@ -1269,7 +1654,7 @@ export function startStage(root) {
         const pulse = 1.0 + Math.sin(time * 2.4) * 0.12;
         sparkHalo.position.set((mouse.x - 0.5) * 0.28, 0.22 + (mouse.y - 0.5) * 0.16, -0.35 + sparkOut * 1.1);
         sparkHalo.scale.setScalar((1.0 + sparkOut * 1.6) * pulse);
-        sparkHaloMat.opacity = 0.42 * (1.0 - sparkOut);
+        sparkHaloMat.opacity = (pal.isDark ? 0.72 : 0.36) * (1.0 - sparkOut);
 
         rings.rotation.z = p * 0.5 + time * 0.02;
         rings.rotation.y = (mouse.x - 0.5) * 0.18;
@@ -1279,13 +1664,18 @@ export function startStage(root) {
   }
 
   // =========================================================================
-  // 1. THESIS — INTERACTIVE INTELLIGENCE (Bright Optical Crystal Prisms + Torn Paper Overlay!)
+  // 1. THESIS — INTERACTIVE INTELLIGENCE (Impasto Oil Geometric Prisms / Indigo Scholar!)
   // =========================================================================
   {
     const g = new THREE.Group();
     const bg = createCurvedBackdrop(studioSkyWarm, mudNormalTex, { width: 18.2, height: 10.24, z: -5.6, isLight: true });
+    const subDay = loadTex("assets/thinkdo-oil-light/oil-light-thesis.png");
+    const subCls = loadTex("assets/thinkdo/thinkdo-thesis-subject.png");
+    const person = createCutoutPlane(subDay, mudNormalTex, 5.5, 4.12, { isLight: true });
+    bindOil(bg.mat, studioSkyWarm, classicBgSidekick);
+    bindOil(person.mat, subDay, subCls);
     modeTintedBgs.push(bg);
-    const person = createCutoutPlane(loadTex("assets/thinkdo-light/light-thesis-subject.png"), mudNormalTex, 5.2, 3.9, { isLight: true });
+
     const rings = createOrbitalRings("#6d6b61", 0.18, 1.15);
     modeOrbitalGroups.push(rings);
     g.add(bg.mesh, person.mesh, rings);
@@ -1306,14 +1696,12 @@ export function startStage(root) {
         bg.mat.uniforms.uTime.value = time;
         bg.mat.uniforms.uVisibility.value = 1.0;
 
-        // Interlocking optical crystal prisms float gently & dissolve along exact prism-ring silhouette!
         const pOut = smooth(0.16, 0.34, p);
         person.mesh.position.set(
-          1.55 + pOut * 1.15 + (mouse.x - 0.5) * 0.22,
-          0.02 + Math.sin(time * 0.9) * 0.08 - pOut * 0.48,
+          1.45 + pOut * 1.15 + (mouse.x - 0.5) * 0.22,
+          0.02 + Math.sin(time * 0.9) * 0.06 - pOut * 0.48,
           -1.25 + pOut * 0.5
         );
-        person.mesh.rotation.z = Math.sin(time * 0.45) * 0.05 - p * 0.22;
         person.mat.uniforms.uTime.value = time;
         person.mat.uniforms.uVisibility.value = 1.0 - pOut;
         person.mat.uniforms.uSketch.value = smooth(0.18, 0.34, p) * 0.5;
@@ -1325,64 +1713,27 @@ export function startStage(root) {
   }
 
   // =========================================================================
-  // 2. COLA — INTERACTION FOUNDATION MODEL (IN TRAINING)
-  // Bright Crystal Glass & Swirling Amber/Sky-Blue Cola Core + 3D Metallic Gyroscope Rings + Diagram Cards!
+  // 2. COLA — INTERACTION FOUNDATION MODEL (Pure Impasto Oil Spiral + Pure Particle Orbital Rings!)
   // =========================================================================
   {
     const g = new THREE.Group();
     const bg = createCurvedBackdrop(studioSkyCool, mudNormalTex, { width: 18.2, height: 10.24, z: -5.6, isLight: true });
+    const colaDay = loadTex("assets/thinkdo-oil-light/oil-light-cola.png");
+    const colaCls = loadTex("assets/thinkdo/thinkdo-cola-core.png");
+    const colaCore = createCutoutPlane(colaDay, mudNormalTex, 4.3, 4.3, { isLight: true });
+    bindOil(bg.mat, studioSkyCool, classicBgAgentic);
+    bindOil(colaCore.mat, colaDay, colaCls);
     modeTintedBgs.push(bg);
-    const colaCore = createCutoutPlane(loadTex("assets/thinkdo-light/light-cola-core.png"), mudNormalTex, 4.15, 4.15, { isLight: true });
 
-    const gyroGroup = new THREE.Group();
-    const brassMat = new THREE.MeshStandardMaterial({
-      color: "#b8a586",
-      metalness: 0.72,
-      roughness: 0.24,
-      emissive: "#6e5c3e",
-      emissiveIntensity: 0.22,
-      transparent: true,
-      opacity: 0.88
-    });
-    const gyroRings = [
-      new THREE.Mesh(new THREE.TorusGeometry(2.05, 0.020, 16, 96), brassMat),
-      new THREE.Mesh(new THREE.TorusGeometry(2.42, 0.014, 16, 96), brassMat),
-      new THREE.Mesh(new THREE.TorusGeometry(2.78, 0.011, 16, 96), brassMat)
-    ];
-    gyroRings[0].rotation.set(0.55, 0.25, 0);
-    gyroRings[1].rotation.set(-0.72, 0.6, 0.3);
-    gyroRings[2].rotation.set(0.28, -0.85, 0.5);
-    gyroGroup.add(...gyroRings);
-
-    const nodeMat = new THREE.MeshBasicMaterial({ color: "#2f5aff", transparent: true, opacity: 0.88 });
-    const nodeGeo = new THREE.SphereGeometry(0.026, 12, 12);
-    const orbitNodes = [];
-    for (let i = 0; i < 12; i++) {
-      const m = new THREE.Mesh(nodeGeo, nodeMat);
-      gyroGroup.add(m);
-      orbitNodes.push({ mesh: m, idx: i });
-    }
+    // Pure luminous particle orbital rings (ZERO solid metallic CGI torus meshes!)
+    const gyroParticles = createParticleRingField([2.05, 2.42, 2.78], 180, "#2855c8");
     modeCallbacks.push(pal => {
-      brassMat.color.copy(pal.gyro);
-      brassMat.emissive.copy(pal.gyroEmissive);
-      nodeMat.color.copy(pal.node);
-    });
-
-    const cardSpecs = [
-      { color: "#2f5aff", shape: "shirt", x: -1.75, y0: -0.9, y1: 2.6, z: 0.28, rx: -0.08, ry: 0.24, rz: -0.06, s: 0.88 },
-      { color: "#1c7c68", shape: "shoe",  x: 1.95,  y0: -1.1, y1: 2.3, z: 0.42, rx: 0.06,  ry: -0.22, rz: 0.10, s: 0.72 },
-      { color: "#d45828", shape: "vase",  x: 1.15,  y0: -1.3, y1: 1.9, z: 0.30, rx: -0.05, ry: 0.18, rz: -0.04, s: 0.66 },
-      { color: "#2d3b55", shape: "bag",   x: -0.85, y0: -0.7, y1: 3.1, z: 0.14, rx: 0.10,  ry: -0.15, rz: 0.07, s: 0.76 }
-    ];
-    const cards = cardSpecs.map(cs => {
-      const card = createCutoutPlane(makeProductCardTexture(cs.color, cs.shape), mudNormalTex, 0.9 * cs.s, 1.2 * cs.s, { doubleSided: true, isLight: true });
-      g.add(card.mesh);
-      return { ...card, spec: cs };
+      gyroParticles.material.uniforms.uColor.value.copy(pal.node);
     });
 
     const rings = createOrbitalRings("#6d6b61", 0.16, 0.95);
     modeOrbitalGroups.push(rings);
-    g.add(bg.mesh, colaCore.mesh, gyroGroup, rings);
+    g.add(bg.mesh, colaCore.mesh, gyroParticles, rings);
     g.visible = false;
     scene.add(g);
 
@@ -1391,6 +1742,7 @@ export function startStage(root) {
       theme: "light",
       subjects: [colaCore],
       update(p, time, mouse) {
+        const pal = MODE_PALETTES[activeMode];
         camera.fov = mix(27, 34, smooth(0.0, 0.55, p));
         camera.position.set(mix(0.1, -0.05, p) + (mouse.x - 0.5) * 0.42, mix(0.28, -0.08, p) + (mouse.y - 0.5) * 0.2, mix(5.3, 6.65, p));
         camera.lookAt(0.15, 0.05, -2.0);
@@ -1404,58 +1756,36 @@ export function startStage(root) {
         const cy = 0.04 + Math.sin(time * 1.1) * 0.08 - cOut * 0.9;
         const cz = -0.65 + cOut * 0.65;
         colaCore.mesh.position.set(cx, cy, cz);
-        colaCore.mesh.rotation.z = Math.sin(time * 0.45) * 0.06 - p * 0.25;
+        colaCore.mesh.rotation.z = time * 0.08 - p * 0.35;
         colaCore.mat.uniforms.uTime.value = time;
         colaCore.mat.uniforms.uVisibility.value = 1.0 - cOut;
         colaCore.mat.uniforms.uSketch.value = smooth(0.48, 0.78, p) * 0.55;
 
-        gyroGroup.position.set(cx, cy, cz + 0.15);
-        gyroGroup.visible = cOut < 0.98;
-        gyroRings[0].rotation.x = 0.55 + time * 0.35 + p * 2.4;
-        gyroRings[0].rotation.y = 0.25 + time * 0.22;
-        gyroRings[1].rotation.y = 0.60 - time * 0.42 - p * 3.1;
-        gyroRings[1].rotation.z = 0.30 + time * 0.18;
-        gyroRings[2].rotation.x = 0.28 - time * 0.28 + p * 1.8;
-        gyroRings[2].rotation.z = 0.50 + time * 0.32;
-        brassMat.opacity = 0.88 * (1.0 - cOut);
-        nodeMat.opacity = 0.88 * (1.0 - cOut);
-        for (const n of orbitNodes) {
-          const ang = (n.idx / 12) * Math.PI * 2 + time * 0.65 + p * 3.0;
-          const rad = 2.05 + (n.idx % 3) * 0.36;
-          const elev = Math.sin(ang * 2.0 + n.idx) * 0.95;
-          n.mesh.position.set(Math.cos(ang) * rad, elev, Math.sin(ang) * rad * 0.75);
-        }
-
-        const cFlow = smooth(0.0, 0.68, p);
-        for (let i = 0; i < cards.length; i++) {
-          const { mesh, mat, spec } = cards[i];
-          const localP = clamp(0.18 + cFlow * 1.08 - i * 0.07, 0, 1);
-          mesh.position.set(
-            spec.x + Math.sin(time * 0.8 + i) * 0.08 + (mouse.x - 0.5) * 0.42,
-            mix(spec.y0, spec.y1, localP),
-            spec.z + localP * 0.45
-          );
-          mesh.rotation.set(spec.rx + localP * 0.4, spec.ry + Math.sin(time * 0.7 + i) * 0.2, spec.rz + localP * 0.25);
-          mat.uniforms.uTime.value = time;
-          mat.uniforms.uVisibility.value = smooth(0.0, 0.12, localP) * (1.0 - smooth(0.72, 0.96, localP));
-        }
+        gyroParticles.position.set(cx, cy, cz + 0.18);
+        gyroParticles.rotation.set(time * 0.22 + p * 1.6, -time * 0.30 - p * 2.2, time * 0.12);
+        gyroParticles.material.uniforms.uOpacity.value = 0.82 * (1.0 - cOut);
 
         rings.rotation.z = p * 0.4 + time * 0.02;
-        return { overlayPos: -1.0, darken: 0.0 };
+        const darken = pal.isDark ? (smooth(0.42, 0.62, p) * (1.0 - smooth(0.78, 0.94, p)) * 0.55) : 0.0;
+        return { overlayPos: -1.0, darken };
       }
     });
   }
 
   // =========================================================================
-  // 3. CONTEXT — MIXED-INITIATIVE CONTEXT (Bright Spatial Glass Panes + Code Sheet + Torn Paper!)
+  // 3. CONTEXT — MIXED-INITIATIVE CONTEXT (Paul Klee Impasto Oil Panels / Renaissance Study!)
   // =========================================================================
   {
     const g = new THREE.Group();
     const bg = createCurvedBackdrop(studioSkyWarm, mudNormalTex, { width: 18.2, height: 10.24, z: -5.6, isLight: true });
+    const subDay = loadTex("assets/thinkdo-oil-light/oil-light-context.png");
+    const subCls = loadTex("assets/thinkdo/thinkdo-context-subject.png");
+    const painter = createCutoutPlane(subDay, mudNormalTex, 8.6, 4.84, { isLight: true });
+    bindOil(bg.mat, studioSkyWarm, classicBgOnline);
+    bindOil(painter.mat, subDay, subCls);
     modeTintedBgs.push(bg);
     const codeBg = createCurvedBackdrop(makeCodeBackdropTexture(), mudNormalTex, { width: 18.0, height: 10.12, z: -5.3, isLight: true });
     codeBg.mat.transparent = true;
-    const painter = createCutoutPlane(loadTex("assets/thinkdo-light/light-context-subject.png"), mudNormalTex, 8.6, 4.84, { isLight: true });
     const rings = createOrbitalRings("#6d6b61", 0.16, 1.0);
     modeOrbitalGroups.push(rings);
     g.add(bg.mesh, codeBg.mesh, painter.mesh, rings);
@@ -1759,52 +2089,83 @@ export function startStage(root) {
 
   // =========================================================================
   // =========================================================================
-  // 4. MEMORY — MAAS (Bright Studio + 3D Rotating Glass-Wireframe Core + 8 Orbiting MaaS Nodes!)
+  // 4. MEMORY — MAAS (Pure 3D Geodesic Particle Constellation + 8 Orbiting MaaS Particle Clouds!)
   // =========================================================================
   {
     const g = new THREE.Group();
     const bg = createCurvedBackdrop(studioSkyCool, mudNormalTex, { width: 18.2, height: 10.24, z: -5.6, isLight: true });
+    bindOil(bg.mat, studioSkyCool, classicBgSidekick);
     modeTintedBgs.push(bg);
 
-    const globeTex = loadTex("assets/layers/operations-globe-tex.jpg");
-    const globeMat = createLayerMaterial(globeTex, mudNormalTex, { transparent: false, isBg: false, isLight: true });
-    globeMat.uniforms.uTint.value.set("#f2ede2");
-    const globeMesh = new THREE.Mesh(new THREE.SphereGeometry(1.06, 48, 36), globeMat);
-    const globeWireMat = new THREE.MeshBasicMaterial({ color: "#4e7fc9", wireframe: true, transparent: true, opacity: 0.16 });
-    const globeWire = new THREE.Mesh(new THREE.IcosahedronGeometry(1.24, 2), globeWireMat);
-    const globeGroup = new THREE.Group();
-    globeGroup.add(globeMesh, globeWire);
-
-    // 8 3D faceted MaaS memory service modules + live governance filaments
-    const maasGroup = new THREE.Group();
-    const maasNodeGeo = new THREE.OctahedronGeometry(0.068, 0);
-    const maasNodeMat = new THREE.MeshStandardMaterial({
-      color: "#2f5aff",
-      emissive: "#1f47c2",
-      emissiveIntensity: 0.35,
-      metalness: 0.45,
-      roughness: 0.25,
-      transparent: true,
-      opacity: 0.92
-    });
-    const maasNodes = [];
-    for (let i = 0; i < 8; i++) {
-      const m = new THREE.Mesh(maasNodeGeo, maasNodeMat);
-      maasGroup.add(m);
-      maasNodes.push(m);
+    // Pure particle geodesic sphere + 8 satellite MaaS particle clouds (ZERO solid CGI meshes!)
+    const MCOUNT = 3200;
+    const mPos = new Float32Array(MCOUNT * 3);
+    const mSize = new Float32Array(MCOUNT);
+    for (let i = 0; i < MCOUNT; i++) {
+      const s1 = Math.abs(Math.sin(i * 12.9898) * 43758.5453) % 1;
+      const s2 = Math.abs(Math.sin(i * 78.233 + 1.3) * 29831.12) % 1;
+      const s3 = Math.abs(Math.sin(i * 39.421 + 7.1) * 19283.71) % 1;
+      if (i < MCOUNT * 0.62) {
+        const phi = Math.acos(2 * s1 - 1);
+        const theta = s2 * Math.PI * 2;
+        const r = 1.18 + (s3 - 0.5) * 0.06;
+        mPos[i * 3] = r * Math.sin(phi) * Math.cos(theta);
+        mPos[i * 3 + 1] = r * Math.cos(phi);
+        mPos[i * 3 + 2] = r * Math.sin(phi) * Math.sin(theta);
+        mSize[i] = 2.8 + s3 * 3.4;
+      } else {
+        const c = i % 8;
+        const a = (c / 8) * Math.PI * 2;
+        const cx = Math.cos(a) * 2.25;
+        const cy = Math.sin(a * 1.5 + c) * 0.85;
+        const cz = Math.sin(a) * 1.55;
+        const phi = Math.acos(2 * s1 - 1);
+        const theta = s2 * Math.PI * 2;
+        const sr = 0.22 * Math.cbrt(s3);
+        mPos[i * 3] = cx + sr * Math.sin(phi) * Math.cos(theta);
+        mPos[i * 3 + 1] = cy + sr * Math.cos(phi);
+        mPos[i * 3 + 2] = cz + sr * Math.sin(phi) * Math.sin(theta);
+        mSize[i] = 3.2 + s3 * 4.2;
+      }
     }
-    const maasLinePos = new Float32Array(8 * 2 * 3 + 8 * 2 * 3);
-    const maasLineGeo = new THREE.BufferGeometry();
-    maasLineGeo.setAttribute("position", new THREE.BufferAttribute(maasLinePos, 3));
-    const maasLineMat = new THREE.LineBasicMaterial({ color: "#4e7fc9", transparent: true, opacity: 0.52 });
-    const maasLines = new THREE.LineSegments(maasLineGeo, maasLineMat);
-    maasGroup.add(maasLines);
-    globeGroup.add(maasGroup);
+    const maasGeo = new THREE.BufferGeometry();
+    maasGeo.setAttribute("position", new THREE.BufferAttribute(mPos, 3));
+    maasGeo.setAttribute("aSize", new THREE.BufferAttribute(mSize, 1));
+    const maasMat = new THREE.ShaderMaterial({
+      transparent: true,
+      depthWrite: false,
+      uniforms: {
+        uColor: { value: new THREE.Color("#2855c8") },
+        uOpacity: { value: 0.86 },
+        uPixelRatio: { value: Math.min(devicePixelRatio || 1, 2) }
+      },
+      vertexShader: `
+        attribute float aSize;
+        uniform float uPixelRatio;
+        void main() {
+          vec4 mv = modelViewMatrix * vec4(position, 1.0);
+          gl_Position = projectionMatrix * mv;
+          gl_PointSize = aSize * uPixelRatio * clamp(6.4 / max(-mv.z, 1.5), 0.5, 2.2);
+        }
+      `,
+      fragmentShader: `
+        uniform vec3 uColor;
+        uniform float uOpacity;
+        void main() {
+          float d = length(gl_PointCoord - 0.5);
+          if (d > 0.5) discard;
+          gl_FragColor = vec4(uColor, smoothstep(0.5, 0.12, d) * uOpacity);
+        }
+      `
+    });
+    const maasCloud = new THREE.Points(maasGeo, maasMat);
+    const maasRing = createParticleRingField([1.65, 2.28], 160, "#8a8370");
+    const globeGroup = new THREE.Group();
+    globeGroup.add(maasCloud, maasRing);
+
     modeCallbacks.push(pal => {
-      maasNodeMat.color.copy(pal.node);
-      maasNodeMat.emissive.copy(pal.gyroEmissive);
-      maasLineMat.color.copy(pal.ring);
-      globeWireMat.color.copy(pal.ring);
+      maasMat.uniforms.uColor.value.copy(pal.node);
+      maasRing.material.uniforms.uColor.value.copy(pal.ring);
     });
 
     const rings = createOrbitalRings("#6d6b61", 0.18, 1.05);
@@ -1816,7 +2177,7 @@ export function startStage(root) {
     chapters.set("memory", {
       group: g,
       theme: "light",
-      subjects: [{ mesh: globeMesh, mat: globeMat }],
+      subjects: [],
       update(p, time, mouse) {
         camera.fov = mix(27, 34, p);
         camera.position.set(mix(0.15, -0.05, p) + (mouse.x - 0.5) * 0.42, mix(0.28, -0.18, p) + (mouse.y - 0.5) * 0.2, mix(5.3, 6.75, p));
@@ -1829,40 +2190,14 @@ export function startStage(root) {
         const gOut = smooth(0.58, 0.86, p);
         globeGroup.position.set(
           1.15 + (mouse.x - 0.5) * 0.36,
-          -0.06 + gOut * 1.45,
+          -0.04 + gOut * 1.45,
           0.08 + gOut * 0.85
         );
-        globeMesh.rotation.y = time * 0.26 + p * 3.8;
-        globeMesh.rotation.x = 0.22;
-        globeWire.rotation.y = -time * 0.18 - p * 1.8;
-        globeMat.uniforms.uTime.value = time;
-        globeMat.uniforms.uVisibility.value = 1.0 - gOut;
-        globeWireMat.opacity = 0.16 * (1.0 - gOut);
-
-        const maasSpread = 1.62 + smooth(0.08, 0.55, p) * 0.68;
-        maasNodeMat.opacity = 0.92 * (1.0 - gOut);
-        maasLineMat.opacity = 0.52 * (1.0 - gOut);
-        maasGroup.visible = gOut < 0.98;
-        const posAttr = maasLineGeo.attributes.position.array;
-        let ptr = 0;
-        for (let i = 0; i < 8; i++) {
-          const a = (i / 8) * Math.PI * 2 + time * 0.45 + p * 2.2;
-          const elev = Math.sin(a * 1.5 + i) * 0.78;
-          const nx = Math.cos(a) * maasSpread;
-          const ny = elev;
-          const nz = Math.sin(a) * maasSpread * 0.68;
-          maasNodes[i].position.set(nx, ny, nz);
-          maasNodes[i].rotation.set(time + i, time * 0.8, 0);
-          posAttr[ptr++] = 0; posAttr[ptr++] = 0; posAttr[ptr++] = 0;
-          posAttr[ptr++] = nx; posAttr[ptr++] = ny; posAttr[ptr++] = nz;
-        }
-        for (let i = 0; i < 8; i++) {
-          const a = maasNodes[i].position;
-          const b = maasNodes[(i + 1) % 8].position;
-          posAttr[ptr++] = a.x; posAttr[ptr++] = a.y; posAttr[ptr++] = a.z;
-          posAttr[ptr++] = b.x; posAttr[ptr++] = b.y; posAttr[ptr++] = b.z;
-        }
-        maasLineGeo.attributes.position.needsUpdate = true;
+        maasCloud.rotation.y = time * 0.24 + p * 2.8;
+        maasCloud.rotation.x = 0.20 + Math.sin(time * 0.3) * 0.08;
+        maasRing.rotation.y = -time * 0.18 - p * 1.9;
+        maasMat.uniforms.uOpacity.value = 0.86 * (1.0 - gOut);
+        maasRing.material.uniforms.uOpacity.value = 0.72 * (1.0 - gOut);
 
         rings.rotation.z = p * 0.55 + time * 0.025;
         return { overlayPos: -1.0, darken: 0.0 };
@@ -1927,23 +2262,26 @@ export function startStage(root) {
   }
 
   // =========================================================================
-  // 5. TEAM — BAY AREA NEOLAB (Sunlit Modern SF Architectural Research Studio Loft!)
+  // 5. TEAM — BAY AREA NEOLAB (Sunlit Impressionist California Garden Atelier / Colonnade Oil!)
   // =========================================================================
   {
     const g = new THREE.Group();
-    const bg = createCurvedBackdrop(loadTex("assets/thinkdo-light/light-team-bg.jpg"), mudNormalTex, { width: 18.2, height: 10.24, z: -5.6, isLight: true });
+    const bgDay = loadTex("assets/thinkdo-oil-light/oil-light-team-bg.jpg");
+    const bg = createCurvedBackdrop(bgDay, mudNormalTex, { width: 18.2, height: 10.24, z: -5.6, isLight: true });
+    bindOil(bg.mat, bgDay, classicBgTeam);
     modeTintedBgs.push(bg);
-    const prismAccent = createCutoutPlane(loadTex("assets/thinkdo-light/light-thesis-subject.png"), mudNormalTex, 3.6, 2.7, { isLight: true });
+    const teamParticles = createParticleRingField([1.45, 2.1], 140, "#8a8370");
+    modeCallbacks.push(pal => { teamParticles.material.uniforms.uColor.value.copy(pal.ring); });
     const rings = createOrbitalRings("#6d6b61", 0.16, 1.0);
     modeOrbitalGroups.push(rings);
-    g.add(bg.mesh, prismAccent.mesh, rings);
+    g.add(bg.mesh, teamParticles, rings);
     g.visible = false;
     scene.add(g);
 
     chapters.set("team", {
       group: g,
       theme: "light",
-      subjects: [prismAccent],
+      subjects: [],
       update(p, time, mouse) {
         camera.fov = mix(30, 35, p);
         camera.position.set(mix(-0.25, 0.05, p) + (mouse.x - 0.5) * 0.45, mix(0.28, -0.15, p) + (mouse.y - 0.5) * 0.2, mix(5.5, 6.75, p));
@@ -1953,15 +2291,10 @@ export function startStage(root) {
         bg.mat.uniforms.uTime.value = time;
         bg.mat.uniforms.uVisibility.value = 1.0;
 
-        const cOut = smooth(0.32, 0.68, p);
-        prismAccent.mesh.position.set(
-          1.95 + (mouse.x - 0.5) * 0.28,
-          0.35 + Math.sin(time * 0.9) * 0.08 - cOut * 2.1,
-          -0.95 + cOut * 0.65
-        );
-        prismAccent.mesh.rotation.z = time * 0.06 - cOut * 0.25;
-        prismAccent.mat.uniforms.uTime.value = time;
-        prismAccent.mat.uniforms.uVisibility.value = 1.0 - smooth(0.45, 0.72, p);
+        const cOut = smooth(0.38, 0.72, p);
+        teamParticles.position.set(1.6 + (mouse.x - 0.5) * 0.28, 0.2 - cOut * 1.4, -0.65);
+        teamParticles.rotation.set(time * 0.14, time * 0.22 + p * 1.2, 0);
+        teamParticles.material.uniforms.uOpacity.value = 0.65 * (1.0 - cOut);
 
         rings.rotation.z = p * 0.4 + time * 0.02;
         return { overlayPos: -1.0, darken: 0.0 };
@@ -2072,13 +2405,17 @@ export function startStage(root) {
   }
 
   // =========================================================================
-  // 6. BENCHMARKS & EVALS (Bright Precision Titanium Gyroscope Compass + Cobalt Glass Polyhedron!)
+  // 6. BENCHMARKS & EVALS (Cezanne Impasto Oil Astrolabe & Cobalt Polyhedron / Classic Oil!)
   // =========================================================================
   {
     const g = new THREE.Group();
     const bg = createCurvedBackdrop(studioSkyWarm, mudNormalTex, { width: 18.2, height: 10.24, z: -5.6, isLight: true });
+    const subDay = loadTex("assets/thinkdo-oil-light/oil-light-bench.png");
+    const subCls = loadTex("assets/thinkdo/thinkdo-bench-subject.png");
+    const cheetah = createCutoutPlane(subDay, mudNormalTex, 8.2, 4.61, { isLight: true });
+    bindOil(bg.mat, studioSkyWarm, classicBgShipping);
+    bindOil(cheetah.mat, subDay, subCls);
     modeTintedBgs.push(bg);
-    const cheetah = createCutoutPlane(loadTex("assets/thinkdo-light/light-bench-subject.png"), mudNormalTex, 8.2, 4.61, { isLight: true });
     const rings = createOrbitalRings("#6d6b61", 0.16, 1.0);
     modeOrbitalGroups.push(rings);
     g.add(bg.mesh, cheetah.mesh, rings);
@@ -2207,6 +2544,7 @@ export function startStage(root) {
       uOverlayColor: { value: new THREE.Color("#eae6dc") },
       uPaperBg: { value: new THREE.Color("#f3f0e8") },
       uDissolveCol: { value: new THREE.Color("#2c2b24") },
+      uDarkMode: { value: 0.0 },
       uIntro: { value: 1.0 }
     },
     vertexShader: `varying vec2 vUv; void main(){ vUv = uv; gl_Position = vec4(position.xy, 0.0, 1.0); }`,
@@ -2229,6 +2567,7 @@ export function startStage(root) {
       uniform vec3 uOverlayColor;
       uniform vec3 uPaperBg;
       uniform vec3 uDissolveCol;
+      uniform float uDarkMode;
       uniform float uIntro;
 
       float hash21(vec2 p) {
@@ -2327,14 +2666,17 @@ export function startStage(root) {
           float aa = max(fwidth(edge) * 6.0, 0.022);
           float blendFactor = smoothstep(-aa, aa, edge);
 
-          // Bright daylight architectural paper sketch transition (never turns dark gothic!)
+          // Daylight Oil uses bright sunlit linen sketch; Classic Oil uses chiaroscuro silverpoint!
           vec3 lightSketch = mix(mix(current.rgb, uPaperBg, 0.68), uDissolveCol, clamp(currentEdges.r * 0.72, 0.0, 0.78));
-          vec4 curMixed = mix(current, vec4(lightSketch, 1.0), smoothstep(0.0, 0.45, progress));
-          vec3 nxtSketch = mix(mix(next.rgb, uPaperBg, 0.35), uDissolveCol, clamp(nextEdges.r * 0.48, 0.0, 0.55));
-          vec4 nxtMixed = mix(next, vec4(nxtSketch, 1.0), smoothstep(0.45, 0.94, 1.0 - progress));
+          vec3 darkSketch = current.rgb * (isHero ? 0.65 : 0.14) + currentEdges * (isHero ? 0.55 : 0.72);
+          vec3 curTarget = mix(lightSketch, darkSketch, uDarkMode);
+          vec4 curMixed = mix(current, vec4(curTarget, 1.0), smoothstep(0.0, 0.45, progress));
+          vec3 nxtLight = mix(mix(next.rgb, uPaperBg, 0.35), uDissolveCol, clamp(nextEdges.r * 0.48, 0.0, 0.55));
+          vec3 nxtDark = nextEdges * 0.55 + next.rgb * 0.55;
+          vec4 nxtMixed = mix(next, vec4(mix(nxtLight, nxtDark, uDarkMode), 1.0), smoothstep(0.45, 0.94, 1.0 - progress));
           outCol = mix(curMixed, nxtMixed, blendFactor);
 
-          // Fine dappled ink + luminous pearl stipple contour hugging the exact subject silhouette!
+          // Fine dappled ink / golden-chalk stipple contour hugging the exact subject silhouette!
           float fadeActive = smoothstep(0.0, 0.06, uProgress) * smoothstep(1.0, 0.88, uProgress);
           float bandWidth = hasMask ? 0.135 : 0.085;
           float band = smoothstep(bandWidth, 0.0, abs(edge)) * fadeActive;
@@ -2354,10 +2696,14 @@ export function startStage(root) {
             );
             float pearlPin = step(1.0 - d * 0.22, star);
 
-            vec3 edgeInk = mix(uDissolveCol, vec3(0.99, 0.99, 1.0), pearlPin * 0.65);
-            outCol.rgb = mix(outCol.rgb, edgeInk, clamp(stipple * band * 0.82, 0.0, 0.82));
-            outCol.rgb = mix(outCol.rgb, vec3(1.0), pearlPin * band * 0.65);
+            vec3 edgeInk = mix(uDissolveCol, vec3(0.99, 0.98, 0.94), pearlPin * 0.65);
+            outCol.rgb = mix(outCol.rgb, edgeInk, clamp(stipple * band * 0.84, 0.0, 0.84));
+            outCol.rgb = mix(outCol.rgb, vec3(1.0, 0.99, 0.95), pearlPin * band * (uDarkMode > 0.5 ? 0.95 : 0.65));
           }
+        }
+
+        if (uDarken > 0.001 && uDarkMode > 0.5) {
+          outCol = mix(outCol, vec4(vec3(0.025 * uDarken) + currentEdges * 0.14, 1.0), uDarken);
         }
 
         // Cold-load radial sunlit paper reveal
@@ -2418,12 +2764,29 @@ export function startStage(root) {
     activeMode = mode;
     state.mode = mode;
     const pal = MODE_PALETTES[mode];
+    const isClassic = mode === "classic-oil";
     composite.uniforms.uOverlayColor.value.copy(pal.overlay);
     composite.uniforms.uPaperBg.value.copy(pal.paper);
     composite.uniforms.uDissolveCol.value.copy(pal.dissolve);
+    composite.uniforms.uDarkMode.value = isClassic ? 1.0 : 0.0;
     for (const bg of modeTintedBgs) bg.mat.uniforms.uTint.value.copy(pal.bgTint);
     for (const rg of modeOrbitalGroups) {
       for (const line of rg.children) if (line.material) line.material.color.copy(pal.ring);
+    }
+    for (const b of oilBindings) {
+      const tex = isClassic ? b.classicTex : b.daylightTex;
+      const isBg = b.mat.uniforms.uIsBg && b.mat.uniforms.uIsBg.value > 0.5;
+      b.mat.uniforms.uMap.value = tex;
+      b.mat.uniforms.uIsLight.value = isClassic ? 0.0 : 1.0;
+      if (!isBg && tex && tex.userData && tex.userData.sdf) {
+        b.mat.uniforms.uSdf.value = tex.userData.sdf;
+        b.mat.uniforms.uHasSdf.value = 1.0;
+      } else {
+        b.mat.uniforms.uHasSdf.value = 0.0;
+      }
+    }
+    for (const [key, ch] of chapters) {
+      ch.theme = (isClassic && key !== "publications") ? "dark" : "light";
     }
     for (const fn of modeCallbacks) fn(pal);
   }
@@ -2443,6 +2806,7 @@ export function startStage(root) {
     camera.updateProjectionMatrix();
     composite.uniforms.uAspect.value = w / Math.max(h, 1);
     particles.material.uniforms.uPixelRatio.value = dpr;
+    particleEngine.resize(w, h, dpr);
   }
   resize();
   addEventListener("resize", resize);
@@ -2582,6 +2946,21 @@ export function startStage(root) {
     const curEnd = next ? (next.top - switchOffset) : (current.top + current.height);
     const curSpan = Math.max(curEnd - curOrigin, 1);
     const curP = clamp((window.scrollY - curOrigin) / curSpan, 0, 1);
+
+    // Pure 3D Particles mode: render 15,000 GPU-morphed 3D particles directly (ZERO images/meshes!)
+    if (activeMode === "particles") {
+      document.documentElement.dataset.theme = "light";
+      document.documentElement.dataset.railTheme = "light";
+      document.body.dataset.atHero = window.scrollY < vh * 0.22 ? "true" : "false";
+      particleEngine.render(current.id, next ? next.id : null, crossfade, curP, time, mouse);
+      state.chapter = current.id;
+      state.nextChapter = next ? next.id : null;
+      state.crossfade = Number(crossfade.toFixed(3));
+      state.overlayPos = -1;
+      state.position = Number(curP.toFixed(3));
+      state.theme = "light";
+      return;
+    }
 
     const fxA = renderChapter(current.id, curP, time, targetA, 0.0);
     let hasMask = false;
