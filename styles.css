@@ -474,7 +474,7 @@ body[data-at-hero="false"] .hero-frame {
   letter-spacing: -0.055em;
   line-height: 0.88;
   color: var(--ink-dark);
-  text-shadow: 0 2px 28px rgba(255, 255, 255, 0.55);
+  text-shadow: none;
 }
 .script {
   max-width: 26ch;
@@ -485,7 +485,7 @@ body[data-at-hero="false"] .hero-frame {
   line-height: 1.08;
   letter-spacing: -0.018em;
   color: var(--ink-dark);
-  text-shadow: 0 1px 16px rgba(255, 255, 255, 0.65);
+  text-shadow: none;
 }
 .drop-cap {
   font-family: var(--calligraphy);
@@ -674,19 +674,7 @@ html[data-theme="light"] .pill {
 html[data-theme="light"] .pill:hover { opacity: 0.88; }
 html[data-theme="light"] .rail-mark {
   color: var(--ink-dark);
-  text-shadow: 0 1px 14px rgba(255, 252, 244, 0.92);
-}
-html[data-mode="modern-ren"] .wave,
-html[data-mode="daylight-oil"] .wave {
-  text-shadow:
-    0 2px 26px rgba(255, 252, 244, 0.92),
-    0 1px 8px rgba(255, 252, 244, 0.86);
-}
-html[data-mode="modern-ren"] .script,
-html[data-mode="daylight-oil"] .script {
-  text-shadow:
-    0 1px 18px rgba(255, 252, 244, 0.96),
-    0 0 8px rgba(255, 252, 244, 0.92);
+  text-shadow: none;
 }
 html[data-mode="modern-ren"] .rail,
 html[data-mode="daylight-oil"] .rail {
