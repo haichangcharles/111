@@ -269,7 +269,7 @@ function renderSearch(query) {
   if (!hits.length) {
     const li = document.createElement("li");
     li.className = "empty";
-    li.textContent = "No matching updates";
+    li.textContent = "没有匹配的内容";
     results.append(li);
     return;
   }

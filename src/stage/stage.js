@@ -1,13 +1,7 @@
 import * as THREE from "three";
 
-const ORDER = [
-  "hero", "sidekick", "agentic", "online", "retail", "marketing",
-  "checkout", "operations", "shop-app", "b2b", "finance", "shipping", "developer"
-];
-const EARLY = new Set([
-  "online", "retail", "marketing", "checkout", "operations",
-  "shop-app", "b2b", "finance", "shipping", "developer"
-]);
+const ORDER = ["hero", "lab", "model", "work", "person"];
+const EARLY = new Set(["lab", "model", "work", "person"]);
 
 const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
 const mix = (a, b, t) => a + (b - a) * t;
@@ -2042,6 +2036,102 @@ export function startStage(root) {
       }
     });
   }
+
+  function makeLabField(light) {
+    const c = document.createElement("canvas");
+    c.width = 1280;
+    c.height = 720;
+    const g = c.getContext("2d");
+    g.fillStyle = light ? "#e4e0d2" : "#07080c";
+    g.fillRect(0, 0, 1280, 720);
+    g.strokeStyle = light ? "rgba(22, 24, 18, 0.22)" : "rgba(236, 232, 214, 0.2)";
+    g.lineWidth = 1.25;
+    for (let i = 0; i < 16; i++) {
+      g.beginPath();
+      g.arc(860, 340, 36 + i * 34, 0.15, Math.PI * 1.35);
+      g.stroke();
+    }
+    g.beginPath();
+    g.moveTo(80, 520);
+    g.bezierCurveTo(320, 180, 640, 620, 1200, 240);
+    g.stroke();
+    const tex = new THREE.CanvasTexture(c);
+    tex.colorSpace = THREE.SRGBColorSpace;
+    tex.needsUpdate = true;
+    return tex;
+  }
+
+  function makeLabMark(light) {
+    const c = document.createElement("canvas");
+    c.width = 640;
+    c.height = 640;
+    const g = c.getContext("2d");
+    g.clearRect(0, 0, 640, 640);
+    g.strokeStyle = light ? "#171910" : "#f3efe2";
+    g.lineWidth = 22;
+    g.lineCap = "round";
+    g.beginPath();
+    g.arc(320, 286, 148, Math.PI * 0.82, Math.PI * 2.18);
+    g.stroke();
+    g.beginPath();
+    g.moveTo(320, 108);
+    g.lineTo(320, 492);
+    g.stroke();
+    g.beginPath();
+    g.arc(236, 438, 34, 0, Math.PI * 2);
+    g.stroke();
+    const tex = new THREE.CanvasTexture(c);
+    tex.colorSpace = THREE.SRGBColorSpace;
+    tex.needsUpdate = true;
+    tex.userData = { sdf: null, sdfListeners: [] };
+    const sdf = buildAlphaSdfTexture(c);
+    if (sdf) tex.userData.sdf = sdf;
+    return tex;
+  }
+
+  function addLabChapter(id, { light = false, markX = 1.15, markY = 0.05 } = {}) {
+    const g = new THREE.Group();
+    const field = createCurvedBackdrop(makeLabField(light), mudNormalTex, {
+      width: 18.2,
+      height: 10.24,
+      z: -5.6,
+      isLight: light
+    });
+    const mark = createCutoutPlane(makeLabMark(light), mudNormalTex, 3.3, 3.3, { isLight: light });
+    const rings = createOrbitalRings(light ? "#292919" : "#f4f1e6", light ? 0.16 : 0.2, 1.05);
+    g.add(field.mesh, mark.mesh, rings);
+    g.visible = false;
+    scene.add(g);
+    chapters.set(id, {
+      group: g,
+      theme: light ? "light" : "dark",
+      subjects: [mark],
+      update(p, time, mouse) {
+        camera.fov = mix(30, 34, p);
+        camera.position.set(
+          mix(-0.15, 0.2, p) + (mouse.x - 0.5) * 0.35,
+          mix(0.16, -0.08, p) + (mouse.y - 0.5) * 0.16,
+          mix(5.5, 6.5, p)
+        );
+        camera.lookAt(0.2, 0, -2);
+        camera.updateProjectionMatrix();
+        field.mat.uniforms.uTime.value = time;
+        field.mat.uniforms.uVisibility.value = 1;
+        const out = smooth(0.62, 0.96, p);
+        mark.mesh.position.set(markX + 1.15 + out * 0.35 + (mouse.x - 0.5) * 0.12, markY - out * 0.2, -1.2);
+        mark.mat.uniforms.uTime.value = time;
+        mark.mat.uniforms.uVisibility.value = 1 - out;
+        rings.rotation.z = time * 0.02 + p * 0.35;
+        return { overlayPos: -1, darken: 0 };
+      }
+    });
+  }
+
+  addLabChapter("hero", { markX: 1.35, markY: 0.12 });
+  addLabChapter("lab", { markX: 0.85, markY: -0.05 });
+  addLabChapter("model", { markX: 1.05, markY: 0.2 });
+  addLabChapter("work", { light: true, markX: 1.2, markY: 0 });
+  addLabChapter("person", { light: true, markX: 0.7, markY: -0.1 });
 
   const particles = createBokehParticles();
   scene.add(particles);
