@@ -1800,8 +1800,10 @@ export function startStage(root) {
     bindOil(bg.mat, studioSkyWarm, classicBgOnline, studioSkyRen);
     bindOil(painter.mat, subDay, subCls, subRen);
     modeTintedBgs.push(bg);
-    const codeBg = createCurvedBackdrop(makeCodeBackdropTexture(), mudNormalTex, { width: 18.0, height: 10.12, z: -5.3, isLight: true });
+    const codeBgTex = loadTex("assets/thinkdo-ren-bright/ren-bright-context-bg2.jpg");
+    const codeBg = createCurvedBackdrop(codeBgTex, mudNormalTex, { width: 18.2, height: 10.24, z: -5.3, isLight: true });
     codeBg.mat.transparent = true;
+    modeTintedBgs.push(codeBg);
     const rings = createOrbitalRings("#6d6b61", 0.16, 1.0);
     modeOrbitalGroups.push(rings);
     g.add(bg.mesh, codeBg.mesh, painter.mesh, rings);
@@ -2476,9 +2478,10 @@ export function startStage(root) {
   // =========================================================================
   {
     const g = new THREE.Group();
-    const bg = createCurvedBackdrop(parchment, mudNormalTex, { width: 18.2, height: 10.24, z: -5.6, isLight: true });
+    const pubBgTex = loadTex("assets/thinkdo-ren-bright/ren-bright-pub-bg.jpg");
+    const bg = createCurvedBackdrop(pubBgTex, mudNormalTex, { width: 18.2, height: 10.24, z: -5.6, isLight: true });
     modeTintedBgs.push(bg);
-    const portrait = createCutoutPlane(loadTex("assets/thinkdo/thinkdo-pub-portrait.png"), mudNormalTex, 7.2, 5.4, { isLight: true });
+    const portrait = createCutoutPlane(loadTex("assets/thinkdo-ren-bright/ren-bright-pub-subject.png"), mudNormalTex, 6.2, 4.65, { isLight: true });
     const sketches = createCutoutPlane(daVinciSketchTex, mudNormalTex, 3.6, 3.6, { isLight: true });
     const rings = createOrbitalRings("#292919", 0.13, 1.05);
     modeOrbitalGroups.push(rings);
