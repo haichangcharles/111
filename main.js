@@ -1,5 +1,5 @@
-import Lenis from "./scripts/lenis.js?v=thinkdo5";
-import { startStage } from "./src/stage/stage.js?v=thinkdo5";
+import Lenis from "./scripts/lenis.js?v=thinkdo6";
+import { startStage } from "./src/stage/stage.js?v=thinkdo6";
 
 // lenis.js damp — smooth the construction intro with the same exponential blend.
 function lerp(x, y, t) {
@@ -59,9 +59,10 @@ resize();
 addEventListener("resize", resize);
 
 function lineRgb() {
-  const mode = document.documentElement.dataset.mode || "daylight-oil";
+  const mode = document.documentElement.dataset.mode || "modern-ren";
   if (mode === "classic-oil") return "246,243,236";
   if (mode === "particles") return "36,91,255";
+  if (mode === "modern-ren") return "168,128,54";
   return "44,43,36";
 }
 
@@ -318,11 +319,11 @@ document.querySelectorAll('a[href^="#"]').forEach(anchor => {
   });
 });
 
-// Top-right 3-mode visual switcher (Daylight Oil / Particles / Classic Oil)
-const MODES = new Set(["daylight-oil", "particles", "classic-oil"]);
+// Top-right 4-mode visual switcher (Modern Ren / Daylight Oil / Particles / Classic Oil)
+const MODES = new Set(["modern-ren", "daylight-oil", "particles", "classic-oil"]);
 const modeSwitch = document.getElementById("mode-switch");
 function applyMode(nextMode, persist = true) {
-  const mode = MODES.has(nextMode) ? nextMode : "daylight-oil";
+  const mode = MODES.has(nextMode) ? nextMode : "modern-ren";
   const isDark = mode === "classic-oil";
   document.documentElement.dataset.mode = mode;
   document.documentElement.dataset.theme = isDark ? "dark" : "light";
@@ -336,13 +337,13 @@ function applyMode(nextMode, persist = true) {
   }
   if (typeof window.__setStageMode === "function") window.__setStageMode(mode);
   if (persist) {
-    try { localStorage.setItem("thinkdo-mode", mode); } catch {}
+    try { localStorage.setItem("thinkdo-mode-v2", mode); } catch {}
   }
 }
 const savedMode = (() => {
-  try { return localStorage.getItem("thinkdo-mode"); } catch { return null; }
+  try { return localStorage.getItem("thinkdo-mode-v2"); } catch { return null; }
 })();
-applyMode(savedMode || "daylight-oil", false);
+applyMode(savedMode || "modern-ren", false);
 if (modeSwitch) {
   modeSwitch.addEventListener("click", event => {
     const btn = event.target.closest("button[data-mode]");

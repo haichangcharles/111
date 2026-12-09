@@ -36,6 +36,27 @@
   color-scheme: light;
 }
 
+/* Mode 1: Bright Modern Renaissance (Raphael School of Athens × Botticelli Daylight Fresco) */
+html[data-mode="modern-ren"] {
+  --bg: #f7f4ec;
+  --ink: #1e2230;
+  --ink-dark: #1e2230;
+  --cream: #1e2230;
+  --muted: rgba(30, 34, 48, 0.72);
+  --muted-dark: #545968;
+  --parchment: #efeae0;
+  --accent: #1d4ea8;
+  --surface: rgba(254, 251, 244, 0.85);
+  --surface-strong: rgba(254, 252, 246, 0.93);
+  --header-fade: rgba(247, 244, 236, 0.88);
+  --hero-glass: rgba(255, 252, 244, 0.78);
+  --hero-border: rgba(176, 138, 66, 0.44);
+  --pill-bg: #1b3d82;
+  --pill-ink: #ffffff;
+  --hair: rgba(30, 34, 48, 0.14);
+  --hair-dark: rgba(138, 108, 52, 0.22);
+}
+
 /* Mode 2: Pure 3D Particles (Gallery Alabaster + Cobalt/Ink Point Clouds) */
 html[data-mode="particles"] {
   --bg: #f4f6fa;

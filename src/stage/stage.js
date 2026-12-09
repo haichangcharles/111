@@ -1481,8 +1481,19 @@ export function startStage(root) {
     return new THREE.Points(geo, mat);
   }
 
-  // Live 3-mode visual palettes (Daylight Oil / Particles / Classic Oil) — ZERO photorealism!
+  // Live 4-mode visual palettes (Modern Ren / Daylight Oil / Particles / Classic Oil) — ZERO photorealism!
   const MODE_PALETTES = {
+    "modern-ren": {
+      isDark: false,
+      clear: new THREE.Color("#f7f4ec"),
+      paper: new THREE.Color("#f7f4ec"),
+      overlay: new THREE.Color("#efeae0"),
+      bgTint: new THREE.Color("#ffffff"),
+      dissolve: new THREE.Color("#254a91"),
+      ring: new THREE.Color("#b59048"),
+      node: new THREE.Color("#1d4ea8"),
+      particle: new THREE.Color("#b59048")
+    },
     "daylight-oil": {
       isDark: false,
       clear: new THREE.Color("#f4f1ea"),
@@ -1519,10 +1530,11 @@ export function startStage(root) {
   };
   let activeMode = (document.documentElement.dataset.mode && MODE_PALETTES[document.documentElement.dataset.mode])
     ? document.documentElement.dataset.mode
-    : "daylight-oil";
+    : "modern-ren";
 
   const studioSkyWarm = makeDaylightStudioBackdrop("#f6f3ec", "#ede9de", "#e5e0d4", "rgba(44, 40, 32, 0.08)");
   const studioSkyCool = makeDaylightStudioBackdrop("#f3f5f8", "#eaeef4", "#e1e7f0", "rgba(32, 58, 118, 0.08)");
+  const studioSkyRen = makeDaylightStudioBackdrop("#f8f5ec", "#eef2f8", "#e8e3d6", "rgba(176, 138, 66, 0.14)");
   const classicBgSidekick = loadTex("assets/layers/sidekick-bg.jpg");
   const classicBgAgentic = loadTex("assets/layers/agentic-bg.jpg");
   const classicBgOnline = loadTex("assets/layers/online-bg.jpg");
@@ -1534,37 +1546,35 @@ export function startStage(root) {
   const modeCallbacks = [];
   const oilBindings = [];
 
-  function bindOil(mat, daylightTex, classicTex) {
-    oilBindings.push({ mat, daylightTex, classicTex });
+  function pickTexForMode(binding, mode) {
+    if (mode === "classic-oil") return binding.classicTex;
+    if (mode === "modern-ren" && binding.renTex) return binding.renTex;
+    return binding.daylightTex;
+  }
+
+  function bindOil(mat, daylightTex, classicTex, renTex = null) {
+    const binding = { mat, daylightTex, classicTex, renTex };
+    oilBindings.push(binding);
     const isBg = mat.uniforms.uIsBg && mat.uniforms.uIsBg.value > 0.5;
-    const attach = tex => {
-      mat.uniforms.uMap.value = tex;
-      mat.uniforms.uIsLight.value = activeMode === "classic-oil" ? 0.0 : 1.0;
-      if (!isBg && tex && tex.userData) {
-        if (tex.userData.sdf) {
-          mat.uniforms.uSdf.value = tex.userData.sdf;
-          mat.uniforms.uHasSdf.value = 1.0;
-        } else if (tex.userData.sdfListeners) {
-          mat.uniforms.uHasSdf.value = 0.0;
-          tex.userData.sdfListeners.push(sdfTex => {
-            if (mat.uniforms.uMap.value === tex) {
-              mat.uniforms.uSdf.value = sdfTex;
-              mat.uniforms.uHasSdf.value = 1.0;
-            }
-          });
-        }
+    const allTexes = [daylightTex, classicTex, renTex].filter(Boolean);
+    for (const tex of allTexes) {
+      if (!isBg && tex.userData && !tex.userData.sdf && tex.userData.sdfListeners) {
+        tex.userData.sdfListeners.push(sdfTex => {
+          if (mat.uniforms.uMap.value === tex) {
+            mat.uniforms.uSdf.value = sdfTex;
+            mat.uniforms.uHasSdf.value = 1.0;
+          }
+        });
       }
-    };
-    attach(activeMode === "classic-oil" ? classicTex : daylightTex);
-    // Also listen for the alternate texture's SDF completion so switching modes later has instant SDF!
-    const altTex = activeMode === "classic-oil" ? daylightTex : classicTex;
-    if (!isBg && altTex && altTex.userData && !altTex.userData.sdf && altTex.userData.sdfListeners) {
-      altTex.userData.sdfListeners.push(sdfTex => {
-        if (mat.uniforms.uMap.value === altTex) {
-          mat.uniforms.uSdf.value = sdfTex;
-          mat.uniforms.uHasSdf.value = 1.0;
-        }
-      });
+    }
+    const initTex = pickTexForMode(binding, activeMode);
+    mat.uniforms.uMap.value = initTex;
+    mat.uniforms.uIsLight.value = activeMode === "classic-oil" ? 0.0 : 1.0;
+    if (!isBg && initTex && initTex.userData && initTex.userData.sdf) {
+      mat.uniforms.uSdf.value = initTex.userData.sdf;
+      mat.uniforms.uHasSdf.value = 1.0;
+    } else {
+      mat.uniforms.uHasSdf.value = 0.0;
     }
   }
 
@@ -1579,17 +1589,20 @@ export function startStage(root) {
     const g = new THREE.Group();
     const bgDay = loadTex("assets/thinkdo-oil-light/oil-light-hero-bg.jpg");
     const bgCls = loadTex("assets/thinkdo/thinkdo-hero-bg.jpg");
+    const bgRen = loadTex("assets/thinkdo-ren-bright/ren-bright-hero-bg.jpg");
     const leftDay = loadTex("assets/thinkdo-oil-light/oil-light-hero-left.png");
     const leftCls = loadTex("assets/thinkdo/thinkdo-hero-left.png");
+    const leftRen = loadTex("assets/thinkdo-ren-bright/ren-bright-hero-left.png");
     const rightDay = loadTex("assets/thinkdo-oil-light/oil-light-hero-right.png");
     const rightCls = loadTex("assets/thinkdo/thinkdo-hero-right.png");
+    const rightRen = loadTex("assets/thinkdo-ren-bright/ren-bright-hero-right.png");
 
-    const bg = createCurvedBackdrop(bgDay, mudNormalTex, { width: 18.4, height: 10.35, z: -5.6, isLight: true });
-    const leftFig = createCutoutPlane(leftDay, mudNormalTex, 5.5, 4.12, { isLight: true });
-    const rightFig = createCutoutPlane(rightDay, mudNormalTex, 5.5, 4.12, { isLight: true });
-    bindOil(bg.mat, bgDay, bgCls);
-    bindOil(leftFig.mat, leftDay, leftCls);
-    bindOil(rightFig.mat, rightDay, rightCls);
+    const bg = createCurvedBackdrop(bgRen, mudNormalTex, { width: 18.4, height: 10.35, z: -5.6, isLight: true });
+    const leftFig = createCutoutPlane(leftRen, mudNormalTex, 5.5, 4.12, { isLight: true });
+    const rightFig = createCutoutPlane(rightRen, mudNormalTex, 5.5, 4.12, { isLight: true });
+    bindOil(bg.mat, bgDay, bgCls, bgRen);
+    bindOil(leftFig.mat, leftDay, leftCls, leftRen);
+    bindOil(rightFig.mat, rightDay, rightCls, rightRen);
     modeTintedBgs.push(bg);
 
     const sparkHaloMat = new THREE.MeshBasicMaterial({
@@ -1671,9 +1684,10 @@ export function startStage(root) {
     const bg = createCurvedBackdrop(studioSkyWarm, mudNormalTex, { width: 18.2, height: 10.24, z: -5.6, isLight: true });
     const subDay = loadTex("assets/thinkdo-oil-light/oil-light-thesis.png");
     const subCls = loadTex("assets/thinkdo/thinkdo-thesis-subject.png");
-    const person = createCutoutPlane(subDay, mudNormalTex, 5.5, 4.12, { isLight: true });
-    bindOil(bg.mat, studioSkyWarm, classicBgSidekick);
-    bindOil(person.mat, subDay, subCls);
+    const subRen = loadTex("assets/thinkdo-ren-bright/ren-bright-thesis.png");
+    const person = createCutoutPlane(subRen, mudNormalTex, 5.5, 4.12, { isLight: true });
+    bindOil(bg.mat, studioSkyWarm, classicBgSidekick, studioSkyRen);
+    bindOil(person.mat, subDay, subCls, subRen);
     modeTintedBgs.push(bg);
 
     const rings = createOrbitalRings("#6d6b61", 0.18, 1.15);
@@ -1720,9 +1734,10 @@ export function startStage(root) {
     const bg = createCurvedBackdrop(studioSkyCool, mudNormalTex, { width: 18.2, height: 10.24, z: -5.6, isLight: true });
     const colaDay = loadTex("assets/thinkdo-oil-light/oil-light-cola.png");
     const colaCls = loadTex("assets/thinkdo/thinkdo-cola-core.png");
-    const colaCore = createCutoutPlane(colaDay, mudNormalTex, 4.3, 4.3, { isLight: true });
-    bindOil(bg.mat, studioSkyCool, classicBgAgentic);
-    bindOil(colaCore.mat, colaDay, colaCls);
+    const colaRen = loadTex("assets/thinkdo-ren-bright/ren-bright-cola.png");
+    const colaCore = createCutoutPlane(colaRen, mudNormalTex, 4.3, 4.3, { isLight: true });
+    bindOil(bg.mat, studioSkyCool, classicBgAgentic, studioSkyRen);
+    bindOil(colaCore.mat, colaDay, colaCls, colaRen);
     modeTintedBgs.push(bg);
 
     // Pure luminous particle orbital rings (ZERO solid metallic CGI torus meshes!)
@@ -1780,9 +1795,10 @@ export function startStage(root) {
     const bg = createCurvedBackdrop(studioSkyWarm, mudNormalTex, { width: 18.2, height: 10.24, z: -5.6, isLight: true });
     const subDay = loadTex("assets/thinkdo-oil-light/oil-light-context.png");
     const subCls = loadTex("assets/thinkdo/thinkdo-context-subject.png");
-    const painter = createCutoutPlane(subDay, mudNormalTex, 8.6, 4.84, { isLight: true });
-    bindOil(bg.mat, studioSkyWarm, classicBgOnline);
-    bindOil(painter.mat, subDay, subCls);
+    const subRen = loadTex("assets/thinkdo-ren-bright/ren-bright-context.png");
+    const painter = createCutoutPlane(subRen, mudNormalTex, 8.6, 4.84, { isLight: true });
+    bindOil(bg.mat, studioSkyWarm, classicBgOnline, studioSkyRen);
+    bindOil(painter.mat, subDay, subCls, subRen);
     modeTintedBgs.push(bg);
     const codeBg = createCurvedBackdrop(makeCodeBackdropTexture(), mudNormalTex, { width: 18.0, height: 10.12, z: -5.3, isLight: true });
     codeBg.mat.transparent = true;
@@ -2094,7 +2110,7 @@ export function startStage(root) {
   {
     const g = new THREE.Group();
     const bg = createCurvedBackdrop(studioSkyCool, mudNormalTex, { width: 18.2, height: 10.24, z: -5.6, isLight: true });
-    bindOil(bg.mat, studioSkyCool, classicBgSidekick);
+    bindOil(bg.mat, studioSkyCool, classicBgSidekick, studioSkyRen);
     modeTintedBgs.push(bg);
 
     // Pure particle geodesic sphere + 8 satellite MaaS particle clouds (ZERO solid CGI meshes!)
@@ -2267,8 +2283,9 @@ export function startStage(root) {
   {
     const g = new THREE.Group();
     const bgDay = loadTex("assets/thinkdo-oil-light/oil-light-team-bg.jpg");
-    const bg = createCurvedBackdrop(bgDay, mudNormalTex, { width: 18.2, height: 10.24, z: -5.6, isLight: true });
-    bindOil(bg.mat, bgDay, classicBgTeam);
+    const bgRen = loadTex("assets/thinkdo-ren-bright/ren-bright-team-bg.jpg");
+    const bg = createCurvedBackdrop(bgRen, mudNormalTex, { width: 18.2, height: 10.24, z: -5.6, isLight: true });
+    bindOil(bg.mat, bgDay, classicBgTeam, bgRen);
     modeTintedBgs.push(bg);
     const teamParticles = createParticleRingField([1.45, 2.1], 140, "#8a8370");
     modeCallbacks.push(pal => { teamParticles.material.uniforms.uColor.value.copy(pal.ring); });
@@ -2412,9 +2429,10 @@ export function startStage(root) {
     const bg = createCurvedBackdrop(studioSkyWarm, mudNormalTex, { width: 18.2, height: 10.24, z: -5.6, isLight: true });
     const subDay = loadTex("assets/thinkdo-oil-light/oil-light-bench.png");
     const subCls = loadTex("assets/thinkdo/thinkdo-bench-subject.png");
-    const cheetah = createCutoutPlane(subDay, mudNormalTex, 8.2, 4.61, { isLight: true });
-    bindOil(bg.mat, studioSkyWarm, classicBgShipping);
-    bindOil(cheetah.mat, subDay, subCls);
+    const subRen = loadTex("assets/thinkdo-ren-bright/ren-bright-bench.png");
+    const cheetah = createCutoutPlane(subRen, mudNormalTex, 8.2, 4.61, { isLight: true });
+    bindOil(bg.mat, studioSkyWarm, classicBgShipping, studioSkyRen);
+    bindOil(cheetah.mat, subDay, subCls, subRen);
     modeTintedBgs.push(bg);
     const rings = createOrbitalRings("#6d6b61", 0.16, 1.0);
     modeOrbitalGroups.push(rings);
@@ -2774,7 +2792,7 @@ export function startStage(root) {
       for (const line of rg.children) if (line.material) line.material.color.copy(pal.ring);
     }
     for (const b of oilBindings) {
-      const tex = isClassic ? b.classicTex : b.daylightTex;
+      const tex = pickTexForMode(b, mode);
       const isBg = b.mat.uniforms.uIsBg && b.mat.uniforms.uIsBg.value > 0.5;
       b.mat.uniforms.uMap.value = tex;
       b.mat.uniforms.uIsLight.value = isClassic ? 0.0 : 1.0;
