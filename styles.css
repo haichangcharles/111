@@ -674,7 +674,29 @@ html[data-theme="light"] .pill {
 html[data-theme="light"] .pill:hover { opacity: 0.88; }
 html[data-theme="light"] .rail-mark {
   color: var(--ink-dark);
-  text-shadow: none;
+  text-shadow: 0 1px 14px rgba(255, 252, 244, 0.92);
+}
+html[data-mode="modern-ren"] .wave,
+html[data-mode="daylight-oil"] .wave {
+  text-shadow:
+    0 2px 26px rgba(255, 252, 244, 0.92),
+    0 1px 8px rgba(255, 252, 244, 0.86);
+}
+html[data-mode="modern-ren"] .script,
+html[data-mode="daylight-oil"] .script {
+  text-shadow:
+    0 1px 18px rgba(255, 252, 244, 0.96),
+    0 0 8px rgba(255, 252, 244, 0.92);
+}
+html[data-mode="modern-ren"] .rail,
+html[data-mode="daylight-oil"] .rail {
+  background: rgba(250, 246, 236, 0.78);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  padding: 12px 14px;
+  border-radius: 10px;
+  border: 1px solid rgba(180, 146, 84, 0.24);
+  box-shadow: 0 8px 24px rgba(15, 23, 42, 0.08);
 }
 html[data-rail-theme="light"] .rail {
   color: var(--ink-dark);

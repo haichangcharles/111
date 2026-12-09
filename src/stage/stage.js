@@ -1532,9 +1532,16 @@ export function startStage(root) {
     ? document.documentElement.dataset.mode
     : "modern-ren";
 
-  const studioSkyWarm = makeDaylightStudioBackdrop("#f6f3ec", "#ede9de", "#e5e0d4", "rgba(44, 40, 32, 0.08)");
-  const studioSkyCool = makeDaylightStudioBackdrop("#f3f5f8", "#eaeef4", "#e1e7f0", "rgba(32, 58, 118, 0.08)");
-  const studioSkyRen = makeDaylightStudioBackdrop("#f8f5ec", "#eef2f8", "#e8e3d6", "rgba(176, 138, 66, 0.14)");
+  const dayBgThesis = loadTex("assets/thinkdo-oil-light/oil-light-thesis-bg.jpg");
+  const dayBgCola = loadTex("assets/thinkdo-oil-light/oil-light-cola-bg.jpg");
+  const dayBgContext = loadTex("assets/thinkdo-oil-light/oil-light-context-bg.jpg");
+  const dayBgMemory = loadTex("assets/thinkdo-oil-light/oil-light-memory-bg.jpg");
+  const dayBgBench = loadTex("assets/thinkdo-oil-light/oil-light-bench-bg.jpg");
+  const renBgThesis = loadTex("assets/thinkdo-ren-bright/ren-bright-thesis-bg.jpg");
+  const renBgCola = loadTex("assets/thinkdo-ren-bright/ren-bright-cola-bg.jpg");
+  const renBgContext = loadTex("assets/thinkdo-ren-bright/ren-bright-context-bg.jpg");
+  const renBgMemory = loadTex("assets/thinkdo-ren-bright/ren-bright-memory-bg.jpg");
+  const renBgBench = loadTex("assets/thinkdo-ren-bright/ren-bright-bench-bg.jpg");
   const classicBgSidekick = loadTex("assets/layers/sidekick-bg.jpg");
   const classicBgAgentic = loadTex("assets/layers/agentic-bg.jpg");
   const classicBgOnline = loadTex("assets/layers/online-bg.jpg");
@@ -1681,12 +1688,12 @@ export function startStage(root) {
   // =========================================================================
   {
     const g = new THREE.Group();
-    const bg = createCurvedBackdrop(studioSkyWarm, mudNormalTex, { width: 18.2, height: 10.24, z: -5.6, isLight: true });
+    const bg = createCurvedBackdrop(renBgThesis, mudNormalTex, { width: 18.2, height: 10.24, z: -5.6, isLight: true });
     const subDay = loadTex("assets/thinkdo-oil-light/oil-light-thesis.png");
     const subCls = loadTex("assets/thinkdo/thinkdo-thesis-subject.png");
     const subRen = loadTex("assets/thinkdo-ren-bright/ren-bright-thesis.png");
     const person = createCutoutPlane(subRen, mudNormalTex, 5.5, 4.12, { isLight: true });
-    bindOil(bg.mat, studioSkyWarm, classicBgSidekick, studioSkyRen);
+    bindOil(bg.mat, dayBgThesis, classicBgSidekick, renBgThesis);
     bindOil(person.mat, subDay, subCls, subRen);
     modeTintedBgs.push(bg);
 
@@ -1731,12 +1738,12 @@ export function startStage(root) {
   // =========================================================================
   {
     const g = new THREE.Group();
-    const bg = createCurvedBackdrop(studioSkyCool, mudNormalTex, { width: 18.2, height: 10.24, z: -5.6, isLight: true });
+    const bg = createCurvedBackdrop(renBgCola, mudNormalTex, { width: 18.2, height: 10.24, z: -5.6, isLight: true });
     const colaDay = loadTex("assets/thinkdo-oil-light/oil-light-cola.png");
     const colaCls = loadTex("assets/thinkdo/thinkdo-cola-core.png");
     const colaRen = loadTex("assets/thinkdo-ren-bright/ren-bright-cola.png");
     const colaCore = createCutoutPlane(colaRen, mudNormalTex, 4.3, 4.3, { isLight: true });
-    bindOil(bg.mat, studioSkyCool, classicBgAgentic, studioSkyRen);
+    bindOil(bg.mat, dayBgCola, classicBgAgentic, renBgCola);
     bindOil(colaCore.mat, colaDay, colaCls, colaRen);
     modeTintedBgs.push(bg);
 
@@ -1792,12 +1799,12 @@ export function startStage(root) {
   // =========================================================================
   {
     const g = new THREE.Group();
-    const bg = createCurvedBackdrop(studioSkyWarm, mudNormalTex, { width: 18.2, height: 10.24, z: -5.6, isLight: true });
+    const bg = createCurvedBackdrop(renBgContext, mudNormalTex, { width: 18.2, height: 10.24, z: -5.6, isLight: true });
     const subDay = loadTex("assets/thinkdo-oil-light/oil-light-context.png");
     const subCls = loadTex("assets/thinkdo/thinkdo-context-subject.png");
     const subRen = loadTex("assets/thinkdo-ren-bright/ren-bright-context.png");
     const painter = createCutoutPlane(subRen, mudNormalTex, 8.6, 4.84, { isLight: true });
-    bindOil(bg.mat, studioSkyWarm, classicBgOnline, studioSkyRen);
+    bindOil(bg.mat, dayBgContext, classicBgOnline, renBgContext);
     bindOil(painter.mat, subDay, subCls, subRen);
     modeTintedBgs.push(bg);
     const codeBgTex = loadTex("assets/thinkdo-ren-bright/ren-bright-context-bg2.jpg");
@@ -2111,8 +2118,8 @@ export function startStage(root) {
   // =========================================================================
   {
     const g = new THREE.Group();
-    const bg = createCurvedBackdrop(studioSkyCool, mudNormalTex, { width: 18.2, height: 10.24, z: -5.6, isLight: true });
-    bindOil(bg.mat, studioSkyCool, classicBgSidekick, studioSkyRen);
+    const bg = createCurvedBackdrop(renBgMemory, mudNormalTex, { width: 18.2, height: 10.24, z: -5.6, isLight: true });
+    bindOil(bg.mat, dayBgMemory, classicBgSidekick, renBgMemory);
     modeTintedBgs.push(bg);
 
     // Pure particle geodesic sphere + 8 satellite MaaS particle clouds (ZERO solid CGI meshes!)
@@ -2428,12 +2435,12 @@ export function startStage(root) {
   // =========================================================================
   {
     const g = new THREE.Group();
-    const bg = createCurvedBackdrop(studioSkyWarm, mudNormalTex, { width: 18.2, height: 10.24, z: -5.6, isLight: true });
+    const bg = createCurvedBackdrop(renBgBench, mudNormalTex, { width: 18.2, height: 10.24, z: -5.6, isLight: true });
     const subDay = loadTex("assets/thinkdo-oil-light/oil-light-bench.png");
     const subCls = loadTex("assets/thinkdo/thinkdo-bench-subject.png");
     const subRen = loadTex("assets/thinkdo-ren-bright/ren-bright-bench.png");
     const cheetah = createCutoutPlane(subRen, mudNormalTex, 8.2, 4.61, { isLight: true });
-    bindOil(bg.mat, studioSkyWarm, classicBgShipping, studioSkyRen);
+    bindOil(bg.mat, dayBgBench, classicBgShipping, renBgBench);
     bindOil(cheetah.mat, subDay, subCls, subRen);
     modeTintedBgs.push(bg);
     const rings = createOrbitalRings("#6d6b61", 0.16, 1.0);
