@@ -495,20 +495,56 @@ function makePosHubPortsTexture() {
   return tex;
 }
 
+// Bright sunlit studio gradient backdrop with delicate architectural orbital arcs
+function makeDaylightStudioBackdrop(topHex = "#f5f3ec", midHex = "#ece9df", botHex = "#e2dfd3", arcRgba = "rgba(38, 42, 48, 0.09)") {
+  const w = 1024, h = 576;
+  const c = document.createElement("canvas");
+  c.width = w; c.height = h;
+  const g = c.getContext("2d");
+  const grad = g.createLinearGradient(0, 0, w * 0.25, h);
+  grad.addColorStop(0.0, topHex);
+  grad.addColorStop(0.55, midHex);
+  grad.addColorStop(1.0, botHex);
+  g.fillStyle = grad;
+  g.fillRect(0, 0, w, h);
+
+  const glow = g.createRadialGradient(w * 0.74, h * 0.24, 10, w * 0.74, h * 0.24, w * 0.56);
+  glow.addColorStop(0.0, "rgba(255, 255, 255, 0.72)");
+  glow.addColorStop(0.5, "rgba(255, 252, 245, 0.22)");
+  glow.addColorStop(1.0, "rgba(255, 255, 255, 0.0)");
+  g.fillStyle = glow;
+  g.fillRect(0, 0, w, h);
+
+  g.strokeStyle = arcRgba;
+  g.lineWidth = 1;
+  for (const r of [140, 240, 360, 500]) {
+    g.beginPath();
+    g.arc(w * 0.68, h * 0.48, r, 0, Math.PI * 2);
+    g.stroke();
+  }
+  g.beginPath();
+  g.moveTo(0, h * 0.48); g.lineTo(w, h * 0.48);
+  g.moveTo(w * 0.68, 0); g.lineTo(w * 0.68, h);
+  g.stroke();
+
+  const tex = new THREE.CanvasTexture(c);
+  tex.colorSpace = THREE.SRGBColorSpace;
+  return tex;
+}
+
 function makeCodeBackdropTexture() {
   const c = document.createElement("canvas");
   c.width = 1024;
   c.height = 576;
   const g = c.getContext("2d");
   const bg = g.createLinearGradient(0, 0, 1024, 576);
-  bg.addColorStop(0, "#0b0d11");
-  bg.addColorStop(0.55, "#101319");
-  bg.addColorStop(1, "#08090c");
+  bg.addColorStop(0, "#f3f5f9");
+  bg.addColorStop(0.55, "#eaeef5");
+  bg.addColorStop(1, "#e2e8f2");
   g.fillStyle = bg;
   g.fillRect(0, 0, 1024, 576);
 
-  // Subtle geometric blueprint grid
-  g.strokeStyle = "rgba(220, 218, 205, 0.05)";
+  g.strokeStyle = "rgba(30, 58, 120, 0.07)";
   g.lineWidth = 1;
   for (let x = 0; x < 1024; x += 64) {
     g.beginPath(); g.moveTo(x, 0); g.lineTo(x, 576); g.stroke();
@@ -517,7 +553,6 @@ function makeCodeBackdropTexture() {
     g.beginPath(); g.moveTo(0, y); g.lineTo(1024, y); g.stroke();
   }
 
-  // Luminous Cola / ThinkDo Lab interactive intelligence code lines
   const snippets = [
     "from thinkdo.cola import InteractionModel, ContextGraph",
     "async def step_trajectory(state: ContextGraph, intent: Intent):",
@@ -536,10 +571,10 @@ function makeCodeBackdropTexture() {
   for (let col = 0; col < 2; col++) {
     for (let row = 0; row < 24; row++) {
       const line = snippets[(row + col * 5) % snippets.length];
-      const alpha = 0.14 + ((row * 37 + col * 19) % 10) * 0.032;
+      const alpha = 0.16 + ((row * 37 + col * 19) % 10) * 0.032;
       g.fillStyle = row % 4 === 0
-        ? `rgba(245, 232, 185, ${alpha.toFixed(2)})`
-        : `rgba(218, 224, 232, ${(alpha * 0.85).toFixed(2)})`;
+        ? `rgba(29, 86, 198, ${alpha.toFixed(2)})`
+        : `rgba(42, 48, 58, ${(alpha * 0.85).toFixed(2)})`;
       g.fillText(line, 36 + col * 510 + (row % 3) * 14, 34 + row * 23);
     }
   }
@@ -1109,50 +1144,87 @@ export function startStage(root) {
     return t;
   }
 
+  // Live 3-mode visual palettes (Daylight / Spatial / California) — switched from top-right header pill!
+  const MODE_PALETTES = {
+    daylight: {
+      clear: new THREE.Color("#f3f0e8"),
+      paper: new THREE.Color("#f3f0e8"),
+      overlay: new THREE.Color("#eae6dc"),
+      bgTint: new THREE.Color("#ffffff"),
+      dissolve: new THREE.Color("#2c2b24"),
+      ring: new THREE.Color("#8b8779"),
+      gyro: new THREE.Color("#b8a586"),
+      gyroEmissive: new THREE.Color("#6e5c3e"),
+      node: new THREE.Color("#2f5aff"),
+      particle: new THREE.Color("#8c8472")
+    },
+    spatial: {
+      clear: new THREE.Color("#eaf1f9"),
+      paper: new THREE.Color("#eaf1f9"),
+      overlay: new THREE.Color("#dde8f5"),
+      bgTint: new THREE.Color("#e4f0ff"),
+      dissolve: new THREE.Color("#1a5fe0"),
+      ring: new THREE.Color("#4e7fc9"),
+      gyro: new THREE.Color("#7aa7e8"),
+      gyroEmissive: new THREE.Color("#1f57c2"),
+      node: new THREE.Color("#1a66ff"),
+      particle: new THREE.Color("#4a84de")
+    },
+    california: {
+      clear: new THREE.Color("#faf1e2"),
+      paper: new THREE.Color("#faf1e2"),
+      overlay: new THREE.Color("#f3e4cc"),
+      bgTint: new THREE.Color("#fff0da"),
+      dissolve: new THREE.Color("#c85224"),
+      ring: new THREE.Color("#c97d52"),
+      gyro: new THREE.Color("#d99a4a"),
+      gyroEmissive: new THREE.Color("#9e4a1c"),
+      node: new THREE.Color("#d45828"),
+      particle: new THREE.Color("#d18146")
+    }
+  };
+  let activeMode = (document.documentElement.dataset.mode && MODE_PALETTES[document.documentElement.dataset.mode])
+    ? document.documentElement.dataset.mode
+    : "daylight";
+  const studioSkyWarm = makeDaylightStudioBackdrop("#f6f4ee", "#edeae1", "#e4e0d5", "rgba(36, 40, 46, 0.08)");
+  const studioSkyCool = makeDaylightStudioBackdrop("#f1f5fa", "#e6eef7", "#dce6f2", "rgba(26, 72, 148, 0.09)");
+  const modeTintedBgs = [];
+  const modeOrbitalGroups = [];
+  const modeCallbacks = [];
+
   const chapters = new Map();
 
   // =========================================================================
-  // 0. HERO (ThinkDo Lab: San Francisco Bay Renaissance twilight + Reaching Human Hand +
-  // Sapphire-Glass & Gold AI Hand + Pulsing Golden Interaction Spark Core!)
+  // 0. HERO (ThinkDo Lab: Sunlit San Francisco Bay Morning + White-Linen Human Hand +
+  // Brushed-Silver & Frosted Prismatic Glass AI Hand!)
   // =========================================================================
   {
     const g = new THREE.Group();
-    const bg = createCurvedBackdrop(loadTex("assets/thinkdo/thinkdo-hero-bg.jpg"), mudNormalTex, { width: 18.4, height: 10.35, z: -5.6 });
-    const leftFig = createCutoutPlane(loadTex("assets/thinkdo/thinkdo-hero-left.png"), mudNormalTex, 5.4, 4.05);
-    const rightFig = createCutoutPlane(loadTex("assets/thinkdo/thinkdo-hero-right.png"), mudNormalTex, 5.4, 4.05);
+    const bg = createCurvedBackdrop(loadTex("assets/thinkdo-light/light-hero-bg.jpg"), mudNormalTex, { width: 18.4, height: 10.35, z: -5.6, isLight: true });
+    modeTintedBgs.push(bg);
+    const leftFig = createCutoutPlane(loadTex("assets/thinkdo-light/light-hero-left.png"), mudNormalTex, 5.5, 4.12, { isLight: true });
+    const rightFig = createCutoutPlane(loadTex("assets/thinkdo-light/light-hero-right.png"), mudNormalTex, 5.5, 4.12, { isLight: true });
 
-    // Interactive golden spark pulsing between the human & AI fingertips
     const sparkHaloMat = new THREE.MeshBasicMaterial({
       map: makeRadialGlowTexture(),
       transparent: true,
-      opacity: 0.85,
+      opacity: 0.45,
       blending: THREE.AdditiveBlending,
       depthWrite: false
     });
-    const sparkHalo = new THREE.Mesh(new THREE.PlaneGeometry(2.2, 2.2), sparkHaloMat);
-    const sparkCoreMat = new THREE.MeshStandardMaterial({
-      color: "#fff4cf",
-      emissive: "#ffca64",
-      emissiveIntensity: 1.6,
-      metalness: 0.3,
-      roughness: 0.2,
-      transparent: true,
-      opacity: 0.92
-    });
-    const sparkCore = new THREE.Mesh(new THREE.OctahedronGeometry(0.03, 1), sparkCoreMat);
-    sparkCore.visible = false;
-    const sparkGroup = new THREE.Group();
-    sparkGroup.add(sparkHalo, sparkCore);
+    const sparkHalo = new THREE.Mesh(new THREE.PlaneGeometry(2.4, 2.4), sparkHaloMat);
 
-    const rings = createOrbitalRings("#f7f7ee", 0.16, 1.0);
-    g.add(bg.mesh, leftFig.mesh, rightFig.mesh, sparkGroup, rings);
+    const rings = createOrbitalRings("#6d6b61", 0.18, 1.0);
+    modeOrbitalGroups.push(rings);
+    g.add(bg.mesh, leftFig.mesh, rightFig.mesh, sparkHalo, rings);
     g.visible = false;
     scene.add(g);
 
     chapters.set("hero", {
       group: g,
-      theme: "dark",
+      theme: "light",
       update(p, time, mouse, intro) {
+        const pal = MODE_PALETTES[activeMode];
         const pullBack = Math.sin(clamp(p / 0.65, 0, 1) * Math.PI) * 0.95;
         const flyThrough = smooth(0.58, 1.0, p);
         const camZ = 6.55 + pullBack - flyThrough * 2.55 + (1 - intro) * 1.5;
@@ -1161,14 +1233,14 @@ export function startStage(root) {
         camera.lookAt(0, p * 0.04, -2.2);
         camera.updateProjectionMatrix();
 
-        // Layer 0: San Francisco Bay twilight sky dims into deep charcoal etching so silverpoint hands pop!
-        const bgDim = smooth(0.54, 0.95, p);
+        // Layer 0: Bright morning Bay sky stays luminous & gently sketches into fine ink lines on transition
+        const bgSketch = smooth(0.58, 0.96, p);
         bg.mat.uniforms.uTime.value = time;
         bg.mat.uniforms.uVisibility.value = 1.0;
-        bg.mat.uniforms.uSketch.value = bgDim * 0.55;
-        bg.mat.uniforms.uTint.value.setScalar(mix(1.0, 0.28, bgDim));
+        bg.mat.uniforms.uSketch.value = bgSketch * 0.25;
+        bg.mat.uniforms.uTint.value.copy(pal.bgTint);
 
-        // Layer 1: Left human reaching hand rises into upper-left corner as crisp white silverpoint sketch!
+        // Layer 1: Left white-linen human hand glides into upper-left corner as clean ink sketch!
         const partOut = Math.sin(clamp(p / 0.58, 0, 1) * Math.PI) * 0.45;
         const leftExit = smooth(0.55, 0.96, p);
         leftFig.mesh.position.set(
@@ -1178,10 +1250,10 @@ export function startStage(root) {
         );
         leftFig.mesh.rotation.z = -0.04 + partOut * 0.07 + leftExit * 0.05;
         leftFig.mat.uniforms.uTime.value = time;
-        leftFig.mat.uniforms.uSketch.value = smooth(0.56, 0.86, p);
+        leftFig.mat.uniforms.uSketch.value = smooth(0.58, 0.88, p) * 0.85;
         leftFig.mat.uniforms.uVisibility.value = 1.0;
 
-        // Layer 2: Right sapphire-glass & gold AI hand rises into upper-right corner as silverpoint sketch!
+        // Layer 2: Right brushed-silver & prismatic glass AI hand glides into upper-right corner!
         const rightExit = smooth(0.58, 0.96, p);
         rightFig.mesh.position.set(
           2.55 + partOut * 1.08 + rightExit * 0.85 + (mouse.x - 0.5) * 0.24,
@@ -1190,18 +1262,14 @@ export function startStage(root) {
         );
         rightFig.mesh.rotation.z = 0.04 - partOut * 0.06 - rightExit * 0.05;
         rightFig.mat.uniforms.uTime.value = time;
-        rightFig.mat.uniforms.uSketch.value = smooth(0.58, 0.88, p);
+        rightFig.mat.uniforms.uSketch.value = smooth(0.60, 0.90, p) * 0.85;
         rightFig.mat.uniforms.uVisibility.value = 1.0;
 
-        // Layer 3: Golden interactive spark pulsing between the human & AI hands, expanding & dissolving on dive-in
         const sparkOut = smooth(0.45, 0.78, p);
-        const pulse = 1.0 + Math.sin(time * 2.6) * 0.14;
-        sparkGroup.position.set((mouse.x - 0.5) * 0.28, 0.22 + (mouse.y - 0.5) * 0.16, -0.35 + sparkOut * 1.1);
-        sparkCore.rotation.set(time * 0.9, time * 1.3, 0);
-        sparkCore.scale.setScalar(pulse * (1.0 - sparkOut * 0.7));
-        sparkHalo.scale.setScalar((1.0 + sparkOut * 1.8) * pulse);
-        sparkHaloMat.opacity = (0.72 + Math.sin(time * 2.6) * 0.14) * (1.0 - sparkOut);
-        sparkCoreMat.opacity = 1.0 - sparkOut;
+        const pulse = 1.0 + Math.sin(time * 2.4) * 0.12;
+        sparkHalo.position.set((mouse.x - 0.5) * 0.28, 0.22 + (mouse.y - 0.5) * 0.16, -0.35 + sparkOut * 1.1);
+        sparkHalo.scale.setScalar((1.0 + sparkOut * 1.6) * pulse);
+        sparkHaloMat.opacity = 0.42 * (1.0 - sparkOut);
 
         rings.rotation.z = p * 0.5 + time * 0.02;
         rings.rotation.y = (mouse.x - 0.5) * 0.18;
@@ -1211,21 +1279,22 @@ export function startStage(root) {
   }
 
   // =========================================================================
-  // 1. THESIS — INTERACTIVE INTELLIGENCE (Bespoke Indigo Scholar + Astrolabe + Torn Cream Parchment!)
+  // 1. THESIS — INTERACTIVE INTELLIGENCE (Bright Optical Crystal Prisms + Torn Paper Overlay!)
   // =========================================================================
   {
     const g = new THREE.Group();
-    const bg = createCurvedBackdrop(loadTex("assets/layers/sidekick-bg.jpg"), mudNormalTex, { width: 18.2, height: 10.24, z: -5.6 });
-    const person = createCutoutPlane(loadTex("assets/thinkdo/thinkdo-thesis-subject.png"), mudNormalTex, 5.95, 4.46);
-    const armillary = createCutoutPlane(loadTex("assets/layers/sidekick-armillary.png"), mudNormalTex, 2.35, 3.05);
-    const rings = createOrbitalRings("#ffe28c", 0.22, 1.15);
-    g.add(bg.mesh, person.mesh, armillary.mesh, rings);
+    const bg = createCurvedBackdrop(studioSkyWarm, mudNormalTex, { width: 18.2, height: 10.24, z: -5.6, isLight: true });
+    modeTintedBgs.push(bg);
+    const person = createCutoutPlane(loadTex("assets/thinkdo-light/light-thesis-subject.png"), mudNormalTex, 5.2, 3.9, { isLight: true });
+    const rings = createOrbitalRings("#6d6b61", 0.18, 1.15);
+    modeOrbitalGroups.push(rings);
+    g.add(bg.mesh, person.mesh, rings);
     g.visible = false;
     scene.add(g);
 
     chapters.set("thesis", {
       group: g,
-      theme: "dark",
+      theme: "light",
       subjects: [person],
       update(p, time, mouse) {
         const camZ = mix(5.4, 6.45, smooth(0.0, 0.28, p));
@@ -1237,27 +1306,17 @@ export function startStage(root) {
         bg.mat.uniforms.uTime.value = time;
         bg.mat.uniforms.uVisibility.value = 1.0;
 
-        // Bespoke Indigo Scholar holding glowing astrolabe dissolves along exact curl/collar/astrolabe SDF!
+        // Interlocking optical crystal prisms float gently & dissolve along exact prism-ring silhouette!
         const pOut = smooth(0.16, 0.34, p);
         person.mesh.position.set(
-          1.45 + pOut * 1.15 + (mouse.x - 0.5) * 0.18,
-          -0.06 - pOut * 0.48,
-          -1.45 + pOut * 0.5
+          1.55 + pOut * 1.15 + (mouse.x - 0.5) * 0.22,
+          0.02 + Math.sin(time * 0.9) * 0.08 - pOut * 0.48,
+          -1.25 + pOut * 0.5
         );
+        person.mesh.rotation.z = Math.sin(time * 0.45) * 0.05 - p * 0.22;
         person.mat.uniforms.uTime.value = time;
         person.mat.uniforms.uVisibility.value = 1.0 - pOut;
-        person.mat.uniforms.uSketch.value = smooth(0.18, 0.34, p) * 0.6;
-
-        const aIn = easeOutCubic(smooth(0.0, 0.08, p));
-        const aOut = smooth(0.13, 0.25, p);
-        armillary.mesh.position.set(
-          -2.42 - aOut * 0.8 + (mouse.x - 0.5) * 0.32,
-          mix(-1.65, -0.86, aIn) - aOut * 1.65,
-          -0.25 + aOut * 0.6
-        );
-        armillary.mesh.rotation.z = mix(-0.08, 0.03, aIn) - aOut * 0.18;
-        armillary.mat.uniforms.uTime.value = time;
-        armillary.mat.uniforms.uVisibility.value = (0.65 + 0.35 * aIn) * (1.0 - aOut);
+        person.mat.uniforms.uSketch.value = smooth(0.18, 0.34, p) * 0.5;
 
         rings.rotation.z = -p * 0.9 + time * 0.03;
         return { overlayPos: -1.0, darken: 0.0 };
@@ -1267,65 +1326,69 @@ export function startStage(root) {
 
   // =========================================================================
   // 2. COLA — INTERACTION FOUNDATION MODEL (IN TRAINING)
-  // Bespoke Obsidian & Molten-Amber Cola Core + Real 3D Rotating Brass Gyroscope Rings +
-  // Orbiting Neural Light Nodes + 4 Floating Scientific Diagram Cards!
+  // Bright Crystal Glass & Swirling Amber/Sky-Blue Cola Core + 3D Metallic Gyroscope Rings + Diagram Cards!
   // =========================================================================
   {
     const g = new THREE.Group();
-    const bg = createCurvedBackdrop(loadTex("assets/layers/agentic-bg.jpg"), mudNormalTex, { width: 18.2, height: 10.24, z: -5.6 });
-    const colaCore = createCutoutPlane(loadTex("assets/thinkdo/thinkdo-cola-core.png"), mudNormalTex, 4.1, 4.1);
+    const bg = createCurvedBackdrop(studioSkyCool, mudNormalTex, { width: 18.2, height: 10.24, z: -5.6, isLight: true });
+    modeTintedBgs.push(bg);
+    const colaCore = createCutoutPlane(loadTex("assets/thinkdo-light/light-cola-core.png"), mudNormalTex, 4.15, 4.15, { isLight: true });
 
-    // Real 3D brass gyroscope rings + neural spark nodes orbiting the Cola foundation model core!
     const gyroGroup = new THREE.Group();
     const brassMat = new THREE.MeshStandardMaterial({
-      color: "#d9b061",
-      metalness: 0.85,
-      roughness: 0.28,
-      emissive: "#694810",
-      emissiveIntensity: 0.35,
+      color: "#b8a586",
+      metalness: 0.72,
+      roughness: 0.24,
+      emissive: "#6e5c3e",
+      emissiveIntensity: 0.22,
       transparent: true,
-      opacity: 0.92
+      opacity: 0.88
     });
     const gyroRings = [
-      new THREE.Mesh(new THREE.TorusGeometry(2.05, 0.022, 16, 96), brassMat),
-      new THREE.Mesh(new THREE.TorusGeometry(2.42, 0.016, 16, 96), brassMat),
-      new THREE.Mesh(new THREE.TorusGeometry(2.78, 0.012, 16, 96), brassMat)
+      new THREE.Mesh(new THREE.TorusGeometry(2.05, 0.020, 16, 96), brassMat),
+      new THREE.Mesh(new THREE.TorusGeometry(2.42, 0.014, 16, 96), brassMat),
+      new THREE.Mesh(new THREE.TorusGeometry(2.78, 0.011, 16, 96), brassMat)
     ];
     gyroRings[0].rotation.set(0.55, 0.25, 0);
     gyroRings[1].rotation.set(-0.72, 0.6, 0.3);
     gyroRings[2].rotation.set(0.28, -0.85, 0.5);
     gyroGroup.add(...gyroRings);
 
-    const nodeMat = new THREE.MeshBasicMaterial({ color: "#ffe596", transparent: true, opacity: 0.9 });
-    const nodeGeo = new THREE.SphereGeometry(0.022, 12, 12);
+    const nodeMat = new THREE.MeshBasicMaterial({ color: "#2f5aff", transparent: true, opacity: 0.88 });
+    const nodeGeo = new THREE.SphereGeometry(0.026, 12, 12);
     const orbitNodes = [];
     for (let i = 0; i < 12; i++) {
       const m = new THREE.Mesh(nodeGeo, nodeMat);
       gyroGroup.add(m);
       orbitNodes.push({ mesh: m, idx: i });
     }
+    modeCallbacks.push(pal => {
+      brassMat.color.copy(pal.gyro);
+      brassMat.emissive.copy(pal.gyroEmissive);
+      nodeMat.color.copy(pal.node);
+    });
 
-    // 4 floating ThinkDo / Cola scientific diagram cards
     const cardSpecs = [
-      { color: "#681d4a", shape: "shirt", x: -1.75, y0: -0.9, y1: 2.6, z: 0.28, rx: -0.08, ry: 0.24, rz: -0.06, s: 0.88 },
-      { color: "#3d6b58", shape: "shoe",  x: 1.95,  y0: -1.1, y1: 2.3, z: 0.42, rx: 0.06,  ry: -0.22, rz: 0.10, s: 0.72 },
-      { color: "#8c4a2f", shape: "vase",  x: 1.15,  y0: -1.3, y1: 1.9, z: 0.30, rx: -0.05, ry: 0.18, rz: -0.04, s: 0.66 },
+      { color: "#2f5aff", shape: "shirt", x: -1.75, y0: -0.9, y1: 2.6, z: 0.28, rx: -0.08, ry: 0.24, rz: -0.06, s: 0.88 },
+      { color: "#1c7c68", shape: "shoe",  x: 1.95,  y0: -1.1, y1: 2.3, z: 0.42, rx: 0.06,  ry: -0.22, rz: 0.10, s: 0.72 },
+      { color: "#d45828", shape: "vase",  x: 1.15,  y0: -1.3, y1: 1.9, z: 0.30, rx: -0.05, ry: 0.18, rz: -0.04, s: 0.66 },
       { color: "#2d3b55", shape: "bag",   x: -0.85, y0: -0.7, y1: 3.1, z: 0.14, rx: 0.10,  ry: -0.15, rz: 0.07, s: 0.76 }
     ];
     const cards = cardSpecs.map(cs => {
-      const card = createCutoutPlane(makeProductCardTexture(cs.color, cs.shape), mudNormalTex, 0.9 * cs.s, 1.2 * cs.s, { doubleSided: true });
+      const card = createCutoutPlane(makeProductCardTexture(cs.color, cs.shape), mudNormalTex, 0.9 * cs.s, 1.2 * cs.s, { doubleSided: true, isLight: true });
       g.add(card.mesh);
       return { ...card, spec: cs };
     });
 
-    const rings = createOrbitalRings("#ffe28c", 0.14, 0.95);
+    const rings = createOrbitalRings("#6d6b61", 0.16, 0.95);
+    modeOrbitalGroups.push(rings);
     g.add(bg.mesh, colaCore.mesh, gyroGroup, rings);
     g.visible = false;
     scene.add(g);
 
     chapters.set("cola", {
       group: g,
-      theme: "dark",
+      theme: "light",
       subjects: [colaCore],
       update(p, time, mouse) {
         camera.fov = mix(27, 34, smooth(0.0, 0.55, p));
@@ -1335,20 +1398,17 @@ export function startStage(root) {
 
         bg.mat.uniforms.uTime.value = time;
         bg.mat.uniforms.uVisibility.value = 1.0;
-        bg.mat.uniforms.uSketch.value = smooth(0.74, 0.98, p) * 0.48;
 
-        // Cola Core centered-right, pulsing gently and dissolving along its brass armillary silhouette on exit!
         const cOut = smooth(0.50, 0.80, p);
-        const cx = 1.15 + (mouse.x - 0.5) * 0.24;
+        const cx = 1.18 + (mouse.x - 0.5) * 0.24;
         const cy = 0.04 + Math.sin(time * 1.1) * 0.08 - cOut * 0.9;
         const cz = -0.65 + cOut * 0.65;
         colaCore.mesh.position.set(cx, cy, cz);
         colaCore.mesh.rotation.z = Math.sin(time * 0.45) * 0.06 - p * 0.25;
         colaCore.mat.uniforms.uTime.value = time;
         colaCore.mat.uniforms.uVisibility.value = 1.0 - cOut;
-        colaCore.mat.uniforms.uSketch.value = smooth(0.48, 0.78, p) * 0.7;
+        colaCore.mat.uniforms.uSketch.value = smooth(0.48, 0.78, p) * 0.55;
 
-        // Real 3D rotating brass gyroscope rings & orbiting neural spark nodes synced to scroll!
         gyroGroup.position.set(cx, cy, cz + 0.15);
         gyroGroup.visible = cOut < 0.98;
         gyroRings[0].rotation.x = 0.55 + time * 0.35 + p * 2.4;
@@ -1357,8 +1417,8 @@ export function startStage(root) {
         gyroRings[1].rotation.z = 0.30 + time * 0.18;
         gyroRings[2].rotation.x = 0.28 - time * 0.28 + p * 1.8;
         gyroRings[2].rotation.z = 0.50 + time * 0.32;
-        brassMat.opacity = 0.92 * (1.0 - cOut);
-        nodeMat.opacity = 0.90 * (1.0 - cOut);
+        brassMat.opacity = 0.88 * (1.0 - cOut);
+        nodeMat.opacity = 0.88 * (1.0 - cOut);
         for (const n of orbitNodes) {
           const ang = (n.idx / 12) * Math.PI * 2 + time * 0.65 + p * 3.0;
           const rad = 2.05 + (n.idx % 3) * 0.36;
@@ -1381,32 +1441,30 @@ export function startStage(root) {
         }
 
         rings.rotation.z = p * 0.4 + time * 0.02;
-        const darken = smooth(0.42, 0.62, p) * (1.0 - smooth(0.78, 0.94, p)) * 0.60;
-        return { overlayPos: -1.0, darken };
+        return { overlayPos: -1.0, darken: 0.0 };
       }
     });
   }
 
   // =========================================================================
-  // 3. ONLINE (5 INDEPENDENT LAYERS matching 06-online-entry -> exit-online-1 -> online-to-retail-650!)
-  // Cerulean sky & clouds BG | Crimson velvet canopy top | Painter & easel & code monitor foreground |
-  // Dark luminous Liquid/Storefront code layer revealed after parchment tears off before Retail!
+  // 3. CONTEXT — MIXED-INITIATIVE CONTEXT (Bright Spatial Glass Panes + Code Sheet + Torn Paper!)
   // =========================================================================
   {
     const g = new THREE.Group();
-    const bg = createCurvedBackdrop(loadTex("assets/layers/online-bg.jpg"), mudNormalTex, { width: 18.2, height: 10.24, z: -5.6 });
-    const codeBg = createCurvedBackdrop(makeCodeBackdropTexture(), mudNormalTex, { width: 18.0, height: 10.12, z: -5.3 });
+    const bg = createCurvedBackdrop(studioSkyWarm, mudNormalTex, { width: 18.2, height: 10.24, z: -5.6, isLight: true });
+    modeTintedBgs.push(bg);
+    const codeBg = createCurvedBackdrop(makeCodeBackdropTexture(), mudNormalTex, { width: 18.0, height: 10.12, z: -5.3, isLight: true });
     codeBg.mat.transparent = true;
-    const painter = createCutoutPlane(loadTex("assets/thinkdo/thinkdo-context-subject.png"), mudNormalTex, 9.2, 5.18);
-    const curtain = createCutoutPlane(loadTex("assets/layers/online-curtain.png"), mudNormalTex, 11.4, 6.4);
-    const rings = createOrbitalRings("#f7f7ee", 0.14, 1.0);
-    g.add(bg.mesh, codeBg.mesh, painter.mesh, curtain.mesh, rings);
+    const painter = createCutoutPlane(loadTex("assets/thinkdo-light/light-context-subject.png"), mudNormalTex, 8.6, 4.84, { isLight: true });
+    const rings = createOrbitalRings("#6d6b61", 0.16, 1.0);
+    modeOrbitalGroups.push(rings);
+    g.add(bg.mesh, codeBg.mesh, painter.mesh, rings);
     g.visible = false;
     scene.add(g);
 
     chapters.set("context", {
       group: g,
-      theme: "dark",
+      theme: "light",
       subjects: [painter],
       update(p, time, mouse) {
         camera.fov = mix(28, 34, smooth(0.0, 0.35, p));
@@ -1414,37 +1472,24 @@ export function startStage(root) {
         camera.lookAt(0, -0.05, -2.0);
         camera.updateProjectionMatrix();
 
-        // Layer 0: Cerulean sky & billowing clouds stay behind the rising cream parchment!
         bg.mat.uniforms.uTime.value = time;
         bg.mat.uniforms.uVisibility.value = 1.0;
 
-        // Layer 0b: Dark glowing code backdrop dissolves IN behind parchment (revealed as parchment tears off before Retail!)
         const codeIn = smooth(0.42, 0.62, p);
         codeBg.mesh.visible = codeIn > 0.005;
         codeBg.mat.uniforms.uTime.value = time;
         codeBg.mat.uniforms.uVisibility.value = codeIn;
         codeBg.mat.uniforms.uOpacity.value = codeIn;
 
-        // Layer 1: Painter + monitor + storefront easel ALREADY FRAMED at p=0 (so they dissolve in during Agentic->Online!), then exit downward!
-        const pExit = smooth(0.11, 0.25, p);
+        const pExit = smooth(0.14, 0.30, p);
         painter.mesh.position.set(
-          0.1 + (mouse.x - 0.5) * 0.26,
-          -0.58 - pExit * 3.15,
+          0.35 + (mouse.x - 0.5) * 0.26,
+          -0.25 + Math.sin(time * 0.8) * 0.06 - pExit * 2.8,
           -1.05 + pExit * 0.75
         );
         painter.mat.uniforms.uTime.value = time;
-        painter.mat.uniforms.uVisibility.value = 1.0 - smooth(0.14, 0.26, p);
-        painter.mat.uniforms.uSketch.value = smooth(0.12, 0.24, p) * 0.65;
-
-        // Layer 2: Crimson velvet canopy stays draped across TOP after painter exits, then lifts & dissolves before code backdrop!
-        const cLift = smooth(0.28, 0.52, p);
-        curtain.mesh.position.set(
-          (mouse.x - 0.5) * 0.38,
-          1.38 + cLift * 1.15,
-          -0.52
-        );
-        curtain.mat.uniforms.uTime.value = time;
-        curtain.mat.uniforms.uVisibility.value = 1.0 - smooth(0.36, 0.56, p);
+        painter.mat.uniforms.uVisibility.value = 1.0 - smooth(0.18, 0.32, p);
+        painter.mat.uniforms.uSketch.value = smooth(0.16, 0.30, p) * 0.55;
 
         rings.rotation.z = p * 0.45 + time * 0.02;
         return { overlayPos: -1.0, darken: 0.0 };
@@ -1713,43 +1758,34 @@ export function startStage(root) {
   }
 
   // =========================================================================
-  // 7. OPERATIONS (3 INDEPENDENT LAYERS matching 12-operations-entry!)
-  // Dark starry tapestry backdrop | 5 Renaissance merchants council | Real rotating 3D Antique Renaissance Globe!
+  // =========================================================================
+  // 4. MEMORY — MAAS (Bright Studio + 3D Rotating Glass-Wireframe Core + 8 Orbiting MaaS Nodes!)
   // =========================================================================
   {
     const g = new THREE.Group();
-    const bg = createCurvedBackdrop(loadTex("assets/layers/sidekick-bg.jpg"), mudNormalTex, { width: 18.2, height: 10.24, z: -5.6 });
-    bg.mat.uniforms.uTint.value.set("#b6c9cc");
-    const council = createCutoutPlane(loadTex("assets/layers/operations-people.png"), mudNormalTex, 9.8, 5.5);
+    const bg = createCurvedBackdrop(studioSkyCool, mudNormalTex, { width: 18.2, height: 10.24, z: -5.6, isLight: true });
+    modeTintedBgs.push(bg);
 
-    // Real 3D rotating Antique Renaissance Globe with soft atmospheric glow!
     const globeTex = loadTex("assets/layers/operations-globe-tex.jpg");
-    const globeMat = createLayerMaterial(globeTex, mudNormalTex, { transparent: false, isBg: false });
-    const globeMesh = new THREE.Mesh(new THREE.SphereGeometry(1.08, 48, 36), globeMat);
-    const haloGeo = new THREE.PlaneGeometry(3.15, 3.15);
-    const haloMat = new THREE.MeshBasicMaterial({
-      map: makeRadialGlowTexture(),
-      transparent: true,
-      opacity: 0.72,
-      blending: THREE.AdditiveBlending,
-      depthWrite: false
-    });
-    const globeHalo = new THREE.Mesh(haloGeo, haloMat);
-    globeHalo.position.z = -0.18;
+    const globeMat = createLayerMaterial(globeTex, mudNormalTex, { transparent: false, isBg: false, isLight: true });
+    globeMat.uniforms.uTint.value.set("#f2ede2");
+    const globeMesh = new THREE.Mesh(new THREE.SphereGeometry(1.06, 48, 36), globeMat);
+    const globeWireMat = new THREE.MeshBasicMaterial({ color: "#4e7fc9", wireframe: true, transparent: true, opacity: 0.16 });
+    const globeWire = new THREE.Mesh(new THREE.IcosahedronGeometry(1.24, 2), globeWireMat);
     const globeGroup = new THREE.Group();
-    globeGroup.add(globeMesh, globeHalo);
+    globeGroup.add(globeMesh, globeWire);
 
-    // Real 3D interactive MaaS Memory Service constellation: 8 golden icosahedral modules + live governance filaments!
+    // 8 3D faceted MaaS memory service modules + live governance filaments
     const maasGroup = new THREE.Group();
-    const maasNodeGeo = new THREE.OctahedronGeometry(0.048, 0);
+    const maasNodeGeo = new THREE.OctahedronGeometry(0.068, 0);
     const maasNodeMat = new THREE.MeshStandardMaterial({
-      color: "#ffe49e",
-      emissive: "#d99b30",
-      emissiveIntensity: 0.9,
-      metalness: 0.78,
+      color: "#2f5aff",
+      emissive: "#1f47c2",
+      emissiveIntensity: 0.35,
+      metalness: 0.45,
       roughness: 0.25,
       transparent: true,
-      opacity: 0.95
+      opacity: 0.92
     });
     const maasNodes = [];
     for (let i = 0; i < 8; i++) {
@@ -1760,20 +1796,27 @@ export function startStage(root) {
     const maasLinePos = new Float32Array(8 * 2 * 3 + 8 * 2 * 3);
     const maasLineGeo = new THREE.BufferGeometry();
     maasLineGeo.setAttribute("position", new THREE.BufferAttribute(maasLinePos, 3));
-    const maasLineMat = new THREE.LineBasicMaterial({ color: "#ffe28c", transparent: true, opacity: 0.48 });
+    const maasLineMat = new THREE.LineBasicMaterial({ color: "#4e7fc9", transparent: true, opacity: 0.52 });
     const maasLines = new THREE.LineSegments(maasLineGeo, maasLineMat);
     maasGroup.add(maasLines);
     globeGroup.add(maasGroup);
+    modeCallbacks.push(pal => {
+      maasNodeMat.color.copy(pal.node);
+      maasNodeMat.emissive.copy(pal.gyroEmissive);
+      maasLineMat.color.copy(pal.ring);
+      globeWireMat.color.copy(pal.ring);
+    });
 
-    const rings = createOrbitalRings("#ffe28c", 0.2, 1.05);
-    g.add(bg.mesh, council.mesh, globeGroup, rings);
+    const rings = createOrbitalRings("#6d6b61", 0.18, 1.05);
+    modeOrbitalGroups.push(rings);
+    g.add(bg.mesh, globeGroup, rings);
     g.visible = false;
     scene.add(g);
 
     chapters.set("memory", {
       group: g,
-      theme: "dark",
-      subjects: [council, { mesh: globeMesh, mat: globeMat }],
+      theme: "light",
+      subjects: [{ mesh: globeMesh, mat: globeMat }],
       update(p, time, mouse) {
         camera.fov = mix(27, 34, p);
         camera.position.set(mix(0.15, -0.05, p) + (mouse.x - 0.5) * 0.42, mix(0.28, -0.18, p) + (mouse.y - 0.5) * 0.2, mix(5.3, 6.75, p));
@@ -1783,33 +1826,22 @@ export function startStage(root) {
         bg.mat.uniforms.uTime.value = time;
         bg.mat.uniforms.uVisibility.value = 1.0;
 
-        // Layer 1: Council recedes & drops downward independently
-        const cOut = smooth(0.44, 0.76, p);
-        council.mesh.position.set(
-          (mouse.x - 0.5) * 0.22,
-          -0.22 - cOut * 1.65,
-          -1.25 - cOut * 0.8
-        );
-        council.mat.uniforms.uTime.value = time;
-        council.mat.uniforms.uVisibility.value = 1.0 - smooth(0.52, 0.80, p);
-        council.mat.uniforms.uSketch.value = smooth(0.48, 0.76, p) * 0.75;
-
-        // Layer 2: Real 3D rotating Antique Globe + orbiting MaaS memory service constellation!
-        const gOut = smooth(0.62, 0.88, p);
+        const gOut = smooth(0.58, 0.86, p);
         globeGroup.position.set(
-          (mouse.x - 0.5) * 0.36,
-          -0.18 + gOut * 1.45,
-          0.18 + gOut * 0.85
+          1.15 + (mouse.x - 0.5) * 0.36,
+          -0.06 + gOut * 1.45,
+          0.08 + gOut * 0.85
         );
         globeMesh.rotation.y = time * 0.26 + p * 3.8;
         globeMesh.rotation.x = 0.22;
+        globeWire.rotation.y = -time * 0.18 - p * 1.8;
         globeMat.uniforms.uTime.value = time;
         globeMat.uniforms.uVisibility.value = 1.0 - gOut;
-        haloMat.opacity = 0.72 * (1.0 - gOut);
+        globeWireMat.opacity = 0.16 * (1.0 - gOut);
 
-        const maasSpread = 1.62 + smooth(0.08, 0.55, p) * 0.72;
-        maasNodeMat.opacity = 0.95 * (1.0 - gOut);
-        maasLineMat.opacity = 0.48 * (1.0 - gOut);
+        const maasSpread = 1.62 + smooth(0.08, 0.55, p) * 0.68;
+        maasNodeMat.opacity = 0.92 * (1.0 - gOut);
+        maasLineMat.opacity = 0.52 * (1.0 - gOut);
         maasGroup.visible = gOut < 0.98;
         const posAttr = maasLineGeo.attributes.position.array;
         let ptr = 0;
@@ -1821,11 +1853,9 @@ export function startStage(root) {
           const nz = Math.sin(a) * maasSpread * 0.68;
           maasNodes[i].position.set(nx, ny, nz);
           maasNodes[i].rotation.set(time + i, time * 0.8, 0);
-          // Filament to core
           posAttr[ptr++] = 0; posAttr[ptr++] = 0; posAttr[ptr++] = 0;
           posAttr[ptr++] = nx; posAttr[ptr++] = ny; posAttr[ptr++] = nz;
         }
-        // Peer-to-peer memory mediation ring edges
         for (let i = 0; i < 8; i++) {
           const a = maasNodes[i].position;
           const b = maasNodes[(i + 1) % 8].position;
@@ -1897,43 +1927,41 @@ export function startStage(root) {
   }
 
   // =========================================================================
-  // 9. B2B (3 INDEPENDENT LAYERS matching 14-b2b-entry -> exit-b2b-1 -> exit-b2b-2!)
-  // Moonlit teal Renaissance arched colonnade BG | Seated couple with laptop on balustrade (DROPS DOWNWARD revealing empty courtyard!)
+  // 5. TEAM — BAY AREA NEOLAB (Sunlit Modern SF Architectural Research Studio Loft!)
   // =========================================================================
   {
     const g = new THREE.Group();
-    const bg = createCurvedBackdrop(loadTex("assets/scenes/scene-colonnade.jpg"), mudNormalTex, { width: 18.2, height: 10.24, z: -5.6 });
-    const couple = createCutoutPlane(loadTex("assets/layers/shipping-couple.png"), mudNormalTex, 8.2, 4.6);
-    const rings = createOrbitalRings("#f7f7ee", 0.15, 1.0);
-    g.add(bg.mesh, couple.mesh, rings);
+    const bg = createCurvedBackdrop(loadTex("assets/thinkdo-light/light-team-bg.jpg"), mudNormalTex, { width: 18.2, height: 10.24, z: -5.6, isLight: true });
+    modeTintedBgs.push(bg);
+    const prismAccent = createCutoutPlane(loadTex("assets/thinkdo-light/light-thesis-subject.png"), mudNormalTex, 3.6, 2.7, { isLight: true });
+    const rings = createOrbitalRings("#6d6b61", 0.16, 1.0);
+    modeOrbitalGroups.push(rings);
+    g.add(bg.mesh, prismAccent.mesh, rings);
     g.visible = false;
     scene.add(g);
 
     chapters.set("team", {
       group: g,
-      theme: "dark",
-      subjects: [couple],
+      theme: "light",
+      subjects: [prismAccent],
       update(p, time, mouse) {
         camera.fov = mix(30, 35, p);
         camera.position.set(mix(-0.25, 0.05, p) + (mouse.x - 0.5) * 0.45, mix(0.28, -0.15, p) + (mouse.y - 0.5) * 0.2, mix(5.5, 6.75, p));
         camera.lookAt(0, -0.05, -2.0);
         camera.updateProjectionMatrix();
 
-        // Layer 0: Moonlit arched courtyard stays clean behind B2B cards, then etches into white architectural blueprint silverpoint!
         bg.mat.uniforms.uTime.value = time;
         bg.mat.uniforms.uVisibility.value = 1.0;
-        bg.mat.uniforms.uSketch.value = smooth(0.68, 0.96, p) * 0.55;
 
-        // Layer 1: Seated Renaissance couple ALREADY framed at p=0 (zero pop!), drops downward & shifts left (`exit-b2b-1` -> `exit-b2b-2`)!
-        const cOut = smooth(0.28, 0.64, p);
-        couple.mesh.position.set(
-          mix(0.0, -1.65, cOut) + (mouse.x - 0.5) * 0.28,
-          -0.46 - cOut * 2.55,
+        const cOut = smooth(0.32, 0.68, p);
+        prismAccent.mesh.position.set(
+          1.95 + (mouse.x - 0.5) * 0.28,
+          0.35 + Math.sin(time * 0.9) * 0.08 - cOut * 2.1,
           -0.95 + cOut * 0.65
         );
-        couple.mat.uniforms.uTime.value = time;
-        couple.mat.uniforms.uVisibility.value = 1.0 - smooth(0.50, 0.78, p);
-        couple.mat.uniforms.uSketch.value = smooth(0.46, 0.74, p) * 0.7;
+        prismAccent.mesh.rotation.z = time * 0.06 - cOut * 0.25;
+        prismAccent.mat.uniforms.uTime.value = time;
+        prismAccent.mat.uniforms.uVisibility.value = 1.0 - smooth(0.45, 0.72, p);
 
         rings.rotation.z = p * 0.4 + time * 0.02;
         return { overlayPos: -1.0, darken: 0.0 };
@@ -2044,57 +2072,41 @@ export function startStage(root) {
   }
 
   // =========================================================================
-  // 11. SHIPPING (3+ INDEPENDENT LAYERS matching 16-shipping-entry -> exit-shipping-1!)
-  // Twilight sky & Renaissance cupola tower BG | Striding cheetah in crimson velvet with orange parcel |
-  // Glowing golden skeleton key floating & rotating in upper-right sky!
+  // 6. BENCHMARKS & EVALS (Bright Precision Titanium Gyroscope Compass + Cobalt Glass Polyhedron!)
   // =========================================================================
   {
     const g = new THREE.Group();
-    const bg = createCurvedBackdrop(loadTex("assets/layers/shipping-bg.jpg"), mudNormalTex, { width: 18.2, height: 10.24, z: -5.6 });
-    const cheetah = createCutoutPlane(loadTex("assets/thinkdo/thinkdo-bench-subject.png"), mudNormalTex, 8.6, 4.84);
-    const goldKey = createCutoutPlane(loadTex("assets/layers/shipping-key.png"), mudNormalTex, 1.55, 2.05, { additive: true });
-    const rings = createOrbitalRings("#ffe28c", 0.16, 1.0);
-    g.add(bg.mesh, cheetah.mesh, goldKey.mesh, rings);
+    const bg = createCurvedBackdrop(studioSkyWarm, mudNormalTex, { width: 18.2, height: 10.24, z: -5.6, isLight: true });
+    modeTintedBgs.push(bg);
+    const cheetah = createCutoutPlane(loadTex("assets/thinkdo-light/light-bench-subject.png"), mudNormalTex, 8.2, 4.61, { isLight: true });
+    const rings = createOrbitalRings("#6d6b61", 0.16, 1.0);
+    modeOrbitalGroups.push(rings);
+    g.add(bg.mesh, cheetah.mesh, rings);
     g.visible = false;
     scene.add(g);
 
     chapters.set("benchmarks", {
       group: g,
-      theme: "dark",
-      subjects: [cheetah, goldKey],
+      theme: "light",
+      subjects: [cheetah],
       update(p, time, mouse) {
         camera.fov = mix(30, 35, p);
         camera.position.set(mix(-0.28, 0.08, p) + (mouse.x - 0.5) * 0.45, mix(0.24, -0.18, p) + (mouse.y - 0.5) * 0.2, mix(5.4, 6.75, p));
         camera.lookAt(0, -0.05, -2.0);
         camera.updateProjectionMatrix();
 
-        // Layer 0: Twilight cupola etches into crisp silverpoint lines before Shipping -> Developer!
         bg.mat.uniforms.uTime.value = time;
         bg.mat.uniforms.uVisibility.value = 1.0;
-        bg.mat.uniforms.uSketch.value = smooth(0.72, 0.98, p) * 0.55;
 
-        // Layer 1: Striding cheetah ALREADY framed at p=0 (zero pop!), glides left & dissolves via uVisibility!
-        const chOut = smooth(0.56, 0.86, p);
+        const chOut = smooth(0.54, 0.84, p);
         cheetah.mesh.position.set(
-          -0.1 - chOut * 1.55 + (mouse.x - 0.5) * 0.26,
-          -0.52 - chOut * 1.1,
+          0.55 - chOut * 1.45 + (mouse.x - 0.5) * 0.26,
+          -0.38 - chOut * 1.1,
           -0.95 + chOut * 0.55
         );
         cheetah.mat.uniforms.uTime.value = time;
         cheetah.mat.uniforms.uVisibility.value = 1.0 - chOut;
-        cheetah.mat.uniforms.uSketch.value = smooth(0.54, 0.82, p) * 0.8;
-
-        // Layer 2: Glowing golden skeleton key orbits & floats upward-right independently (`ShippingScene.key`)!
-        const kOut = smooth(0.48, 0.76, p);
-        goldKey.mesh.position.set(
-          1.92 + kOut * 1.35 + (mouse.x - 0.5) * 0.4,
-          0.68 + Math.sin(time * 1.4) * 0.14 + kOut * 1.55,
-          0.25 + kOut * 0.6
-        );
-        goldKey.mesh.rotation.z = -0.22 + Math.sin(time * 1.1) * 0.12 - p * 0.5;
-        goldKey.mesh.rotation.y = Math.sin(time * 0.9) * 0.35 + p * 1.2;
-        goldKey.mat.uniforms.uTime.value = time;
-        goldKey.mat.uniforms.uVisibility.value = 1.0 - kOut;
+        cheetah.mat.uniforms.uSketch.value = smooth(0.52, 0.80, p) * 0.55;
 
         rings.rotation.z = p * 0.45 + time * 0.02;
         return { overlayPos: -1.0, darken: 0.0 };
@@ -2110,9 +2122,11 @@ export function startStage(root) {
   {
     const g = new THREE.Group();
     const bg = createCurvedBackdrop(parchment, mudNormalTex, { width: 18.2, height: 10.24, z: -5.6, isLight: true });
+    modeTintedBgs.push(bg);
     const portrait = createCutoutPlane(loadTex("assets/thinkdo/thinkdo-pub-portrait.png"), mudNormalTex, 7.2, 5.4, { isLight: true });
     const sketches = createCutoutPlane(daVinciSketchTex, mudNormalTex, 3.6, 3.6, { isLight: true });
     const rings = createOrbitalRings("#292919", 0.13, 1.05);
+    modeOrbitalGroups.push(rings);
     g.add(bg.mesh, portrait.mesh, sketches.mesh, rings);
     g.visible = false;
     scene.add(g);
@@ -2187,10 +2201,12 @@ export function startStage(root) {
       uMouse: { value: new THREE.Vector2(0.5, 0.5) },
       uIsHero: { value: 1.0 },
       uHasMask: { value: 0.0 },
-      uNextIsLight: { value: 0.0 },
+      uNextIsLight: { value: 1.0 },
       uDarken: { value: 0.0 },
       uOverlayPos: { value: -1.0 },
-      uOverlayColor: { value: new THREE.Color("#dcdcd0") },
+      uOverlayColor: { value: new THREE.Color("#eae6dc") },
+      uPaperBg: { value: new THREE.Color("#f3f0e8") },
+      uDissolveCol: { value: new THREE.Color("#2c2b24") },
       uIntro: { value: 1.0 }
     },
     vertexShader: `varying vec2 vUv; void main(){ vUv = uv; gl_Position = vec4(position.xy, 0.0, 1.0); }`,
@@ -2211,6 +2227,8 @@ export function startStage(root) {
       uniform float uDarken;
       uniform float uOverlayPos;
       uniform vec3 uOverlayColor;
+      uniform vec3 uPaperBg;
+      uniform vec3 uDissolveCol;
       uniform float uIntro;
 
       float hash21(vec2 p) {
@@ -2309,15 +2327,16 @@ export function startStage(root) {
           float aa = max(fwidth(edge) * 6.0, 0.022);
           float blendFactor = smoothstep(-aa, aa, edge);
 
-          // Outgoing scene turns into deep velvety dark-ground charcoal sketch (preserving bright white corner hands!)
-          vec3 darkSketch = current.rgb * (isHero ? 0.65 : 0.14) + currentEdges * (isHero ? 0.55 : 0.72);
-          vec4 curMixed = mix(current, vec4(darkSketch, 1.0), smoothstep(0.0, 0.42, progress));
-          vec4 nxtMixed = mix(next, vec4(nextEdges * 0.55 + next.rgb * 0.55, 1.0), smoothstep(0.42, 0.94, 1.0 - progress));
+          // Bright daylight architectural paper sketch transition (never turns dark gothic!)
+          vec3 lightSketch = mix(mix(current.rgb, uPaperBg, 0.68), uDissolveCol, clamp(currentEdges.r * 0.72, 0.0, 0.78));
+          vec4 curMixed = mix(current, vec4(lightSketch, 1.0), smoothstep(0.0, 0.45, progress));
+          vec3 nxtSketch = mix(mix(next.rgb, uPaperBg, 0.35), uDissolveCol, clamp(nextEdges.r * 0.48, 0.0, 0.55));
+          vec4 nxtMixed = mix(next, vec4(nxtSketch, 1.0), smoothstep(0.45, 0.94, 1.0 - progress));
           outCol = mix(curMixed, nxtMixed, blendFactor);
 
-          // Fine painterly dappled horizontal chalk flecks + star-particle mist hugging the silhouette (sidekick-dissolve-ref.jpg!)
+          // Fine dappled ink + luminous pearl stipple contour hugging the exact subject silhouette!
           float fadeActive = smoothstep(0.0, 0.06, uProgress) * smoothstep(1.0, 0.88, uProgress);
-          float bandWidth = hasMask ? 0.14 : 0.085;
+          float bandWidth = hasMask ? 0.135 : 0.085;
           float band = smoothstep(bandWidth, 0.0, abs(edge)) * fadeActive;
           if (band > 0.005) {
             vec2 fleckCell = floor(vec2(gl_FragCoord.x * 0.42, gl_FragCoord.y * 0.88));
@@ -2327,31 +2346,31 @@ export function startStage(root) {
             float star = hash21(floor(gl_FragCoord.xy * 0.40) + 31.7);
 
             float d = band * band;
-            float chalkStipple = clamp(
-              step(1.0 - d * 1.08, f1) * 0.78 +
-              step(1.0 - d * 0.65, f2) * 0.52 +
-              step(1.0 - d * 0.42, f3) * 0.48,
+            float stipple = clamp(
+              step(1.0 - d * 1.05, f1) * 0.75 +
+              step(1.0 - d * 0.62, f2) * 0.50 +
+              step(1.0 - d * 0.40, f3) * 0.45,
               0.0, 1.0
             );
-            float starPin = step(1.0 - d * 0.18, star);
+            float pearlPin = step(1.0 - d * 0.22, star);
 
-            // Warm chalk white on dark scenes; charcoal/cream blend on Shipping -> Developer (light)
-            vec3 lightChalk = mix(vec3(0.97, 0.96, 0.91), vec3(0.22, 0.20, 0.15), uNextIsLight * blendFactor * 0.78);
-            outCol.rgb = mix(outCol.rgb, lightChalk, clamp(chalkStipple * band * 0.92, 0.0, 0.92));
-            outCol.rgb += vec3(1.0, 0.99, 0.94) * starPin * band * (uNextIsLight > 0.5 ? 0.55 : 1.25);
+            vec3 edgeInk = mix(uDissolveCol, vec3(0.99, 0.99, 1.0), pearlPin * 0.65);
+            outCol.rgb = mix(outCol.rgb, edgeInk, clamp(stipple * band * 0.82, 0.0, 0.82));
+            outCol.rgb = mix(outCol.rgb, vec3(1.0), pearlPin * band * 0.65);
           }
         }
 
-        // Authentic uDarken charcoal silverpoint etching during dark card sections
-        if (uDarken > 0.001) {
-          outCol = mix(outCol, vec4(vec3(0.025 * uDarken) + currentEdges * 0.14, 1.0), uDarken);
+        // Cold-load radial sunlit paper reveal
+        if (uIntro < 0.999) {
+          float dist = length((uv - vec2(0.5)) * vec2(uAspect, 1.0)) * 0.72;
+          float introMask = 1.0 - smoothstep(uIntro * 1.32 - 0.1, uIntro * 1.32 + 0.08, dist + currentNoise * 0.18);
+          outCol.rgb = mix(uPaperBg, outCol.rgb, clamp(introMask, 0.0, 1.0));
         }
 
-        // Authentic Shopify Torn Cream Parchment Overlay (hI from Background.js - Sidekick & Online!)
+        // Authentic Torn Paper Overlay (Thesis & Context)
         if (abs(uOverlayPos) < 0.999) {
           float oMud = (texture2D(tMudNormal, uv * 2.0).r - 0.5) * mix(0.3, 0.55, 0.5 + 0.5 * sin(uTime - uv.x * 10.0)) * 0.12;
           float oNoise = sampleNoise(aspectUv * 0.38 - uTime * 0.006);
-          // Wavy horizontal torn-paper horizon rising from bottom (uv.y=0) to top (uv.y=1)
           float oThresh = mix(uv.y, uv.x, smoothstep(0.6, -0.4, abs(uv.x - 0.4)) * 0.18);
           oThresh = (oThresh * 2.0 - 1.0) / 1.15 + oNoise * 0.12 + oMud;
           oThresh = oThresh * 0.5 + 0.5;
@@ -2359,9 +2378,9 @@ export function startStage(root) {
           float oProg;
           float oThreshFinal = oThresh;
           if (uOverlayPos <= 0.0) {
-            oProg = uOverlayPos + 1.0; // -1..0 -> wipe IN from bottom
+            oProg = uOverlayPos + 1.0;
           } else {
-            oProg = 1.0 - uOverlayPos; // 0..1 -> tear OUT upward
+            oProg = 1.0 - uOverlayPos;
             oThreshFinal = 1.0 - oThresh;
           }
 
@@ -2370,18 +2389,10 @@ export function startStage(root) {
           float oAlpha = smoothstep(-oAA, oAA, oEdge);
           float oRim = smoothstep(0.018, 0.0, abs(oEdge)) * smoothstep(0.0, 0.05, oProg) * smoothstep(1.0, 0.95, oProg);
 
-          // Crisp deckled white paper edge + subtle fiber shading along the tear
-          vec3 paperCol = uOverlayColor + vec3(0.012) * oNoise;
-          paperCol = mix(paperCol, vec3(0.99, 0.99, 0.97), oRim * 0.92);
+          vec3 paperCol = uOverlayColor + vec3(0.010) * oNoise;
+          paperCol = mix(paperCol, vec3(1.0, 1.0, 0.99), oRim * 0.92);
           outCol.rgb = mix(outCol.rgb, paperCol, oAlpha);
-          outCol.rgb += vec3(0.95, 0.94, 0.90) * oRim * 0.25;
-        }
-
-        // Cold-load radial ink reveal
-        if (uIntro < 0.999) {
-          float dist = length((uv - vec2(0.5)) * vec2(uAspect, 1.0)) * 0.72;
-          float introMask = 1.0 - smoothstep(uIntro * 1.32 - 0.1, uIntro * 1.32 + 0.08, dist + currentNoise * 0.18);
-          outCol.rgb = mix(vec3(0.02, 0.02, 0.02), outCol.rgb, clamp(introMask, 0.0, 1.0));
+          outCol.rgb = mix(outCol.rgb, vec3(1.0), oRim * 0.30);
         }
 
         gl_FragColor = vec4(outCol.rgb, 1.0);
@@ -2399,8 +2410,25 @@ export function startStage(root) {
   const introStart = performance.now() + 80;
   let introProgress = reduce || window.scrollY > 100 ? 1 : 0;
 
-  const state = { chapter: "hero", nextChapter: null, crossfade: 0, overlayPos: -1, position: 0, ctx: canvas.dataset.ctx, theme: "dark", chaptersLayered: 8 };
+  const state = { chapter: "hero", nextChapter: null, crossfade: 0, overlayPos: -1, position: 0, ctx: canvas.dataset.ctx, theme: "light", mode: activeMode, chaptersLayered: 8 };
   window.__stage = state;
+
+  function applyStageMode(mode) {
+    if (!MODE_PALETTES[mode]) return;
+    activeMode = mode;
+    state.mode = mode;
+    const pal = MODE_PALETTES[mode];
+    composite.uniforms.uOverlayColor.value.copy(pal.overlay);
+    composite.uniforms.uPaperBg.value.copy(pal.paper);
+    composite.uniforms.uDissolveCol.value.copy(pal.dissolve);
+    for (const bg of modeTintedBgs) bg.mat.uniforms.uTint.value.copy(pal.bgTint);
+    for (const rg of modeOrbitalGroups) {
+      for (const line of rg.children) if (line.material) line.material.color.copy(pal.ring);
+    }
+    for (const fn of modeCallbacks) fn(pal);
+  }
+  window.__setStageMode = applyStageMode;
+  applyStageMode(activeMode);
 
   function resize() {
     const w = root.clientWidth || innerWidth;
@@ -2443,12 +2471,12 @@ export function startStage(root) {
   function renderChapter(id, p, time, target, entryContour = 0.0) {
     for (const [key, ch] of chapters) ch.group.visible = key === id;
     const ch = chapters.get(id);
-    const isLight = ch.theme === "light";
+    const pal = MODE_PALETTES[activeMode];
     particles.visible = true;
     particles.material.uniforms.uTime.value = reduce ? 0 : time;
-    particles.material.uniforms.uColor.value.copy(isLight ? SEPIA : GOLD);
-    particles.material.uniforms.uOpacity.value = isLight ? 0.22 : 0.52;
-    particles.material.blending = isLight ? THREE.NormalBlending : THREE.AdditiveBlending;
+    particles.material.uniforms.uColor.value.copy(pal.particle);
+    particles.material.uniforms.uOpacity.value = 0.24;
+    particles.material.blending = THREE.NormalBlending;
 
     const fx = ch.update(p, time, mouse, introProgress) || { overlayPos: -1.0, darken: 0.0 };
     if (ch.subjects) {
@@ -2460,7 +2488,7 @@ export function startStage(root) {
       }
     }
     renderer.setRenderTarget(target);
-    renderer.setClearColor(isLight ? CLEAR_LIGHT : CLEAR_DARK, 1);
+    renderer.setClearColor(pal.clear, 1);
     renderer.render(scene, camera);
     return fx;
   }

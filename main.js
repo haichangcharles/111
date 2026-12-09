@@ -1,5 +1,5 @@
-import Lenis from "./scripts/lenis.js?v=thinkdo3";
-import { startStage } from "./src/stage/stage.js?v=thinkdo3";
+import Lenis from "./scripts/lenis.js?v=thinkdo4";
+import { startStage } from "./src/stage/stage.js?v=thinkdo4";
 
 // lenis.js damp — smooth the construction intro with the same exponential blend.
 function lerp(x, y, t) {
@@ -58,10 +58,17 @@ function resize() {
 resize();
 addEventListener("resize", resize);
 
+function lineRgb() {
+  const mode = document.documentElement.dataset.mode || "daylight";
+  if (mode === "spatial") return "29,78,168";
+  if (mode === "california") return "138,76,38";
+  return "44,43,36";
+}
+
 function strokeCircle(x, y, r, alpha) {
   ctx.beginPath();
   ctx.arc(x, y, r, 0, Math.PI * 2);
-  ctx.strokeStyle = `rgba(246,243,236,${alpha})`;
+  ctx.strokeStyle = `rgba(${lineRgb()},${(alpha * 0.42).toFixed(3)})`;
   ctx.stroke();
 }
 
@@ -83,7 +90,7 @@ function drawLines(now) {
   strokeCircle(w * 0.2, h * 0.72, 180 * t, 0.22);
   ctx.restore();
   ctx.beginPath();
-  ctx.strokeStyle = "rgba(246,243,236,0.22)";
+  ctx.strokeStyle = `rgba(${lineRgb()},0.11)`;
   const x0 = w * 0.18;
   const y0 = h * 0.22;
   const rw = w * 0.46 * t;
@@ -310,3 +317,34 @@ document.querySelectorAll('a[href^="#"]').forEach(anchor => {
     lenis.scrollTo(target, { offset: -8 });
   });
 });
+
+// Top-right 3-mode visual switcher (Daylight / Spatial / California)
+const MODES = new Set(["daylight", "spatial", "california"]);
+const modeSwitch = document.getElementById("mode-switch");
+function applyMode(nextMode, persist = true) {
+  const mode = MODES.has(nextMode) ? nextMode : "daylight";
+  document.documentElement.dataset.mode = mode;
+  document.documentElement.dataset.theme = "light";
+  document.documentElement.dataset.railTheme = "light";
+  if (modeSwitch) {
+    modeSwitch.querySelectorAll("button[data-mode]").forEach(btn => {
+      const on = btn.dataset.mode === mode;
+      btn.setAttribute("aria-pressed", on ? "true" : "false");
+      btn.classList.toggle("is-active", on);
+    });
+  }
+  if (typeof window.__setStageMode === "function") window.__setStageMode(mode);
+  if (persist) {
+    try { localStorage.setItem("thinkdo-mode", mode); } catch {}
+  }
+}
+const savedMode = (() => {
+  try { return localStorage.getItem("thinkdo-mode"); } catch { return null; }
+})();
+applyMode(savedMode || "daylight", false);
+if (modeSwitch) {
+  modeSwitch.addEventListener("click", event => {
+    const btn = event.target.closest("button[data-mode]");
+    if (btn) applyMode(btn.dataset.mode);
+  });
+}
