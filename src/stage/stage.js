@@ -1589,13 +1589,13 @@ export function startStage(root) {
     const g = new THREE.Group();
     const bgDay = loadTex("assets/thinkdo-oil-light/oil-light-hero-bg.jpg");
     const bgCls = loadTex("assets/thinkdo/thinkdo-hero-bg.jpg");
-    const bgRen = loadTex("assets/thinkdo-ren-bright/ren-bright-hero-bg.jpg");
+    const bgRen = loadTex("assets/thinkdo-ren-bright/ren-bright-hero-bg.jpg?v=sf2");
     const leftDay = loadTex("assets/thinkdo-oil-light/oil-light-hero-left.png");
     const leftCls = loadTex("assets/thinkdo/thinkdo-hero-left.png");
-    const leftRen = loadTex("assets/thinkdo-ren-bright/ren-bright-hero-left.png");
+    const leftRen = loadTex("assets/thinkdo-ren-bright/ren-bright-hero-left.png?v=sf2");
     const rightDay = loadTex("assets/thinkdo-oil-light/oil-light-hero-right.png");
     const rightCls = loadTex("assets/thinkdo/thinkdo-hero-right.png");
-    const rightRen = loadTex("assets/thinkdo-ren-bright/ren-bright-hero-right.png");
+    const rightRen = loadTex("assets/thinkdo-ren-bright/ren-bright-hero-right.png?v=sf2");
 
     const bg = createCurvedBackdrop(bgRen, mudNormalTex, { width: 18.4, height: 10.35, z: -5.6, isLight: true });
     const leftFig = createCutoutPlane(leftRen, mudNormalTex, 5.5, 4.12, { isLight: true });
@@ -1684,7 +1684,7 @@ export function startStage(root) {
     const bg = createCurvedBackdrop(studioSkyWarm, mudNormalTex, { width: 18.2, height: 10.24, z: -5.6, isLight: true });
     const subDay = loadTex("assets/thinkdo-oil-light/oil-light-thesis.png");
     const subCls = loadTex("assets/thinkdo/thinkdo-thesis-subject.png");
-    const subRen = loadTex("assets/thinkdo-ren-bright/ren-bright-thesis.png");
+    const subRen = loadTex("assets/thinkdo-ren-bright/ren-bright-thesis.png?v=sf2");
     const person = createCutoutPlane(subRen, mudNormalTex, 5.5, 4.12, { isLight: true });
     bindOil(bg.mat, studioSkyWarm, classicBgSidekick, studioSkyRen);
     bindOil(person.mat, subDay, subCls, subRen);
@@ -1734,7 +1734,7 @@ export function startStage(root) {
     const bg = createCurvedBackdrop(studioSkyCool, mudNormalTex, { width: 18.2, height: 10.24, z: -5.6, isLight: true });
     const colaDay = loadTex("assets/thinkdo-oil-light/oil-light-cola.png");
     const colaCls = loadTex("assets/thinkdo/thinkdo-cola-core.png");
-    const colaRen = loadTex("assets/thinkdo-ren-bright/ren-bright-cola.png");
+    const colaRen = loadTex("assets/thinkdo-ren-bright/ren-bright-cola.png?v=sf2");
     const colaCore = createCutoutPlane(colaRen, mudNormalTex, 4.3, 4.3, { isLight: true });
     bindOil(bg.mat, studioSkyCool, classicBgAgentic, studioSkyRen);
     bindOil(colaCore.mat, colaDay, colaCls, colaRen);
@@ -1795,7 +1795,7 @@ export function startStage(root) {
     const bg = createCurvedBackdrop(studioSkyWarm, mudNormalTex, { width: 18.2, height: 10.24, z: -5.6, isLight: true });
     const subDay = loadTex("assets/thinkdo-oil-light/oil-light-context.png");
     const subCls = loadTex("assets/thinkdo/thinkdo-context-subject.png");
-    const subRen = loadTex("assets/thinkdo-ren-bright/ren-bright-context.png");
+    const subRen = loadTex("assets/thinkdo-ren-bright/ren-bright-context.png?v=sf2");
     const painter = createCutoutPlane(subRen, mudNormalTex, 8.6, 4.84, { isLight: true });
     bindOil(bg.mat, studioSkyWarm, classicBgOnline, studioSkyRen);
     bindOil(painter.mat, subDay, subCls, subRen);
@@ -2283,7 +2283,7 @@ export function startStage(root) {
   {
     const g = new THREE.Group();
     const bgDay = loadTex("assets/thinkdo-oil-light/oil-light-team-bg.jpg");
-    const bgRen = loadTex("assets/thinkdo-ren-bright/ren-bright-team-bg.jpg");
+    const bgRen = loadTex("assets/thinkdo-ren-bright/ren-bright-team-bg.jpg?v=sf2");
     const bg = createCurvedBackdrop(bgRen, mudNormalTex, { width: 18.2, height: 10.24, z: -5.6, isLight: true });
     bindOil(bg.mat, bgDay, classicBgTeam, bgRen);
     modeTintedBgs.push(bg);
@@ -2429,7 +2429,7 @@ export function startStage(root) {
     const bg = createCurvedBackdrop(studioSkyWarm, mudNormalTex, { width: 18.2, height: 10.24, z: -5.6, isLight: true });
     const subDay = loadTex("assets/thinkdo-oil-light/oil-light-bench.png");
     const subCls = loadTex("assets/thinkdo/thinkdo-bench-subject.png");
-    const subRen = loadTex("assets/thinkdo-ren-bright/ren-bright-bench.png");
+    const subRen = loadTex("assets/thinkdo-ren-bright/ren-bright-bench.png?v=sf2");
     const cheetah = createCutoutPlane(subRen, mudNormalTex, 8.2, 4.61, { isLight: true });
     bindOil(bg.mat, studioSkyWarm, classicBgShipping, studioSkyRen);
     bindOil(cheetah.mat, subDay, subCls, subRen);
