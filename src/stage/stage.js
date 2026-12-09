@@ -1,7 +1,11 @@
 import * as THREE from "three";
 
-const ORDER = ["hero", "lab", "model", "work", "person"];
-const EARLY = new Set(["lab", "model", "work", "person"]);
+const ORDER = [
+  "hero", "thesis", "cola", "context", "memory", "benchmarks", "team", "publications"
+];
+const EARLY = new Set([
+  "context", "memory", "benchmarks", "team", "publications"
+]);
 
 const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
 const mix = (a, b, t) => a + (b - a) * t;
@@ -168,36 +172,85 @@ function makeProductCardTexture(accentHex, shape) {
   g.beginPath();
   g.roundRect(4, 4, w - 8, h - 8, 16);
   g.fill();
-  g.strokeStyle = "rgba(41,41,25,0.14)";
+  g.strokeStyle = "rgba(41,41,25,0.16)";
   g.lineWidth = 2;
   g.stroke();
 
+  g.strokeStyle = accentHex;
   g.fillStyle = accentHex;
+  g.lineWidth = 2.4;
+
+  let label = "COLA · CONTEXT";
   if (shape === "shirt") {
+    // Polar radial-angular alignment lens (CHI EA '26)
+    label = "ALIGNMENT LENS";
+    for (const r of [24, 44, 62]) {
+      g.beginPath();
+      g.arc(96, 118, r, 0, Math.PI * 2);
+      g.strokeStyle = "rgba(41,41,25,0.22)";
+      g.lineWidth = 1.5;
+      g.stroke();
+    }
+    g.strokeStyle = accentHex;
+    g.lineWidth = 2.6;
     g.beginPath();
-    g.moveTo(56, 52); g.lineTo(136, 52); g.lineTo(162, 92); g.lineTo(140, 108);
-    g.lineTo(130, 88); g.lineTo(130, 184); g.lineTo(62, 184); g.lineTo(62, 88);
-    g.lineTo(52, 108); g.lineTo(30, 92); g.closePath(); g.fill();
+    g.moveTo(96, 118); g.quadraticCurveTo(112, 86, 144, 72);
+    g.moveTo(96, 118); g.quadraticCurveTo(72, 92, 54, 78);
+    g.stroke();
+    for (const [x, y, r] of [[96, 118, 5], [144, 72, 6], [54, 78, 5], [128, 144, 4]]) {
+      g.beginPath(); g.arc(x, y, r, 0, Math.PI * 2); g.fill();
+    }
   } else if (shape === "shoe") {
+    // Branching multi-turn trajectory graph
+    label = "TRAJECTORY";
     g.beginPath();
-    g.roundRect(38, 112, 116, 48, 22);
-    g.fill();
-    g.fillStyle = "#f7f7ee";
-    g.fillRect(42, 148, 108, 10);
+    g.moveTo(42, 166); g.bezierCurveTo(66, 142, 84, 110, 146, 68);
+    g.moveTo(84, 124); g.quadraticCurveTo(118, 134, 148, 122);
+    g.moveTo(64, 148); g.quadraticCurveTo(96, 166, 136, 166);
+    g.stroke();
+    for (const [x, y] of [[42, 166], [64, 148], [84, 124], [146, 68], [148, 122], [136, 166]]) {
+      g.beginPath(); g.arc(x, y, 5.5, 0, Math.PI * 2); g.fill();
+    }
   } else if (shape === "vase") {
+    // Mixed-initiative structured context units
+    label = "CONTEXT DAG";
+    const boxes = [[46, 56, 100, 22], [36, 98, 54, 24], [102, 98, 54, 24], [60, 144, 72, 24]];
+    g.strokeStyle = "rgba(41,41,25,0.35)";
+    g.lineWidth = 1.6;
     g.beginPath();
-    g.ellipse(96, 130, 38, 52, 0, 0, Math.PI * 2);
-    g.fill();
-    g.fillRect(78, 58, 36, 30);
+    g.moveTo(96, 78); g.lineTo(63, 98);
+    g.moveTo(96, 78); g.lineTo(129, 98);
+    g.moveTo(63, 122); g.lineTo(96, 144);
+    g.moveTo(129, 122); g.lineTo(96, 144);
+    g.stroke();
+    for (const [x, y, bw, bh] of boxes) {
+      g.fillStyle = accentHex;
+      g.beginPath(); g.roundRect(x, y, bw, bh, 6); g.fill();
+    }
   } else {
-    g.beginPath();
-    g.roundRect(54, 62, 84, 114, 18);
-    g.fill();
+    // Memory as a Service (MaaS) modular mesh
+    label = "MEMORY · MAAS";
+    const pts = [[96, 64], [142, 104], [126, 158], [66, 158], [50, 104], [96, 116]];
+    g.strokeStyle = "rgba(41,41,25,0.28)";
+    g.lineWidth = 1.6;
+    for (let i = 0; i < pts.length; i++) {
+      for (let j = i + 1; j < pts.length; j++) {
+        if ((i + j) % 2 === 0 || j === 5) {
+          g.beginPath(); g.moveTo(pts[i][0], pts[i][1]); g.lineTo(pts[j][0], pts[j][1]); g.stroke();
+        }
+      }
+    }
+    for (const [x, y] of pts) {
+      g.fillStyle = accentHex;
+      g.beginPath(); g.arc(x, y, 7, 0, Math.PI * 2); g.fill();
+    }
   }
-  g.fillStyle = "rgba(41,41,25,0.28)";
-  g.fillRect(36, 206, 76, 6);
-  g.fillStyle = "rgba(41,41,25,0.15)";
-  g.fillRect(36, 220, 48, 5);
+
+  g.fillStyle = "rgba(41,41,25,0.62)";
+  g.font = "600 11px ui-monospace, SFMono-Regular, Menlo, monospace";
+  g.fillText(label, 28, 214);
+  g.fillStyle = "rgba(41,41,25,0.22)";
+  g.fillRect(28, 224, 96, 4);
   const tex = new THREE.CanvasTexture(c);
   tex.colorSpace = THREE.SRGBColorSpace;
   return tex;
@@ -464,20 +517,20 @@ function makeCodeBackdropTexture() {
     g.beginPath(); g.moveTo(0, y); g.lineTo(1024, y); g.stroke();
   }
 
-  // Luminous Liquid / Storefront code lines matching OnlineScene.json `code` texture
+  // Luminous Cola / ThinkDo Lab interactive intelligence code lines
   const snippets = [
-    "{% assign storefront = shop.renaissance.horizon %}",
-    "export async function renderVariant(section, { abTest }) {",
-    "  const metrics = await sidekick.simulate({ shoppers: 2400 });",
-    "  return hydrateBlocks(section.schema, { theme: 'winter-26' });",
-    "}",
-    "{% for product in collection.products limit: 12 %}",
-    "  <storefront-card sku=\"{{ product.handle }}\" live-preview />",
-    "{% endfor %}",
-    "const rollout = createExperiment({ split: 0.5, goal: 'conversion' });",
-    "await rollout.publish({ zeroDowntime: true, edgeCache: 'global' });",
-    "{% schema %} { \"name\": \"Renaissance Canvas\", \"presets\": [...] } {% endschema %}",
-    "function compileLiquidAST(nodes) { return nodes.map(emitGPU); }"
+    "from thinkdo.cola import InteractionModel, ContextGraph",
+    "async def step_trajectory(state: ContextGraph, intent: Intent):",
+    "  ctx = state.select(scope='mainline', isolate=intent.tangents)",
+    "  alignment = score_alignment(ctx, radial=True, angular=True)",
+    "  return await cola.respond(ctx, alignment=alignment)",
+    "memory = maas.mount('purpose://collaborative-session', policy=intent)",
+    "ctx.fork(branch='exploration', owner='mixed-initiative')",
+    "ctx.prune(units=abandoned_turns, verifiable=True)",
+    "eval_suite = PragmaticBenchmark('social-inference', split='leave-writer-out')",
+    "checkpoint = cola_trainer.step(trajectories, objective='joint-outcome')",
+    "schema = { 'lab': 'ThinkDo', 'model': 'Cola', 'status': 'training' }",
+    "def yield_control(turn, confidence): return confidence < turn.threshold"
   ];
   g.font = "13px ui-monospace, SFMono-Regular, Menlo, monospace";
   for (let col = 0; col < 2; col++) {
@@ -1078,6 +1131,7 @@ export function startStage(root) {
     skateGroup.add(skateBottom.mesh, skateTop.mesh);
 
     const rings = createOrbitalRings("#f7f7ee", 0.15, 1.0);
+    skateGroup.visible = false;
     g.add(bg.mesh, leftFig.mesh, rightFig.mesh, skateGroup, rings);
     g.visible = false;
     scene.add(g);
@@ -1173,7 +1227,7 @@ export function startStage(root) {
     g.visible = false;
     scene.add(g);
 
-    chapters.set("sidekick", {
+    chapters.set("thesis", {
       group: g,
       theme: "dark",
       subjects: [person],
@@ -1258,7 +1312,7 @@ export function startStage(root) {
     g.visible = false;
     scene.add(g);
 
-    chapters.set("agentic", {
+    chapters.set("cola", {
       group: g,
       theme: "dark",
       subjects: [woman, book],
@@ -1334,7 +1388,7 @@ export function startStage(root) {
     g.visible = false;
     scene.add(g);
 
-    chapters.set("online", {
+    chapters.set("context", {
       group: g,
       theme: "dark",
       subjects: [painter],
@@ -1674,7 +1728,7 @@ export function startStage(root) {
     g.visible = false;
     scene.add(g);
 
-    chapters.set("operations", {
+    chapters.set("memory", {
       group: g,
       theme: "dark",
       subjects: [council, { mesh: globeMesh, mat: globeMat }],
@@ -1786,7 +1840,7 @@ export function startStage(root) {
     g.visible = false;
     scene.add(g);
 
-    chapters.set("b2b", {
+    chapters.set("team", {
       group: g,
       theme: "dark",
       subjects: [couple],
@@ -1935,7 +1989,7 @@ export function startStage(root) {
     g.visible = false;
     scene.add(g);
 
-    chapters.set("shipping", {
+    chapters.set("benchmarks", {
       group: g,
       theme: "dark",
       subjects: [cheetah, goldKey],
@@ -1994,7 +2048,7 @@ export function startStage(root) {
     g.visible = false;
     scene.add(g);
 
-    chapters.set("developer", {
+    chapters.set("publications", {
       group: g,
       theme: "light",
       subjects: [portrait],
@@ -2036,102 +2090,6 @@ export function startStage(root) {
       }
     });
   }
-
-  function makeLabField(light) {
-    const c = document.createElement("canvas");
-    c.width = 1280;
-    c.height = 720;
-    const g = c.getContext("2d");
-    g.fillStyle = light ? "#e4e0d2" : "#07080c";
-    g.fillRect(0, 0, 1280, 720);
-    g.strokeStyle = light ? "rgba(22, 24, 18, 0.22)" : "rgba(236, 232, 214, 0.2)";
-    g.lineWidth = 1.25;
-    for (let i = 0; i < 16; i++) {
-      g.beginPath();
-      g.arc(860, 340, 36 + i * 34, 0.15, Math.PI * 1.35);
-      g.stroke();
-    }
-    g.beginPath();
-    g.moveTo(80, 520);
-    g.bezierCurveTo(320, 180, 640, 620, 1200, 240);
-    g.stroke();
-    const tex = new THREE.CanvasTexture(c);
-    tex.colorSpace = THREE.SRGBColorSpace;
-    tex.needsUpdate = true;
-    return tex;
-  }
-
-  function makeLabMark(light) {
-    const c = document.createElement("canvas");
-    c.width = 640;
-    c.height = 640;
-    const g = c.getContext("2d");
-    g.clearRect(0, 0, 640, 640);
-    g.strokeStyle = light ? "#171910" : "#f3efe2";
-    g.lineWidth = 22;
-    g.lineCap = "round";
-    g.beginPath();
-    g.arc(320, 286, 148, Math.PI * 0.82, Math.PI * 2.18);
-    g.stroke();
-    g.beginPath();
-    g.moveTo(320, 108);
-    g.lineTo(320, 492);
-    g.stroke();
-    g.beginPath();
-    g.arc(236, 438, 34, 0, Math.PI * 2);
-    g.stroke();
-    const tex = new THREE.CanvasTexture(c);
-    tex.colorSpace = THREE.SRGBColorSpace;
-    tex.needsUpdate = true;
-    tex.userData = { sdf: null, sdfListeners: [] };
-    const sdf = buildAlphaSdfTexture(c);
-    if (sdf) tex.userData.sdf = sdf;
-    return tex;
-  }
-
-  function addLabChapter(id, { light = false, markX = 1.15, markY = 0.05 } = {}) {
-    const g = new THREE.Group();
-    const field = createCurvedBackdrop(makeLabField(light), mudNormalTex, {
-      width: 18.2,
-      height: 10.24,
-      z: -5.6,
-      isLight: light
-    });
-    const mark = createCutoutPlane(makeLabMark(light), mudNormalTex, 3.3, 3.3, { isLight: light });
-    const rings = createOrbitalRings(light ? "#292919" : "#f4f1e6", light ? 0.16 : 0.2, 1.05);
-    g.add(field.mesh, mark.mesh, rings);
-    g.visible = false;
-    scene.add(g);
-    chapters.set(id, {
-      group: g,
-      theme: light ? "light" : "dark",
-      subjects: [mark],
-      update(p, time, mouse) {
-        camera.fov = mix(30, 34, p);
-        camera.position.set(
-          mix(-0.15, 0.2, p) + (mouse.x - 0.5) * 0.35,
-          mix(0.16, -0.08, p) + (mouse.y - 0.5) * 0.16,
-          mix(5.5, 6.5, p)
-        );
-        camera.lookAt(0.2, 0, -2);
-        camera.updateProjectionMatrix();
-        field.mat.uniforms.uTime.value = time;
-        field.mat.uniforms.uVisibility.value = 1;
-        const out = smooth(0.62, 0.96, p);
-        mark.mesh.position.set(markX + 1.15 + out * 0.35 + (mouse.x - 0.5) * 0.12, markY - out * 0.2, -1.2);
-        mark.mat.uniforms.uTime.value = time;
-        mark.mat.uniforms.uVisibility.value = 1 - out;
-        rings.rotation.z = time * 0.02 + p * 0.35;
-        return { overlayPos: -1, darken: 0 };
-      }
-    });
-  }
-
-  addLabChapter("hero", { markX: 1.35, markY: 0.12 });
-  addLabChapter("lab", { markX: 0.85, markY: -0.05 });
-  addLabChapter("model", { markX: 1.05, markY: 0.2 });
-  addLabChapter("work", { light: true, markX: 1.2, markY: 0 });
-  addLabChapter("person", { light: true, markX: 0.7, markY: -0.1 });
 
   const particles = createBokehParticles();
   scene.add(particles);
@@ -2372,7 +2330,7 @@ export function startStage(root) {
   const introStart = performance.now() + 80;
   let introProgress = reduce || window.scrollY > 100 ? 1 : 0;
 
-  const state = { chapter: "hero", nextChapter: null, crossfade: 0, overlayPos: -1, position: 0, ctx: canvas.dataset.ctx, theme: "dark", chaptersLayered: 13 };
+  const state = { chapter: "hero", nextChapter: null, crossfade: 0, overlayPos: -1, position: 0, ctx: canvas.dataset.ctx, theme: "dark", chaptersLayered: 8 };
   window.__stage = state;
 
   function resize() {
@@ -2513,8 +2471,8 @@ export function startStage(root) {
       const distToNext = next.top - window.scrollY;
       if (current.id === "hero") {
         crossfade = 1 - smooth(switchOffset, vh * 0.72, distToNext);
-      } else if (current.id === "sidekick") {
-        // Sidekick -> Agentic swaps cleanly behind Sidekick's full cream parchment before it tears upward!
+      } else if (current.id === "thesis") {
+        // Thesis -> Cola swaps cleanly behind Thesis's full cream parchment before it tears upward!
         crossfade = 1 - smooth(vh * 0.82, vh * 1.18, distToNext);
       } else {
         // Wide unobstructed silhouette-tracking dissolve on all other transitions!
@@ -2541,10 +2499,10 @@ export function startStage(root) {
     }
 
     // Global DOM-locked torn cream parchment overlays (never snap off at chapter boundaries!)
-    const sidekickBoard = document.querySelector("#sidekick .feature-board");
-    const onlineBoard = document.querySelector("#online .feature-board");
-    const skOverlay = computeParchmentOverlay(sidekickBoard, 0.85, -0.14);
-    const onOverlay = computeParchmentOverlay(onlineBoard, 0.88, 0.14);
+    const thesisBoard = document.querySelector("#thesis .feature-board");
+    const contextBoard = document.querySelector("#context .feature-board");
+    const skOverlay = computeParchmentOverlay(thesisBoard, 0.85, -0.14);
+    const onOverlay = computeParchmentOverlay(contextBoard, 0.88, 0.14);
     let finalOverlay = -1.0;
     if (Math.abs(skOverlay) < 0.999) finalOverlay = skOverlay;
     else if (Math.abs(onOverlay) < 0.999) finalOverlay = onOverlay;
