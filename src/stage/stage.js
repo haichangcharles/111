@@ -1112,27 +1112,40 @@ export function startStage(root) {
   const chapters = new Map();
 
   // =========================================================================
-  // 0. HERO (4 INDEPENDENT LAYERS: Tuscan landscape + Left figure + Right figure + 3D Kickflip Skateboard)
-  // Authentic Theatre camera Z: 6.5 -> pulls back to 7.5 (figures part) -> pushes THROUGH center to 3.8
-  // so foreground figures sweep past camera edges & etch to silverpoint while skateboard drops off FIRST!
+  // 0. HERO (ThinkDo Lab: San Francisco Bay Renaissance twilight + Reaching Human Hand +
+  // Sapphire-Glass & Gold AI Hand + Pulsing Golden Interaction Spark Core!)
   // =========================================================================
   {
     const g = new THREE.Group();
-    const bg = createCurvedBackdrop(loadTex("assets/layers/hero-bg.jpg"), mudNormalTex, { width: 18.4, height: 10.35, z: -5.6 });
-    const leftFig = createCutoutPlane(loadTex("assets/layers/hero-left.png"), mudNormalTex, 5.45, 4.1);
-    const rightFig = createCutoutPlane(loadTex("assets/layers/hero-right.png"), mudNormalTex, 5.45, 4.1);
+    const bg = createCurvedBackdrop(loadTex("assets/thinkdo/thinkdo-hero-bg.jpg"), mudNormalTex, { width: 18.4, height: 10.35, z: -5.6 });
+    const leftFig = createCutoutPlane(loadTex("assets/thinkdo/thinkdo-hero-left.png"), mudNormalTex, 5.4, 4.05);
+    const rightFig = createCutoutPlane(loadTex("assets/thinkdo/thinkdo-hero-right.png"), mudNormalTex, 5.4, 4.05);
 
-    // Real double-sided 3D Skateboard (ornate pink underside + clean beveled maple/charcoal grip tape top deck)
-    const skateGroup = new THREE.Group();
-    const skateBottom = createCutoutPlane(loadTex("assets/layers/hero-skate.png"), mudNormalTex, 2.75, 1.55);
-    const skateTop = createCutoutPlane(skateDeckTop, mudNormalTex, 2.65, 1.06);
-    skateTop.mesh.rotation.y = Math.PI;
-    skateTop.mesh.position.z = -0.015;
-    skateGroup.add(skateBottom.mesh, skateTop.mesh);
+    // Interactive golden spark pulsing between the human & AI fingertips
+    const sparkHaloMat = new THREE.MeshBasicMaterial({
+      map: makeRadialGlowTexture(),
+      transparent: true,
+      opacity: 0.85,
+      blending: THREE.AdditiveBlending,
+      depthWrite: false
+    });
+    const sparkHalo = new THREE.Mesh(new THREE.PlaneGeometry(2.2, 2.2), sparkHaloMat);
+    const sparkCoreMat = new THREE.MeshStandardMaterial({
+      color: "#fff4cf",
+      emissive: "#ffca64",
+      emissiveIntensity: 1.6,
+      metalness: 0.3,
+      roughness: 0.2,
+      transparent: true,
+      opacity: 0.92
+    });
+    const sparkCore = new THREE.Mesh(new THREE.OctahedronGeometry(0.03, 1), sparkCoreMat);
+    sparkCore.visible = false;
+    const sparkGroup = new THREE.Group();
+    sparkGroup.add(sparkHalo, sparkCore);
 
-    const rings = createOrbitalRings("#f7f7ee", 0.15, 1.0);
-    skateGroup.visible = false;
-    g.add(bg.mesh, leftFig.mesh, rightFig.mesh, skateGroup, rings);
+    const rings = createOrbitalRings("#f7f7ee", 0.16, 1.0);
+    g.add(bg.mesh, leftFig.mesh, rightFig.mesh, sparkGroup, rings);
     g.visible = false;
     scene.add(g);
 
@@ -1140,7 +1153,6 @@ export function startStage(root) {
       group: g,
       theme: "dark",
       update(p, time, mouse, intro) {
-        // Authentic Hero camera path: intro dolly in -> gentle pull-back at p~0.35 -> push THROUGH center gap!
         const pullBack = Math.sin(clamp(p / 0.65, 0, 1) * Math.PI) * 0.95;
         const flyThrough = smooth(0.58, 1.0, p);
         const camZ = 6.55 + pullBack - flyThrough * 2.55 + (1 - intro) * 1.5;
@@ -1149,60 +1161,47 @@ export function startStage(root) {
         camera.lookAt(0, p * 0.04, -2.2);
         camera.updateProjectionMatrix();
 
-        // Layer 0: Far landscape dims to deep velvety charcoal etching so corner silverpoint hands pop (sidekick-dissolve-ref.jpg)!
+        // Layer 0: San Francisco Bay twilight sky dims into deep charcoal etching so silverpoint hands pop!
         const bgDim = smooth(0.54, 0.95, p);
         bg.mat.uniforms.uTime.value = time;
         bg.mat.uniforms.uVisibility.value = 1.0;
         bg.mat.uniforms.uSketch.value = bgDim * 0.55;
         bg.mat.uniforms.uTint.value.setScalar(mix(1.0, 0.28, bgDim));
 
-        // Layer 1: Left pointing hand rises into upper-left corner as separate crisp white silverpoint sketch layer!
-        const partOut = Math.sin(clamp(p / 0.58, 0, 1) * Math.PI) * 0.42;
+        // Layer 1: Left human reaching hand rises into upper-left corner as crisp white silverpoint sketch!
+        const partOut = Math.sin(clamp(p / 0.58, 0, 1) * Math.PI) * 0.45;
         const leftExit = smooth(0.55, 0.96, p);
         leftFig.mesh.position.set(
-          -2.42 - partOut - leftExit * 0.95 + (mouse.x - 0.5) * 0.18,
-          0.30 + Math.sin(time * 0.9) * 0.04 + partOut * 0.18 + leftExit * 0.98,
-          -1.2 + leftExit * 0.65
+          -2.55 - partOut - leftExit * 0.95 + (mouse.x - 0.5) * 0.18,
+          0.18 + Math.sin(time * 0.9) * 0.05 + partOut * 0.18 + leftExit * 1.05,
+          -1.15 + leftExit * 0.65
         );
         leftFig.mesh.rotation.z = -0.04 + partOut * 0.07 + leftExit * 0.05;
         leftFig.mat.uniforms.uTime.value = time;
         leftFig.mat.uniforms.uSketch.value = smooth(0.56, 0.86, p);
         leftFig.mat.uniforms.uVisibility.value = 1.0;
 
-        // Layer 2: Right pointing hand rises into upper-right corner as separate crisp white silverpoint sketch layer!
+        // Layer 2: Right sapphire-glass & gold AI hand rises into upper-right corner as silverpoint sketch!
         const rightExit = smooth(0.58, 0.96, p);
         rightFig.mesh.position.set(
-          2.44 + partOut * 1.1 + rightExit * 0.82 + (mouse.x - 0.5) * 0.24,
-          -0.18 + Math.cos(time * 0.85) * 0.04 - partOut * 0.10 + rightExit * 1.48,
-          -0.92 + rightExit * 0.60
+          2.55 + partOut * 1.08 + rightExit * 0.85 + (mouse.x - 0.5) * 0.24,
+          0.10 + Math.cos(time * 0.85) * 0.05 - partOut * 0.08 + rightExit * 1.15,
+          -0.95 + rightExit * 0.60
         );
         rightFig.mesh.rotation.z = 0.04 - partOut * 0.06 - rightExit * 0.05;
         rightFig.mat.uniforms.uTime.value = time;
         rightFig.mat.uniforms.uSketch.value = smooth(0.58, 0.88, p);
         rightFig.mat.uniforms.uVisibility.value = 1.0;
 
-        // Layer 3: 3D Skateboard executes clean kickflip tilt and EXITS FIRST downward off bottom!
-        const flipPhase = smooth(0.08, 0.55, p);
-        const skateExit = smooth(0.56, 0.82, p);
-        const riseArc = Math.sin(clamp(p / 0.58, 0, 1) * Math.PI);
-        skateGroup.position.set(
-          mix(-1.48, -0.72, flipPhase) - skateExit * 0.55 + (mouse.x - 0.5) * 0.34,
-          -1.56 + riseArc * 0.58 - skateExit * 2.05,
-          0.35 + riseArc * 0.25 + skateExit * 0.65
-        );
-        // Controlled stylish 3D kickflip (tilt + spin showing clean grip-tape edge, never flat giant black box!)
-        skateGroup.rotation.set(
-          mix(0.20, Math.PI - 0.42, flipPhase),
-          mix(0.18, -0.35, flipPhase),
-          mix(0.24, -0.18, flipPhase) - Math.sin(flipPhase * Math.PI) * 0.65 - skateExit * 0.45
-        );
-        const skVis = 1.0 - smooth(0.62, 0.84, p);
-        const skSketch = smooth(0.54, 0.78, p);
-        for (const s of [skateBottom, skateTop]) {
-          s.mat.uniforms.uTime.value = time;
-          s.mat.uniforms.uVisibility.value = skVis;
-          s.mat.uniforms.uSketch.value = skSketch;
-        }
+        // Layer 3: Golden interactive spark pulsing between the human & AI hands, expanding & dissolving on dive-in
+        const sparkOut = smooth(0.45, 0.78, p);
+        const pulse = 1.0 + Math.sin(time * 2.6) * 0.14;
+        sparkGroup.position.set((mouse.x - 0.5) * 0.28, 0.22 + (mouse.y - 0.5) * 0.16, -0.35 + sparkOut * 1.1);
+        sparkCore.rotation.set(time * 0.9, time * 1.3, 0);
+        sparkCore.scale.setScalar(pulse * (1.0 - sparkOut * 0.7));
+        sparkHalo.scale.setScalar((1.0 + sparkOut * 1.8) * pulse);
+        sparkHaloMat.opacity = (0.72 + Math.sin(time * 2.6) * 0.14) * (1.0 - sparkOut);
+        sparkCoreMat.opacity = 1.0 - sparkOut;
 
         rings.rotation.z = p * 0.5 + time * 0.02;
         rings.rotation.y = (mouse.x - 0.5) * 0.18;
@@ -1212,18 +1211,15 @@ export function startStage(root) {
   }
 
   // =========================================================================
-  // 1. SIDEKICK (4 LAYERS + TORN CREAM PARCHMENT OVERLAY `hI`!)
-  // Starry cosmos stays behind while laptop drops first -> armillary dissolves -> masked portrait
-  // dissolves via world-space uVisibility as torn cream parchment (#dcdcd0) rises from bottom!
+  // 1. THESIS — INTERACTIVE INTELLIGENCE (Bespoke Indigo Scholar + Astrolabe + Torn Cream Parchment!)
   // =========================================================================
   {
     const g = new THREE.Group();
     const bg = createCurvedBackdrop(loadTex("assets/layers/sidekick-bg.jpg"), mudNormalTex, { width: 18.2, height: 10.24, z: -5.6 });
-    const person = createCutoutPlane(loadTex("assets/layers/sidekick-person.png"), mudNormalTex, 5.85, 4.38);
-    const armillary = createCutoutPlane(loadTex("assets/layers/sidekick-armillary.png"), mudNormalTex, 2.45, 3.2);
-    const laptop = createCutoutPlane(loadTex("assets/layers/sidekick-laptop.png"), mudNormalTex, 3.6, 3.1);
-    const rings = createOrbitalRings("#ffe28c", 0.2, 1.15);
-    g.add(bg.mesh, person.mesh, armillary.mesh, laptop.mesh, rings);
+    const person = createCutoutPlane(loadTex("assets/thinkdo/thinkdo-thesis-subject.png"), mudNormalTex, 5.95, 4.46);
+    const armillary = createCutoutPlane(loadTex("assets/layers/sidekick-armillary.png"), mudNormalTex, 2.35, 3.05);
+    const rings = createOrbitalRings("#ffe28c", 0.22, 1.15);
+    g.add(bg.mesh, person.mesh, armillary.mesh, rings);
     g.visible = false;
     scene.add(g);
 
@@ -1232,29 +1228,26 @@ export function startStage(root) {
       theme: "dark",
       subjects: [person],
       update(p, time, mouse) {
-        // Gentle pull-back revealing portrait -> armillary & laptop
         const camZ = mix(5.4, 6.45, smooth(0.0, 0.28, p));
         camera.fov = mix(31, 35, smooth(0.0, 0.25, p));
         camera.position.set(mix(-0.18, 0.18, p) + Math.sin((mouse.x - 0.5) * 0.1) * 0.45, mix(0.18, -0.06, p) + (mouse.y - 0.5) * 0.2, camZ);
         camera.lookAt(0.12, -0.05, -2.0);
         camera.updateProjectionMatrix();
 
-        // Layer 0: Starry cosmos stays at full visibility behind the torn parchment paper!
         bg.mat.uniforms.uTime.value = time;
         bg.mat.uniforms.uVisibility.value = 1.0;
 
-        // Layer 1: Masked Renaissance portrait is already framed at p=0 (visible inside Hero portal!), dissolves via uVisibility as parchment rises!
+        // Bespoke Indigo Scholar holding glowing astrolabe dissolves along exact curl/collar/astrolabe SDF!
         const pOut = smooth(0.16, 0.34, p);
         person.mesh.position.set(
-          1.55 + pOut * 1.15 + (mouse.x - 0.5) * 0.18,
-          -0.08 - pOut * 0.48,
-          -1.5 + pOut * 0.5
+          1.45 + pOut * 1.15 + (mouse.x - 0.5) * 0.18,
+          -0.06 - pOut * 0.48,
+          -1.45 + pOut * 0.5
         );
         person.mat.uniforms.uTime.value = time;
         person.mat.uniforms.uVisibility.value = 1.0 - pOut;
         person.mat.uniforms.uSketch.value = smooth(0.18, 0.34, p) * 0.6;
 
-        // Layer 2: Brass armillary sphere rises bottom-left, exits & dissolves BEFORE portrait!
         const aIn = easeOutCubic(smooth(0.0, 0.08, p));
         const aOut = smooth(0.13, 0.25, p);
         armillary.mesh.position.set(
@@ -1266,18 +1259,6 @@ export function startStage(root) {
         armillary.mat.uniforms.uTime.value = time;
         armillary.mat.uniforms.uVisibility.value = (0.65 + 0.35 * aIn) * (1.0 - aOut);
 
-        // Layer 3: Silver laptop rises closest foreground, drops downward FIRST!
-        const lIn = easeOutCubic(smooth(0.0, 0.07, p));
-        const lOut = smooth(0.11, 0.22, p);
-        laptop.mesh.position.set(
-          -0.42 + (mouse.x - 0.5) * 0.4,
-          mix(-1.85, -0.86, lIn) - lOut * 1.9,
-          0.35 + lOut * 0.7
-        );
-        laptop.mesh.rotation.x = mix(0.14, 0.0, lIn);
-        laptop.mat.uniforms.uTime.value = time;
-        laptop.mat.uniforms.uVisibility.value = (0.65 + 0.35 * lIn) * (1.0 - lOut);
-
         rings.rotation.z = -p * 0.9 + time * 0.03;
         return { overlayPos: -1.0, darken: 0.0 };
       }
@@ -1285,21 +1266,51 @@ export function startStage(root) {
   }
 
   // =========================================================================
-  // 2. AGENTIC (4 INDEPENDENT LAYERS matching 03-agentic-entry & 04-agentic-mid!)
-  // Dark arched study room + cat BG | Renaissance woman left | Open 3D product book | Floating product cards rising!
+  // 2. COLA — INTERACTION FOUNDATION MODEL (IN TRAINING)
+  // Bespoke Obsidian & Molten-Amber Cola Core + Real 3D Rotating Brass Gyroscope Rings +
+  // Orbiting Neural Light Nodes + 4 Floating Scientific Diagram Cards!
   // =========================================================================
   {
     const g = new THREE.Group();
     const bg = createCurvedBackdrop(loadTex("assets/layers/agentic-bg.jpg"), mudNormalTex, { width: 18.2, height: 10.24, z: -5.6 });
-    const woman = createCutoutPlane(loadTex("assets/layers/agentic-woman.png"), mudNormalTex, 3.7, 4.9);
-    const book = createCutoutPlane(loadTex("assets/layers/agentic-book.png"), mudNormalTex, 3.4, 2.55);
+    const colaCore = createCutoutPlane(loadTex("assets/thinkdo/thinkdo-cola-core.png"), mudNormalTex, 4.1, 4.1);
 
-    // 4 independent 3D floating product cards rising out of the open book!
+    // Real 3D brass gyroscope rings + neural spark nodes orbiting the Cola foundation model core!
+    const gyroGroup = new THREE.Group();
+    const brassMat = new THREE.MeshStandardMaterial({
+      color: "#d9b061",
+      metalness: 0.85,
+      roughness: 0.28,
+      emissive: "#694810",
+      emissiveIntensity: 0.35,
+      transparent: true,
+      opacity: 0.92
+    });
+    const gyroRings = [
+      new THREE.Mesh(new THREE.TorusGeometry(2.05, 0.022, 16, 96), brassMat),
+      new THREE.Mesh(new THREE.TorusGeometry(2.42, 0.016, 16, 96), brassMat),
+      new THREE.Mesh(new THREE.TorusGeometry(2.78, 0.012, 16, 96), brassMat)
+    ];
+    gyroRings[0].rotation.set(0.55, 0.25, 0);
+    gyroRings[1].rotation.set(-0.72, 0.6, 0.3);
+    gyroRings[2].rotation.set(0.28, -0.85, 0.5);
+    gyroGroup.add(...gyroRings);
+
+    const nodeMat = new THREE.MeshBasicMaterial({ color: "#ffe596", transparent: true, opacity: 0.9 });
+    const nodeGeo = new THREE.SphereGeometry(0.022, 12, 12);
+    const orbitNodes = [];
+    for (let i = 0; i < 12; i++) {
+      const m = new THREE.Mesh(nodeGeo, nodeMat);
+      gyroGroup.add(m);
+      orbitNodes.push({ mesh: m, idx: i });
+    }
+
+    // 4 floating ThinkDo / Cola scientific diagram cards
     const cardSpecs = [
-      { color: "#681d4a", shape: "shirt", x: -0.15, y0: -0.6, y1: 2.8, z: 0.25, rx: -0.1, ry: 0.22, rz: -0.08, s: 0.85 },
-      { color: "#4e6d5a", shape: "shoe",  x: 1.55,  y0: -0.9, y1: 2.3, z: 0.45, rx: 0.08, ry: -0.25, rz: 0.12, s: 0.62 },
-      { color: "#8c4a2f", shape: "vase",  x: 0.82,  y0: -1.1, y1: 1.9, z: 0.35, rx: -0.06, ry: 0.18, rz: -0.04, s: 0.56 },
-      { color: "#2d3b55", shape: "bag",   x: 0.25,  y0: -0.4, y1: 3.3, z: 0.12, rx: 0.12, ry: -0.15, rz: 0.07, s: 0.72 }
+      { color: "#681d4a", shape: "shirt", x: -1.75, y0: -0.9, y1: 2.6, z: 0.28, rx: -0.08, ry: 0.24, rz: -0.06, s: 0.88 },
+      { color: "#3d6b58", shape: "shoe",  x: 1.95,  y0: -1.1, y1: 2.3, z: 0.42, rx: 0.06,  ry: -0.22, rz: 0.10, s: 0.72 },
+      { color: "#8c4a2f", shape: "vase",  x: 1.15,  y0: -1.3, y1: 1.9, z: 0.30, rx: -0.05, ry: 0.18, rz: -0.04, s: 0.66 },
+      { color: "#2d3b55", shape: "bag",   x: -0.85, y0: -0.7, y1: 3.1, z: 0.14, rx: 0.10,  ry: -0.15, rz: 0.07, s: 0.76 }
     ];
     const cards = cardSpecs.map(cs => {
       const card = createCutoutPlane(makeProductCardTexture(cs.color, cs.shape), mudNormalTex, 0.9 * cs.s, 1.2 * cs.s, { doubleSided: true });
@@ -1308,14 +1319,14 @@ export function startStage(root) {
     });
 
     const rings = createOrbitalRings("#ffe28c", 0.14, 0.95);
-    g.add(bg.mesh, woman.mesh, book.mesh, rings);
+    g.add(bg.mesh, colaCore.mesh, gyroGroup, rings);
     g.visible = false;
     scene.add(g);
 
     chapters.set("cola", {
       group: g,
       theme: "dark",
-      subjects: [woman, book],
+      subjects: [colaCore],
       update(p, time, mouse) {
         camera.fov = mix(27, 34, smooth(0.0, 0.55, p));
         camera.position.set(mix(0.1, -0.05, p) + (mouse.x - 0.5) * 0.42, mix(0.28, -0.08, p) + (mouse.y - 0.5) * 0.2, mix(5.3, 6.65, p));
@@ -1326,29 +1337,35 @@ export function startStage(root) {
         bg.mat.uniforms.uVisibility.value = 1.0;
         bg.mat.uniforms.uSketch.value = smooth(0.74, 0.98, p) * 0.48;
 
-        // Layer 1: Woman portrait frames left margin crisp on entry, exits outward-left via uVisibility BEFORE room!
-        const wOut = smooth(0.50, 0.80, p);
-        woman.mesh.position.set(
-          -2.25 - wOut * 1.95 + (mouse.x - 0.5) * 0.22,
-          -0.52 - wOut * 0.45,
-          -1.15 + wOut * 0.8
-        );
-        woman.mat.uniforms.uTime.value = time;
-        woman.mat.uniforms.uVisibility.value = 1.0 - wOut;
-        woman.mat.uniforms.uSketch.value = smooth(0.48, 0.78, p) * 0.85;
+        // Cola Core centered-right, pulsing gently and dissolving along its brass armillary silhouette on exit!
+        const cOut = smooth(0.50, 0.80, p);
+        const cx = 1.15 + (mouse.x - 0.5) * 0.24;
+        const cy = 0.04 + Math.sin(time * 1.1) * 0.08 - cOut * 0.9;
+        const cz = -0.65 + cOut * 0.65;
+        colaCore.mesh.position.set(cx, cy, cz);
+        colaCore.mesh.rotation.z = Math.sin(time * 0.45) * 0.06 - p * 0.25;
+        colaCore.mat.uniforms.uTime.value = time;
+        colaCore.mat.uniforms.uVisibility.value = 1.0 - cOut;
+        colaCore.mat.uniforms.uSketch.value = smooth(0.48, 0.78, p) * 0.7;
 
-        // Layer 2: Open 3D catalog book sits center-right immediately on entry, tilts & dissolves downward earlier!
-        const bOut = smooth(0.44, 0.70, p);
-        book.mesh.position.set(
-          0.62 + (mouse.x - 0.5) * 0.34,
-          -0.82 - bOut * 1.85,
-          -0.32 + bOut * 0.65
-        );
-        book.mesh.rotation.z = -0.03 + Math.sin(time * 0.9) * 0.02 - bOut * 0.22;
-        book.mat.uniforms.uTime.value = time;
-        book.mat.uniforms.uVisibility.value = 1.0 - bOut;
+        // Real 3D rotating brass gyroscope rings & orbiting neural spark nodes synced to scroll!
+        gyroGroup.position.set(cx, cy, cz + 0.15);
+        gyroGroup.visible = cOut < 0.98;
+        gyroRings[0].rotation.x = 0.55 + time * 0.35 + p * 2.4;
+        gyroRings[0].rotation.y = 0.25 + time * 0.22;
+        gyroRings[1].rotation.y = 0.60 - time * 0.42 - p * 3.1;
+        gyroRings[1].rotation.z = 0.30 + time * 0.18;
+        gyroRings[2].rotation.x = 0.28 - time * 0.28 + p * 1.8;
+        gyroRings[2].rotation.z = 0.50 + time * 0.32;
+        brassMat.opacity = 0.92 * (1.0 - cOut);
+        nodeMat.opacity = 0.90 * (1.0 - cOut);
+        for (const n of orbitNodes) {
+          const ang = (n.idx / 12) * Math.PI * 2 + time * 0.65 + p * 3.0;
+          const rad = 2.05 + (n.idx % 3) * 0.36;
+          const elev = Math.sin(ang * 2.0 + n.idx) * 0.95;
+          n.mesh.position.set(Math.cos(ang) * rad, elev, Math.sin(ang) * rad * 0.75);
+        }
 
-        // Layer 3: Floating product cards spring continuously UPWARD out of the open book across the archway!
         const cFlow = smooth(0.0, 0.68, p);
         for (let i = 0; i < cards.length; i++) {
           const { mesh, mat, spec } = cards[i];
@@ -1364,7 +1381,6 @@ export function startStage(root) {
         }
 
         rings.rotation.z = p * 0.4 + time * 0.02;
-        // Authentic Agentic darken (`effects.darken.intensity`: rises behind cards then lifts before transition)
         const darken = smooth(0.42, 0.62, p) * (1.0 - smooth(0.78, 0.94, p)) * 0.60;
         return { overlayPos: -1.0, darken };
       }
@@ -1381,7 +1397,7 @@ export function startStage(root) {
     const bg = createCurvedBackdrop(loadTex("assets/layers/online-bg.jpg"), mudNormalTex, { width: 18.2, height: 10.24, z: -5.6 });
     const codeBg = createCurvedBackdrop(makeCodeBackdropTexture(), mudNormalTex, { width: 18.0, height: 10.12, z: -5.3 });
     codeBg.mat.transparent = true;
-    const painter = createCutoutPlane(loadTex("assets/layers/online-painter.png"), mudNormalTex, 9.6, 5.4);
+    const painter = createCutoutPlane(loadTex("assets/thinkdo/thinkdo-context-subject.png"), mudNormalTex, 9.2, 5.18);
     const curtain = createCutoutPlane(loadTex("assets/layers/online-curtain.png"), mudNormalTex, 11.4, 6.4);
     const rings = createOrbitalRings("#f7f7ee", 0.14, 1.0);
     g.add(bg.mesh, codeBg.mesh, painter.mesh, curtain.mesh, rings);
@@ -1723,6 +1739,32 @@ export function startStage(root) {
     const globeGroup = new THREE.Group();
     globeGroup.add(globeMesh, globeHalo);
 
+    // Real 3D interactive MaaS Memory Service constellation: 8 golden icosahedral modules + live governance filaments!
+    const maasGroup = new THREE.Group();
+    const maasNodeGeo = new THREE.OctahedronGeometry(0.048, 0);
+    const maasNodeMat = new THREE.MeshStandardMaterial({
+      color: "#ffe49e",
+      emissive: "#d99b30",
+      emissiveIntensity: 0.9,
+      metalness: 0.78,
+      roughness: 0.25,
+      transparent: true,
+      opacity: 0.95
+    });
+    const maasNodes = [];
+    for (let i = 0; i < 8; i++) {
+      const m = new THREE.Mesh(maasNodeGeo, maasNodeMat);
+      maasGroup.add(m);
+      maasNodes.push(m);
+    }
+    const maasLinePos = new Float32Array(8 * 2 * 3 + 8 * 2 * 3);
+    const maasLineGeo = new THREE.BufferGeometry();
+    maasLineGeo.setAttribute("position", new THREE.BufferAttribute(maasLinePos, 3));
+    const maasLineMat = new THREE.LineBasicMaterial({ color: "#ffe28c", transparent: true, opacity: 0.48 });
+    const maasLines = new THREE.LineSegments(maasLineGeo, maasLineMat);
+    maasGroup.add(maasLines);
+    globeGroup.add(maasGroup);
+
     const rings = createOrbitalRings("#ffe28c", 0.2, 1.05);
     g.add(bg.mesh, council.mesh, globeGroup, rings);
     g.visible = false;
@@ -1741,7 +1783,7 @@ export function startStage(root) {
         bg.mat.uniforms.uTime.value = time;
         bg.mat.uniforms.uVisibility.value = 1.0;
 
-        // Layer 1: Council of 5 Renaissance merchants recedes & drops downward independently
+        // Layer 1: Council recedes & drops downward independently
         const cOut = smooth(0.44, 0.76, p);
         council.mesh.position.set(
           (mouse.x - 0.5) * 0.22,
@@ -1752,7 +1794,7 @@ export function startStage(root) {
         council.mat.uniforms.uVisibility.value = 1.0 - smooth(0.52, 0.80, p);
         council.mat.uniforms.uSketch.value = smooth(0.48, 0.76, p) * 0.75;
 
-        // Layer 2: Real 3D rotating Antique Globe ALREADY centered at p=0 (zero pop!), lifts & dissolves LATER than council!
+        // Layer 2: Real 3D rotating Antique Globe + orbiting MaaS memory service constellation!
         const gOut = smooth(0.62, 0.88, p);
         globeGroup.position.set(
           (mouse.x - 0.5) * 0.36,
@@ -1764,6 +1806,33 @@ export function startStage(root) {
         globeMat.uniforms.uTime.value = time;
         globeMat.uniforms.uVisibility.value = 1.0 - gOut;
         haloMat.opacity = 0.72 * (1.0 - gOut);
+
+        const maasSpread = 1.62 + smooth(0.08, 0.55, p) * 0.72;
+        maasNodeMat.opacity = 0.95 * (1.0 - gOut);
+        maasLineMat.opacity = 0.48 * (1.0 - gOut);
+        maasGroup.visible = gOut < 0.98;
+        const posAttr = maasLineGeo.attributes.position.array;
+        let ptr = 0;
+        for (let i = 0; i < 8; i++) {
+          const a = (i / 8) * Math.PI * 2 + time * 0.45 + p * 2.2;
+          const elev = Math.sin(a * 1.5 + i) * 0.78;
+          const nx = Math.cos(a) * maasSpread;
+          const ny = elev;
+          const nz = Math.sin(a) * maasSpread * 0.68;
+          maasNodes[i].position.set(nx, ny, nz);
+          maasNodes[i].rotation.set(time + i, time * 0.8, 0);
+          // Filament to core
+          posAttr[ptr++] = 0; posAttr[ptr++] = 0; posAttr[ptr++] = 0;
+          posAttr[ptr++] = nx; posAttr[ptr++] = ny; posAttr[ptr++] = nz;
+        }
+        // Peer-to-peer memory mediation ring edges
+        for (let i = 0; i < 8; i++) {
+          const a = maasNodes[i].position;
+          const b = maasNodes[(i + 1) % 8].position;
+          posAttr[ptr++] = a.x; posAttr[ptr++] = a.y; posAttr[ptr++] = a.z;
+          posAttr[ptr++] = b.x; posAttr[ptr++] = b.y; posAttr[ptr++] = b.z;
+        }
+        maasLineGeo.attributes.position.needsUpdate = true;
 
         rings.rotation.z = p * 0.55 + time * 0.025;
         return { overlayPos: -1.0, darken: 0.0 };
@@ -1982,7 +2051,7 @@ export function startStage(root) {
   {
     const g = new THREE.Group();
     const bg = createCurvedBackdrop(loadTex("assets/layers/shipping-bg.jpg"), mudNormalTex, { width: 18.2, height: 10.24, z: -5.6 });
-    const cheetah = createCutoutPlane(loadTex("assets/layers/shipping-cheetah.png"), mudNormalTex, 8.8, 4.95);
+    const cheetah = createCutoutPlane(loadTex("assets/thinkdo/thinkdo-bench-subject.png"), mudNormalTex, 8.6, 4.84);
     const goldKey = createCutoutPlane(loadTex("assets/layers/shipping-key.png"), mudNormalTex, 1.55, 2.05, { additive: true });
     const rings = createOrbitalRings("#ffe28c", 0.16, 1.0);
     g.add(bg.mesh, cheetah.mesh, goldKey.mesh, rings);
@@ -2041,7 +2110,7 @@ export function startStage(root) {
   {
     const g = new THREE.Group();
     const bg = createCurvedBackdrop(parchment, mudNormalTex, { width: 18.2, height: 10.24, z: -5.6, isLight: true });
-    const portrait = createCutoutPlane(loadTex("assets/layers/developer-portrait.png"), mudNormalTex, 7.6, 5.7, { isLight: true });
+    const portrait = createCutoutPlane(loadTex("assets/thinkdo/thinkdo-pub-portrait.png"), mudNormalTex, 7.2, 5.4, { isLight: true });
     const sketches = createCutoutPlane(daVinciSketchTex, mudNormalTex, 3.6, 3.6, { isLight: true });
     const rings = createOrbitalRings("#292919", 0.13, 1.05);
     g.add(bg.mesh, portrait.mesh, sketches.mesh, rings);
