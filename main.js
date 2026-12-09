@@ -1,5 +1,5 @@
-import Lenis from "./scripts/lenis.js?v=thinkdo7";
-import { startStage } from "./src/stage/stage.js?v=thinkdo7";
+import Lenis from "./scripts/lenis.js?v=thinkdo8";
+import { startStage } from "./src/stage/stage.js?v=thinkdo8";
 
 // lenis.js damp — smooth the construction intro with the same exponential blend.
 function lerp(x, y, t) {
