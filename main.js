@@ -227,6 +227,7 @@ function markChapter() {
   for (const section of chapters) {
     if (section.offsetTop <= y) current = section;
   }
+  if (current) document.documentElement.dataset.chapter = current.id;
   links.forEach(link => {
     const on = link.getAttribute("href") === "#" + current.id;
     link.closest("li")?.classList.toggle("is-active", on);
