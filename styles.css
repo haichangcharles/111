@@ -713,69 +713,105 @@ html[data-theme="light"] .rail-mark {
   color: var(--ink-dark);
   text-shadow: none;
 }
-html[data-mode="modern-ren"] .rail,
-html[data-mode="daylight-oil"] .rail {
-  background: rgba(252, 249, 242, 0.42);
-  backdrop-filter: blur(20px) saturate(1.25);
-  -webkit-backdrop-filter: blur(20px) saturate(1.25);
-  padding: 12px 14px;
-  border-radius: 12px;
-  border: 1px solid rgba(255, 255, 255, 0.50);
-  box-shadow:
-    0 10px 28px rgba(15, 23, 42, 0.07),
-    inset 0 1px 0 rgba(255, 255, 255, 0.60);
-}
-/* Warm ivory ink & smoked-obsidian rail over Modern Ren's shadowed stone colonnade in Team (ZERO glow!) */
-html[data-mode="modern-ren"] #team .wave,
-html[data-mode="modern-ren"] #team .script,
-html[data-mode="modern-ren"][data-chapter="team"] .rail-mark {
-  color: #f8f4ea;
-  text-shadow: none;
-}
-html[data-mode="modern-ren"][data-chapter="team"] .site-header {
-  background: linear-gradient(rgba(16, 13, 10, 0.36), transparent);
-  color: #f8f4ea;
-}
-html[data-mode="modern-ren"][data-chapter="team"] .brand img {
-  filter: invert(1);
-}
-html[data-mode="modern-ren"][data-chapter="team"] .mode-switch {
-  background: rgba(22, 19, 15, 0.48);
-  border-color: rgba(250, 245, 235, 0.20);
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12);
-}
-html[data-mode="modern-ren"][data-chapter="team"] .mode-switch button {
-  color: rgba(245, 240, 228, 0.78);
-}
-html[data-mode="modern-ren"][data-chapter="team"] .mode-switch button:hover {
-  color: #faf6ec;
-}
-html[data-mode="modern-ren"][data-chapter="team"] .mode-switch button.is-active,
-html[data-mode="modern-ren"][data-chapter="team"] .mode-switch button[aria-pressed="true"] {
-  background: #f5f0e4;
-  color: #181c26;
-}
-html[data-mode="modern-ren"][data-chapter="team"] .rail {
-  background: rgba(22, 19, 15, 0.46);
-  border-color: rgba(250, 245, 235, 0.18);
-  box-shadow:
-    0 12px 32px rgba(0, 0, 0, 0.18),
-    inset 0 1px 0 rgba(255, 255, 255, 0.12);
-  color: #f5f0e4;
-}
-html[data-mode="modern-ren"][data-chapter="team"] .rail-nav li a {
-  color: rgba(245, 240, 228, 0.72);
-}
-html[data-mode="modern-ren"][data-chapter="team"] .rail-nav li.is-active a {
-  color: #faf6ec;
-}
 html[data-rail-theme="light"] .rail {
   color: var(--ink-dark);
   text-shadow: none;
 }
 html[data-rail-theme="light"] .rail-nav li a { color: var(--muted-dark); }
 html[data-rail-theme="light"] .rail-nav li.is-active a { color: var(--ink-dark); }
-html[data-theme="light"] .davinci-lines { stroke: var(--hair-dark); }
+
+/* Unified warm ivory white typography & smoked-obsidian glass across all painted scenes in Modern Ren & Daylight Oil */
+html[data-mode="modern-ren"] .wave,
+html[data-mode="modern-ren"] .script,
+html[data-mode="modern-ren"] #publications .wave,
+html[data-mode="modern-ren"] #publications .script,
+html[data-mode="modern-ren"] #cola .feature-board .board-kicker,
+html[data-mode="modern-ren"] .rail-mark,
+html[data-mode="daylight-oil"] .wave,
+html[data-mode="daylight-oil"] .script,
+html[data-mode="daylight-oil"] #publications .wave,
+html[data-mode="daylight-oil"] #publications .script,
+html[data-mode="daylight-oil"] #cola .feature-board .board-kicker,
+html[data-mode="daylight-oil"] .rail-mark {
+  color: #f8f4ea;
+  text-shadow: none;
+}
+html[data-mode="modern-ren"] #cola .feature-board .board-kicker,
+html[data-mode="daylight-oil"] #cola .feature-board .board-kicker {
+  border-top-color: rgba(248, 244, 234, 0.24);
+}
+html[data-mode="modern-ren"] .site-header,
+html[data-mode="daylight-oil"] .site-header {
+  background: linear-gradient(rgba(16, 13, 10, 0.36), transparent);
+  color: #f8f4ea;
+}
+html[data-mode="modern-ren"] .brand img,
+html[data-mode="daylight-oil"] .brand img {
+  filter: invert(1);
+}
+html[data-mode="modern-ren"] .mode-switch,
+html[data-mode="daylight-oil"] .mode-switch {
+  background: rgba(22, 19, 15, 0.46);
+  border-color: rgba(250, 245, 235, 0.20);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.14);
+}
+html[data-mode="modern-ren"] .mode-switch button,
+html[data-mode="daylight-oil"] .mode-switch button {
+  color: rgba(245, 240, 228, 0.84);
+}
+html[data-mode="modern-ren"] .mode-switch button:hover,
+html[data-mode="daylight-oil"] .mode-switch button:hover {
+  color: #ffffff;
+}
+html[data-mode="modern-ren"] .mode-switch button.is-active,
+html[data-mode="modern-ren"] .mode-switch button[aria-pressed="true"],
+html[data-mode="daylight-oil"] .mode-switch button.is-active,
+html[data-mode="daylight-oil"] .mode-switch button[aria-pressed="true"] {
+  background: #f5f0e4;
+  color: #181c26;
+}
+html[data-mode="modern-ren"] .rail,
+html[data-mode="modern-ren"][data-rail-theme] .rail,
+html[data-mode="daylight-oil"] .rail,
+html[data-mode="daylight-oil"][data-rail-theme] .rail {
+  background: rgba(18, 15, 12, 0.52);
+  backdrop-filter: blur(20px) saturate(1.25);
+  -webkit-backdrop-filter: blur(20px) saturate(1.25);
+  padding: 12px 14px;
+  border-radius: 12px;
+  border: 1px solid rgba(250, 245, 235, 0.20);
+  box-shadow:
+    0 12px 32px rgba(0, 0, 0, 0.20),
+    inset 0 1px 0 rgba(255, 255, 255, 0.14);
+  color: #f8f4ea;
+  text-shadow: none;
+}
+html[data-mode="modern-ren"] .rail-nav li a,
+html[data-mode="modern-ren"][data-rail-theme] .rail-nav li a,
+html[data-mode="daylight-oil"] .rail-nav li a,
+html[data-mode="daylight-oil"][data-rail-theme] .rail-nav li a {
+  color: rgba(248, 244, 234, 0.86);
+}
+html[data-mode="modern-ren"] .rail-nav li.is-active a,
+html[data-mode="modern-ren"][data-rail-theme] .rail-nav li.is-active a,
+html[data-mode="daylight-oil"] .rail-nav li.is-active a,
+html[data-mode="daylight-oil"][data-rail-theme] .rail-nav li.is-active a {
+  color: #ffffff;
+}
+html[data-mode="modern-ren"] .rail-nav li span,
+html[data-mode="modern-ren"] .rail .legal,
+html[data-mode="modern-ren"] .rail .legal a,
+html[data-mode="daylight-oil"] .rail-nav li span,
+html[data-mode="daylight-oil"] .rail .legal,
+html[data-mode="daylight-oil"] .rail .legal a {
+  color: rgba(248, 244, 234, 0.86);
+  opacity: 0.92;
+}
+html[data-mode="modern-ren"] .davinci-lines,
+html[data-mode="daylight-oil"] .davinci-lines {
+  stroke: rgba(248, 244, 234, 0.24);
+}
+html[data-mode="particles"] .davinci-lines { stroke: var(--hair-dark); }
 html[data-theme="light"] .feature-board {
   background: var(--surface);
   border: 1px solid var(--surface-border);
@@ -811,11 +847,6 @@ html[data-theme="light"] #search-dialog {
   border-color: var(--surface-border);
 }
 
-#publications .wave,
-#publications .script {
-  color: var(--ink-dark);
-  text-shadow: none;
-}
 #publications .feature-board {
   background: var(--surface-strong);
   box-shadow: 0 12px 40px rgba(20, 28, 42, 0.06);

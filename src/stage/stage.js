@@ -699,31 +699,36 @@ const NEUTRAL_SDF_TEX = (() => {
 })();
 
 function buildAlphaSdfTexture(image) {
-  const N = 160;
+  const INNER = 80;
+  const PAD = 100;
+  const N = 280; // Exact 3.5x spatial domain (PAD + INNER + PAD = 280 = 3.5 * 80) so 3.5x mesh covers 100% of the 16:9 screen!
   const c = document.createElement("canvas");
   c.width = N;
   c.height = N;
   const ctx = c.getContext("2d", { willReadFrequently: true });
   ctx.clearRect(0, 0, N, N);
-  ctx.drawImage(image, 0, 0, N, N);
+  ctx.drawImage(image, PAD, PAD, INNER, INNER);
   const rgba = ctx.getImageData(0, 0, N, N).data;
   const inside = new Uint8Array(N * N);
   let insideCount = 0;
-  for (let i = 0; i < N * N; i++) {
-    if (rgba[i * 4 + 3] > 42) {
-      inside[i] = 1;
-      insideCount++;
+  for (let y = PAD; y < PAD + INNER; y++) {
+    for (let x = PAD; x < PAD + INNER; x++) {
+      const i = y * N + x;
+      if (rgba[i * 4 + 3] > 42) {
+        inside[i] = 1;
+        insideCount++;
+      }
     }
   }
-  if (insideCount === 0 || insideCount === N * N) return null;
+  if (insideCount === 0) return null;
 
   const dIn = edt2d(inside, N, N, false);
   const dOut = edt2d(inside, N, N, true);
   let maxIn = 1;
   for (let i = 0; i < N * N; i++) if (dIn[i] > maxIn) maxIn = dIn[i];
 
-  const spread = N * 0.20;
-  const haloSpread = N * 0.26;
+  const spread = INNER * 0.22;
+  const haloSpread = 136.0;
   const out = new Uint8Array(N * N * 4);
   for (let y = 0; y < N; y++) {
     // Flip Y to match Three.js TextureLoader (flipY=true) UV orientation (v=0 bottom, v=1 top)
@@ -731,14 +736,17 @@ function buildAlphaSdfTexture(image) {
     for (let x = 0; x < N; x++) {
       const si = y * N + x;
       const di = (dstY * N + x) * 4;
+      const edgeDist = Math.min(x, N - 1 - x, y, N - 1 - y);
+      const edgeFade = clamp(edgeDist / 14, 0, 1);
       const signed = inside[si] ? (dIn[si] / spread) : -(dOut[si] / spread);
       const rVal = clamp(0.5 + signed * 0.5, 0, 1);
       const gVal = inside[si] ? clamp(dIn[si] / Math.max(maxIn * 0.72, 1), 0, 1) : 0;
-      const bVal = inside[si] ? 1.0 : clamp(1.0 - dOut[si] / haloSpread, 0, 1);
+      const rawB = inside[si] ? 1.0 : Math.pow(clamp(1.0 - dOut[si] / haloSpread, 0, 1), 1.05);
+      const bVal = inside[si] ? 1.0 : rawB * edgeFade;
       out[di] = Math.round(rVal * 255);
       out[di + 1] = Math.round(gVal * 255);
       out[di + 2] = Math.round(bVal * 255);
-      out[di + 3] = 255;
+      out[di + 3] = inside[si] ? 255 : 0;
     }
   }
   const tex = new THREE.DataTexture(out, N, N, THREE.RGBAFormat);
@@ -816,18 +824,24 @@ function createLayerMaterial(texture, mudNormalTex, { transparent = true, double
       float luma(vec3 c) { return dot(c, vec3(0.299, 0.587, 0.114)); }
 
       void main() {
-        vec4 tex = texture2D(uMap, vUv);
-        vec4 sdfSample = texture2D(uSdf, vUv);
-
-        // Mask render pass: output expanded silhouette field (R = soft silhouette aura, G = core depth, B = solid silhouette)
+        // Mask render pass: on a 3.5x-scaled plane, vUv spans the full 3.5x padded SDF domain (covering 100% of the 16:9 screen with ZERO mesh boundary!)
         if (uMaskMode > 0.5) {
-          float aura = uHasSdf > 0.5 ? sdfSample.b : tex.a;
-          float core = uHasSdf > 0.5 ? sdfSample.g : tex.a;
-          float solid = step(0.05, tex.a);
-          if (aura < 0.005) discard;
+          vec4 sdfMask = texture2D(uSdf, vUv);
+          vec2 innerUv = (vUv - (1.25 / 3.5)) * 3.5;
+          float inBox = step(0.0, innerUv.x) * step(innerUv.x, 1.0) * step(0.0, innerUv.y) * step(innerUv.y, 1.0);
+          float texAlpha = inBox > 0.5 ? texture2D(uMap, clamp(innerUv, 0.0, 1.0)).a : 0.0;
+          float aura = uHasSdf > 0.5 ? sdfMask.b : texAlpha;
+          float core = uHasSdf > 0.5 ? sdfMask.g : texAlpha;
+          float solid = uHasSdf > 0.5 ? step(0.5, sdfMask.a) : step(0.05, texAlpha);
+          if (aura < 0.003) discard;
           gl_FragColor = vec4(aura, core, solid, 1.0);
           return;
         }
+
+        if (uOpacity < 0.005) discard;
+        vec4 tex = texture2D(uMap, vUv);
+        vec2 sdfUv = vUv * (1.0 / 3.5) + (1.25 / 3.5);
+        vec4 sdfSample = texture2D(uSdf, sdfUv);
 
         float vis = clamp(uVisibility, 0.0, 1.0);
         float signedDist = (sdfSample.r - 0.5) * 2.0; // 0 right on silhouette, >0 inside, <0 outside
@@ -876,8 +890,8 @@ function createLayerMaterial(texture, mudNormalTex, { transparent = true, double
 
           float transition;
           if (uHasSdf > 0.5) {
-            // Contour hugs the real silhouette: erodes inward from curls/mask/jaw/collar toward core!
-            float organicContour = coreDepth * 0.78 + 0.06 + (nNorm - 0.5) * 0.24 + mudOffset * 0.50;
+            // Contour strictly hugs the real silhouette: erodes inward from outer contour (coreDepth=0) toward core (coreDepth=1)!
+            float organicContour = coreDepth * 0.88 + 0.05 + (nNorm - 0.5) * 0.065 + mudOffset * 0.11;
             transition = clamp(organicContour, 0.0, 1.0);
           } else {
             float radial = smoothstep(vis, vis - 0.12, length(vWorldPosition.xy) * 0.055);
@@ -1630,6 +1644,7 @@ export function startStage(root) {
     chapters.set("hero", {
       group: g,
       theme: "light",
+      subjects: [leftFig, rightFig],
       update(p, time, mouse, intro) {
         const pal = MODE_PALETTES[activeMode];
         const pullBack = Math.sin(clamp(p / 0.65, 0, 1) * Math.PI) * 0.95;
@@ -1656,8 +1671,8 @@ export function startStage(root) {
         );
         leftFig.mesh.rotation.z = -0.04 + partOut * 0.07 + leftExit * 0.05;
         leftFig.mat.uniforms.uTime.value = time;
-        leftFig.mat.uniforms.uSketch.value = smooth(0.58, 0.88, p) * 0.85;
-        leftFig.mat.uniforms.uVisibility.value = 1.0;
+        leftFig.mat.uniforms.uSketch.value = smooth(0.54, 0.86, p) * 0.75;
+        leftFig.mat.uniforms.uVisibility.value = 1.0 - smooth(0.48, 0.92, p);
 
         const rightExit = smooth(0.58, 0.96, p);
         rightFig.mesh.position.set(
@@ -1667,8 +1682,8 @@ export function startStage(root) {
         );
         rightFig.mesh.rotation.z = 0.04 - partOut * 0.06 - rightExit * 0.05;
         rightFig.mat.uniforms.uTime.value = time;
-        rightFig.mat.uniforms.uSketch.value = smooth(0.60, 0.90, p) * 0.85;
-        rightFig.mat.uniforms.uVisibility.value = 1.0;
+        rightFig.mat.uniforms.uSketch.value = smooth(0.56, 0.88, p) * 0.75;
+        rightFig.mat.uniforms.uVisibility.value = 1.0 - smooth(0.50, 0.94, p);
 
         const sparkOut = smooth(0.45, 0.78, p);
         const pulse = 1.0 + Math.sin(time * 2.4) * 0.12;
@@ -2194,16 +2209,36 @@ export function startStage(root) {
       maasRing.material.uniforms.uColor.value.copy(pal.ring);
     });
 
+    // Invisible silhouette cutout proxy so Context -> Memory crossfade uses the exact MaaS constellation SDF!
+    const maasSilCanvas = document.createElement("canvas");
+    maasSilCanvas.width = 256;
+    maasSilCanvas.height = 256;
+    const mCtx = maasSilCanvas.getContext("2d");
+    mCtx.fillStyle = "#ffffff";
+    mCtx.beginPath();
+    mCtx.arc(128, 128, 66, 0, Math.PI * 2);
+    mCtx.fill();
+    for (let i = 0; i < 8; i++) {
+      const a = (i / 8) * Math.PI * 2 + 0.25;
+      mCtx.beginPath();
+      mCtx.arc(128 + Math.cos(a) * 92, 128 + Math.sin(a) * 84, 18 + (i % 3) * 5, 0, Math.PI * 2);
+      mCtx.fill();
+    }
+    const maasSilTex = new THREE.CanvasTexture(maasSilCanvas);
+    maasSilTex.userData = { sdf: buildAlphaSdfTexture(maasSilCanvas), sdfListeners: [] };
+    const maasSil = createCutoutPlane(maasSilTex, mudNormalTex, 4.8, 4.8, { isLight: true });
+    maasSil.mat.uniforms.uOpacity.value = 0.0;
+
     const rings = createOrbitalRings("#6d6b61", 0.18, 1.05);
     modeOrbitalGroups.push(rings);
-    g.add(bg.mesh, globeGroup, rings);
+    g.add(bg.mesh, globeGroup, maasSil.mesh, rings);
     g.visible = false;
     scene.add(g);
 
     chapters.set("memory", {
       group: g,
       theme: "light",
-      subjects: [],
+      subjects: [maasSil],
       update(p, time, mouse) {
         camera.fov = mix(27, 34, p);
         camera.position.set(mix(0.15, -0.05, p) + (mouse.x - 0.5) * 0.42, mix(0.28, -0.18, p) + (mouse.y - 0.5) * 0.2, mix(5.3, 6.75, p));
@@ -2219,6 +2254,7 @@ export function startStage(root) {
           -0.04 + gOut * 1.45,
           0.08 + gOut * 0.85
         );
+        maasSil.mesh.position.copy(globeGroup.position);
         maasCloud.rotation.y = time * 0.24 + p * 2.8;
         maasCloud.rotation.x = 0.20 + Math.sin(time * 0.3) * 0.08;
         maasRing.rotation.y = -time * 0.18 - p * 1.9;
@@ -2299,16 +2335,35 @@ export function startStage(root) {
     modeTintedBgs.push(bg);
     const teamParticles = createParticleRingField([1.45, 2.1], 140, "#8a8370");
     modeCallbacks.push(pal => { teamParticles.material.uniforms.uColor.value.copy(pal.ring); });
+    const teamSilCanvas = document.createElement("canvas");
+    teamSilCanvas.width = 256;
+    teamSilCanvas.height = 256;
+    const tCtx = teamSilCanvas.getContext("2d");
+    tCtx.fillStyle = "#ffffff";
+    // Three Renaissance scholar silhouettes standing together on the right colonnade
+    for (const [cx, cy, rw, rh, hr] of [[86, 152, 26, 56, 16], [132, 142, 30, 64, 18], [176, 154, 26, 54, 16]]) {
+      tCtx.beginPath();
+      tCtx.arc(cx, cy - rh - hr * 0.6, hr, 0, Math.PI * 2);
+      tCtx.fill();
+      tCtx.beginPath();
+      tCtx.ellipse(cx, cy, rw, rh, 0, 0, Math.PI * 2);
+      tCtx.fill();
+    }
+    const teamSilTex = new THREE.CanvasTexture(teamSilCanvas);
+    teamSilTex.userData = { sdf: buildAlphaSdfTexture(teamSilCanvas), sdfListeners: [] };
+    const teamSil = createCutoutPlane(teamSilTex, mudNormalTex, 5.2, 4.6, { isLight: true });
+    teamSil.mat.uniforms.uOpacity.value = 0.0;
+
     const rings = createOrbitalRings("#6d6b61", 0.16, 1.0);
     modeOrbitalGroups.push(rings);
-    g.add(bg.mesh, teamParticles, rings);
+    g.add(bg.mesh, teamParticles, teamSil.mesh, rings);
     g.visible = false;
     scene.add(g);
 
     chapters.set("team", {
       group: g,
       theme: "light",
-      subjects: [],
+      subjects: [teamSil],
       update(p, time, mouse) {
         camera.fov = mix(30, 35, p);
         camera.position.set(mix(-0.25, 0.05, p) + (mouse.x - 0.5) * 0.45, mix(0.28, -0.15, p) + (mouse.y - 0.5) * 0.2, mix(5.5, 6.75, p));
@@ -2320,6 +2375,7 @@ export function startStage(root) {
 
         const cOut = smooth(0.38, 0.72, p);
         teamParticles.position.set(1.6 + (mouse.x - 0.5) * 0.28, 0.2 - cOut * 1.4, -0.65);
+        teamSil.mesh.position.set(1.38 + (mouse.x - 0.5) * 0.24, -0.12 - cOut * 1.2, -0.95);
         teamParticles.rotation.set(time * 0.14, time * 0.22 + p * 1.2, 0);
         teamParticles.material.uniforms.uOpacity.value = 0.65 * (1.0 - cOut);
 
@@ -2663,52 +2719,51 @@ export function startStage(root) {
 
         if (uProgress > 0.001) {
           float threshold;
-          float pEff = smoothstep(0.0, 0.98, progress) * 1.08 - 0.04;
+          float pEff = smoothstep(0.0, 0.98, progress) * 1.12 - 0.06;
+          float silhouetteFocus = 0.0;
 
           if (hasMask) {
-            // TRUE SILHOUETTE-TRACKING DISSOLVE CONTOUR:
-            // Follows the exact curls, mask, jaw, ruff collar, hands, or figure silhouette in tMask!
+            // TRUE FULL-SCREEN SILHOUETTE-TRACKING DISSOLVE CONTOUR:
+            // Crisp contour & stippled particles right on the subject silhouette; wide, seamless painterly cloud blend across the background!
             vec4 m0 = texture2D(tMask, uv);
-            float r1 = sampleMaskRing(uv, 0.042);
-            float r2 = sampleMaskRing(uv, 0.115);
-            float r3 = sampleMaskRing(uv, 0.235);
-            float silField = clamp(m0.r * 0.42 + m0.g * 0.14 + r1 * 0.22 + r2 * 0.13 + r3 * 0.09, 0.0, 1.0);
+            float r1 = sampleMaskRing(uv, 0.014);
+            float r2 = sampleMaskRing(uv, 0.032);
+            float aura = clamp(m0.r * 0.72 + r1 * 0.18 + r2 * 0.10, 0.0, 1.0);
 
-            if (isHero) {
-              // Sidekick entry (matching sidekick-dissolve-ref.jpg): ONE unified organic aperture
-              // hugging portrait curls/mask/jaw/ruff collar on the right and curving seamlessly around the left starry cosmos!
-              vec2 nebD = (uv - vec2(0.46, 0.48)) * vec2(1.18, 0.98);
-              float nebLobe = exp(-dot(nebD, nebD) * 3.1) * 0.82;
-              silField = clamp(max(silField, nebLobe * 0.92) + silField * nebLobe * 0.28, 0.0, 1.0);
-            }
+            silhouetteFocus = clamp(max(m0.b, smoothstep(0.34, 0.82, aura)), 0.0, 1.0);
 
-            float organicJitter = currentNoise * 0.065 + mudOffset * 0.28;
-            threshold = clamp((1.0 - silField) * 0.90 + 0.04 + organicJitter, 0.01, 0.97);
+            float outerContour = smoothstep(0.08, 1.0, aura) * 0.64;
+            float silField = mix(outerContour, 0.64 + m0.g * 0.36, m0.b);
+
+            float jitterAmp = mix(0.18, 0.035, silhouetteFocus);
+            float organicJitter = (currentNoise - 0.5) * jitterAmp + mudOffset * mix(0.22, 0.05, silhouetteFocus);
+            threshold = clamp((1.0 - silField) * 0.88 + 0.06 + organicJitter, 0.02, 0.98);
           } else {
-            // Non-figure architectural/landscape chapters (Retail -> Marketing) use soft organic wave
+            // Non-figure architectural/landscape chapters use soft organic wave
             float ease = mix(progress * progress * (3.0 - 2.0 * progress), progress, 0.25);
-            threshold = clamp(mix(uv.y, 1.0 - uv.x, 0.35) * 0.86 + 0.07 + currentNoise * 0.16 + mudOffset * 0.55, 0.01, 0.97);
-            pEff = ease * 1.08 - 0.04;
+            threshold = clamp(mix(uv.y, 1.0 - uv.x, 0.35) * 0.76 + 0.12 + (currentNoise - 0.5) * 0.20 + mudOffset * 0.25, 0.02, 0.98);
+            pEff = ease * 1.12 - 0.06;
           }
 
           float edge = pEff - threshold;
-          float aa = max(fwidth(edge) * 6.0, 0.022);
+          float aa = mix(0.24, 0.038, silhouetteFocus);
           float blendFactor = smoothstep(-aa, aa, edge);
 
-          // Daylight Oil uses bright sunlit linen sketch; Classic Oil uses chiaroscuro silverpoint!
-          vec3 lightSketch = mix(mix(current.rgb, uPaperBg, 0.68), uDissolveCol, clamp(currentEdges.r * 0.72, 0.0, 0.78));
+          // Preserve natural oil colors in light modes (zero washed-out half-screen split!); Classic Oil uses chiaroscuro silverpoint
+          vec3 lightSketch = mix(current.rgb, uPaperBg, 0.08) + uDissolveCol * clamp(currentEdges.r * 0.18, 0.0, 0.18) * silhouetteFocus;
           vec3 darkSketch = current.rgb * (isHero ? 0.65 : 0.14) + currentEdges * (isHero ? 0.55 : 0.72);
           vec3 curTarget = mix(lightSketch, darkSketch, uDarkMode);
           vec4 curMixed = mix(current, vec4(curTarget, 1.0), smoothstep(0.0, 0.45, progress));
-          vec3 nxtLight = mix(mix(next.rgb, uPaperBg, 0.35), uDissolveCol, clamp(nextEdges.r * 0.48, 0.0, 0.55));
+          vec3 nxtLight = mix(next.rgb, uPaperBg, 0.05) + uDissolveCol * clamp(nextEdges.r * 0.14, 0.0, 0.14) * silhouetteFocus;
           vec3 nxtDark = nextEdges * 0.55 + next.rgb * 0.55;
           vec4 nxtMixed = mix(next, vec4(mix(nxtLight, nxtDark, uDarkMode), 1.0), smoothstep(0.45, 0.94, 1.0 - progress));
           outCol = mix(curMixed, nxtMixed, blendFactor);
 
-          // Fine dappled ink / golden-chalk stipple contour hugging the exact subject silhouette!
+          // Fine dappled ink / golden-chalk stipple contour confined strictly to the subject silhouette & close aura!
           float fadeActive = smoothstep(0.0, 0.06, uProgress) * smoothstep(1.0, 0.88, uProgress);
-          float bandWidth = hasMask ? 0.135 : 0.085;
-          float band = smoothstep(bandWidth, 0.0, abs(edge)) * fadeActive;
+          float particleMask = hasMask ? smoothstep(0.14, 0.58, silhouetteFocus) : 0.40;
+          float bandWidth = mix(0.06, 0.125, silhouetteFocus);
+          float band = smoothstep(bandWidth, 0.0, abs(edge)) * fadeActive * particleMask;
           if (band > 0.005) {
             vec2 fleckCell = floor(vec2(gl_FragCoord.x * 0.42, gl_FragCoord.y * 0.88));
             float f1 = hash21(fleckCell);
@@ -2893,6 +2948,7 @@ export function startStage(root) {
     const subjectMeshes = new Set(ch.subjects.map(s => s.mesh));
     const savedVis = [];
     const savedBlend = [];
+    const savedScales = [];
     particles.visible = false;
     ch.group.traverse(obj => {
       if (obj.isMesh || obj.isLineLoop || obj.isLine || obj.isPoints) {
@@ -2901,6 +2957,10 @@ export function startStage(root) {
       }
     });
     for (const s of ch.subjects) {
+      if (s.mesh) {
+        savedScales.push([s.mesh, s.mesh.scale.x, s.mesh.scale.y, s.mesh.scale.z]);
+        s.mesh.scale.multiplyScalar(3.5);
+      }
       if (s.mat && s.mat.uniforms && s.mat.uniforms.uMaskMode) {
         savedBlend.push([s.mat, s.mat.blending, s.mat.blendEquation, s.mat.blendSrc, s.mat.blendDst, s.mat.depthWrite]);
         s.mat.uniforms.uMaskMode.value = 1.0;
@@ -2915,6 +2975,9 @@ export function startStage(root) {
     renderer.setClearColor(CLEAR_BLACK, 0);
     renderer.render(scene, camera);
 
+    for (const [mesh, sx, sy, sz] of savedScales) {
+      mesh.scale.set(sx, sy, sz);
+    }
     for (const [mat, b, eq, src, dst, dw] of savedBlend) {
       mat.uniforms.uMaskMode.value = 0.0;
       mat.blending = b;
@@ -2960,13 +3023,13 @@ export function startStage(root) {
     if (next) {
       const distToNext = next.top - window.scrollY;
       if (current.id === "hero") {
-        crossfade = 1 - smooth(switchOffset, vh * 0.72, distToNext);
-      } else if (current.id === "thesis") {
-        // Thesis -> Cola swaps cleanly behind Thesis's full cream parchment before it tears upward!
+        crossfade = 1 - smooth(switchOffset, vh * 0.78, distToNext);
+      } else if (current.id === "thesis" && MODE_PALETTES[activeMode].isDark) {
+        // Classic Oil swaps behind Thesis's full cream parchment before it tears upward
         crossfade = 1 - smooth(vh * 0.82, vh * 1.18, distToNext);
       } else {
-        // Wide unobstructed silhouette-tracking dissolve on all other transitions!
-        crossfade = 1 - smooth(switchOffset, vh * 0.88, distToNext);
+        // Unobstructed silhouette-tracking dissolve as the previous card exits and the next opener enters!
+        crossfade = 1 - smooth(switchOffset, vh * 0.52, distToNext);
       }
     }
 
@@ -2998,6 +3061,11 @@ export function startStage(root) {
       const entryContour = Math.sin(crossfade * Math.PI) * 0.18;
       renderChapter(next.id, 0.0, time, targetB, entryContour);
       hasMask = renderChapterMask(next.id, targetMask);
+      if (!hasMask) {
+        // When next chapter has no cutout subject (e.g. Memory or Team), track current chapter's subject silhouette!
+        renderChapter(current.id, 0.0, time, targetMask, 0.0);
+        hasMask = renderChapterMask(current.id, targetMask);
+      }
     } else {
       renderer.setRenderTarget(targetB);
       renderer.render(scene, camera);
