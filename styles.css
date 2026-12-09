@@ -371,7 +371,7 @@ body[data-at-hero="false"] .hero-frame {
   text-shadow: 0 4px 36px rgba(0, 0, 0, 0.32);
 }
 .script {
-  max-width: 26ch;
+  max-width: 16em;
   margin: 34px 0 0;
   font-family: var(--serif);
   font-weight: 400;
