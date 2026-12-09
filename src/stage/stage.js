@@ -1803,13 +1803,14 @@ export function startStage(root) {
     const subDay = loadTex("assets/thinkdo-oil-light/oil-light-context.png");
     const subCls = loadTex("assets/thinkdo/thinkdo-context-subject.png");
     const subRen = loadTex("assets/thinkdo-ren-bright/ren-bright-context.png");
-    const painter = createCutoutPlane(subRen, mudNormalTex, 8.6, 4.84, { isLight: true });
+    const painter = createCutoutPlane(subRen, mudNormalTex, 5.8, 3.26, { isLight: true });
     bindOil(bg.mat, dayBgContext, classicBgOnline, renBgContext);
     bindOil(painter.mat, subDay, subCls, subRen);
     modeTintedBgs.push(bg);
     const codeBgTex = loadTex("assets/thinkdo-ren-bright/ren-bright-context-bg2.jpg");
     const codeBg = createCurvedBackdrop(codeBgTex, mudNormalTex, { width: 18.2, height: 10.24, z: -5.3, isLight: true });
     codeBg.mat.transparent = true;
+    bindOil(codeBg.mat, dayBgContext, codeBgTex, codeBgTex);
     modeTintedBgs.push(codeBg);
     const rings = createOrbitalRings("#6d6b61", 0.16, 1.0);
     modeOrbitalGroups.push(rings);
@@ -1838,9 +1839,9 @@ export function startStage(root) {
 
         const pExit = smooth(0.14, 0.30, p);
         painter.mesh.position.set(
-          0.35 + (mouse.x - 0.5) * 0.26,
-          -0.25 + Math.sin(time * 0.8) * 0.06 - pExit * 2.8,
-          -1.05 + pExit * 0.75
+          1.38 + (mouse.x - 0.5) * 0.22,
+          -0.15 + Math.sin(time * 0.8) * 0.06 - pExit * 2.8,
+          -1.08 + pExit * 0.75
         );
         painter.mat.uniforms.uTime.value = time;
         painter.mat.uniforms.uVisibility.value = 1.0 - smooth(0.18, 0.32, p);
@@ -2439,7 +2440,7 @@ export function startStage(root) {
     const subDay = loadTex("assets/thinkdo-oil-light/oil-light-bench.png");
     const subCls = loadTex("assets/thinkdo/thinkdo-bench-subject.png");
     const subRen = loadTex("assets/thinkdo-ren-bright/ren-bright-bench.png");
-    const cheetah = createCutoutPlane(subRen, mudNormalTex, 8.2, 4.61, { isLight: true });
+    const cheetah = createCutoutPlane(subRen, mudNormalTex, 5.2, 2.93, { isLight: true });
     bindOil(bg.mat, dayBgBench, classicBgShipping, renBgBench);
     bindOil(cheetah.mat, subDay, subCls, subRen);
     modeTintedBgs.push(bg);
@@ -2462,15 +2463,15 @@ export function startStage(root) {
         bg.mat.uniforms.uTime.value = time;
         bg.mat.uniforms.uVisibility.value = 1.0;
 
-        const chOut = smooth(0.54, 0.84, p);
+        const chOut = smooth(0.18, 0.38, p);
         cheetah.mesh.position.set(
-          0.55 - chOut * 1.45 + (mouse.x - 0.5) * 0.26,
-          -0.38 - chOut * 1.1,
-          -0.95 + chOut * 0.55
+          1.48 + chOut * 0.95 + (mouse.x - 0.5) * 0.22,
+          -0.16 - chOut * 1.2,
+          -1.05 + chOut * 0.55
         );
         cheetah.mat.uniforms.uTime.value = time;
         cheetah.mat.uniforms.uVisibility.value = 1.0 - chOut;
-        cheetah.mat.uniforms.uSketch.value = smooth(0.52, 0.80, p) * 0.55;
+        cheetah.mat.uniforms.uSketch.value = smooth(0.16, 0.36, p) * 0.55;
 
         rings.rotation.z = p * 0.45 + time * 0.02;
         return { overlayPos: -1.0, darken: 0.0 };
@@ -2488,7 +2489,7 @@ export function startStage(root) {
     const pubBgTex = loadTex("assets/thinkdo-ren-bright/ren-bright-pub-bg.jpg");
     const bg = createCurvedBackdrop(pubBgTex, mudNormalTex, { width: 18.2, height: 10.24, z: -5.6, isLight: true });
     modeTintedBgs.push(bg);
-    const portrait = createCutoutPlane(loadTex("assets/thinkdo-ren-bright/ren-bright-pub-subject.png"), mudNormalTex, 6.2, 4.65, { isLight: true });
+    const portrait = createCutoutPlane(loadTex("assets/thinkdo-ren-bright/ren-bright-pub-subject.png"), mudNormalTex, 4.6, 3.45, { isLight: true });
     const sketches = createCutoutPlane(daVinciSketchTex, mudNormalTex, 3.6, 3.6, { isLight: true });
     const rings = createOrbitalRings("#292919", 0.13, 1.05);
     modeOrbitalGroups.push(rings);
@@ -2512,9 +2513,9 @@ export function startStage(root) {
         // Layer 1: Sepia developer portrait ALREADY framed at p=0, then glides downward & dissolves off-stage (`exit-dev-1`)!
         const pOut = smooth(0.16, 0.38, p);
         portrait.mesh.position.set(
-          0.95 + pOut * 1.1 + (mouse.x - 0.5) * 0.2,
-          -0.22 - pOut * 2.8,
-          -1.05
+          1.52 + pOut * 1.1 + (mouse.x - 0.5) * 0.2,
+          -0.18 - pOut * 2.8,
+          -1.08
         );
         portrait.mat.uniforms.uTime.value = time;
         portrait.mat.uniforms.uVisibility.value = 1.0 - pOut;
@@ -3002,14 +3003,16 @@ export function startStage(root) {
       renderer.render(scene, camera);
     }
 
-    // Global DOM-locked torn cream parchment overlays (never snap off at chapter boundaries!)
-    const thesisBoard = document.querySelector("#thesis .feature-board");
-    const contextBoard = document.querySelector("#context .feature-board");
-    const skOverlay = computeParchmentOverlay(thesisBoard, 0.85, -0.14);
-    const onOverlay = computeParchmentOverlay(contextBoard, 0.88, 0.14);
+    // Global DOM-locked torn cream parchment overlays (used only in dark Classic Oil mode so light modes keep their painted landscapes!)
     let finalOverlay = -1.0;
-    if (Math.abs(skOverlay) < 0.999) finalOverlay = skOverlay;
-    else if (Math.abs(onOverlay) < 0.999) finalOverlay = onOverlay;
+    if (MODE_PALETTES[activeMode].isDark) {
+      const thesisBoard = document.querySelector("#thesis .feature-board");
+      const contextBoard = document.querySelector("#context .feature-board");
+      const skOverlay = computeParchmentOverlay(thesisBoard, 0.85, -0.14);
+      const onOverlay = computeParchmentOverlay(contextBoard, 0.88, 0.14);
+      if (Math.abs(skOverlay) < 0.999) finalOverlay = skOverlay;
+      else if (Math.abs(onOverlay) < 0.999) finalOverlay = onOverlay;
+    }
 
     const curTheme = chapters.get(current.id).theme;
     const nxtTheme = next ? chapters.get(next.id).theme : curTheme;
