@@ -1,5 +1,5 @@
 import Lenis from "./scripts/lenis.js?v=thinkdo15";
-import { startStage } from "./src/stage/stage.js?v=thinkdo17";
+import { startStage } from "./src/stage/stage.js?v=thinkdo18";
 
 // lenis.js damp — smooth the construction intro with the same exponential blend.
 function lerp(x, y, t) {
@@ -320,8 +320,8 @@ document.querySelectorAll('a[href^="#"]').forEach(anchor => {
   });
 });
 
-// Top-right 4-mode visual switcher (Modern Ren / Daylight Oil / Particles / Classic Oil)
-const MODES = new Set(["modern-ren", "daylight-oil", "particles", "classic-oil"]);
+// Top-right visual switcher: exactly Modern Ren (default), Daylight Oil, Particles.
+const MODES = new Set(["modern-ren", "daylight-oil", "particles"]);
 const modeSwitch = document.getElementById("mode-switch");
 function applyMode(nextMode, persist = true) {
   const mode = MODES.has(nextMode) ? nextMode : "modern-ren";
@@ -344,7 +344,8 @@ function applyMode(nextMode, persist = true) {
 const savedMode = (() => {
   try { return localStorage.getItem("thinkdo-mode-v2"); } catch { return null; }
 })();
-applyMode(savedMode || "modern-ren", false);
+const initialMode = MODES.has(savedMode) ? savedMode : "modern-ren";
+applyMode(initialMode, savedMode != null && savedMode !== initialMode);
 if (modeSwitch) {
   modeSwitch.addEventListener("click", event => {
     const btn = event.target.closest("button[data-mode]");
